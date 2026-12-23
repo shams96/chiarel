@@ -26,7 +26,7 @@ export default function Error({
         Something went wrong on our end
       </h1>
       <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink">
-        This page hit an unexpected error — often a brief connection issue.
+        This page hit an unexpected error, often a brief connection issue.
         Trying again usually resolves it.
       </p>
       <div className="mt-8 flex items-center gap-6">

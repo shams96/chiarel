@@ -131,7 +131,7 @@ function RoutineRow({ entries, steps }: { entries: Entry[]; steps: Step[] }) {
                     href={productHref(p.slug)}
                     className={`inline-flex min-h-[44px] items-center px-6 text-[12px] uppercase tracking-[0.2em] transition ${cta}`}
                   >
-                    ${p.price.subscription} — Subscribe
+                    ${p.price.subscription} · Subscribe
                   </Link>
                   <span className={`text-[12px] ${sub}`}>
                     ${p.price.oneTime} one-time
@@ -142,7 +142,7 @@ function RoutineRow({ entries, steps }: { entries: Entry[]; steps: Step[] }) {
                   href={productHref(p.slug)}
                   className={`inline-flex min-h-[44px] items-center px-6 text-[12px] uppercase tracking-[0.2em] transition ${cta}`}
                 >
-                  See product page — price to be announced
+                  See product page: price to be announced
                 </Link>
               )}
             </div>

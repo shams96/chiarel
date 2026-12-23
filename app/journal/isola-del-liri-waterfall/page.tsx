@@ -34,13 +34,13 @@ export default function WaterfallPage() {
           An hour and a half from Rome, in the Liri valley of central Italy,
           sits a town almost no other in Europe can claim to resemble: Isola
           del Liri, named for the island formed where two arms of the Liri
-          river split around its historic centre — and fall, together, as
+          river split around its historic centre, and fall, together, as
           the Cascata Grande, a 27-meter waterfall that drops through the
           middle of daily life, beside the Boncompagni-Viscogliosi castle.
         </p>
         <p>
           The height is not what makes the water here worth knowing. Just before the Liri reaches the town, it is
-          joined by the Fibreno — a river with no surface source of its
+          joined by the Fibreno, a river with no surface source of its
           own, fed entirely by limestone karst springs a few kilometers
           upstream. Water that arrives newly filtered through stone, not
           run off the surface. That confluence, not the drop, is what makes
@@ -50,11 +50,11 @@ export default function WaterfallPage() {
           The town&rsquo;s relationship with that water goes back further
           than the waterfall&rsquo;s current form: Isola del Liri was
           Volscian before it was Roman, its position on the river making it
-          a strategic crossing point on the route toward Rome — one reason
+          a strategic crossing point on the route toward Rome, one reason
           the Romans took it in 305 BC. Centuries later, the same water that
           once carried Roman trade turned the wheels of the valley&rsquo;s
           water-powered mills, and by the 18th and 19th centuries, some of
-          Italy&rsquo;s finest paper mills — precision and craft, running on
+          Italy&rsquo;s finest paper mills, precision and craft, running on
           the same current that still falls through the town today.
         </p>
         <figure className="not-prose">
@@ -67,18 +67,18 @@ export default function WaterfallPage() {
             />
           </div>
           <figcaption className="mt-2 text-eyebrow uppercase text-ink">
-            Illustration, not a photograph — the town CHIAREL formulates in
+            Illustration, not a photograph, the town CHIAREL formulates in
           </figcaption>
         </figure>
         <p>
           This is where Natural You Srl, CHIAREL&rsquo;s manufacturing
           partner, formulates every product in the House. Provenance is not
-          a line on a label here — it shapes the standard: water, craft, and
+          a line on a label here, it shapes the standard: water, craft, and
           proximity to the people making the decisions, rather than
           formulation outsourced to distance.
         </p>
         <p>
-          It is also where La Bella Figura lives most naturally — the
+          It is also where La Bella Figura lives most naturally, the
           Italian discipline of presenting one&rsquo;s best self, quietly,
           without announcement. A town that has had a waterfall running
           through its centre for centuries does not need to raise its voice

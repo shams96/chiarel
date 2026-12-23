@@ -55,7 +55,7 @@ export default function LastingHydrationPage() {
       </p>
 
       <section className="mt-16 space-y-16">
-        <div className="border-l-2 border-champagne pl-6">
+        <div className="sc-reveal border-t border-champagne pt-6">
           <h2 className="font-serif text-h3 text-ochre">The humectant-only gap</h2>
           <p className="mt-2 max-w-none text-base leading-[1.65] text-ink md:text-[1.0625rem]">
             Humectants draw water to the skin&rsquo;s surface. Without
@@ -63,7 +63,7 @@ export default function LastingHydrationPage() {
             can feel tighter than before application.
           </p>
         </div>
-        <div className="border-l-2 border-champagne pl-6">
+        <div className="sc-reveal border-t border-champagne pt-6">
           <h2 className="font-serif text-h3 text-ochre">Water-binding ingredients</h2>
           <p className="mt-2 max-w-none text-base leading-[1.65] text-ink md:text-[1.0625rem]">
             Hyaluronic acid is a well-known water-binding molecule. Clarity
@@ -72,7 +72,7 @@ export default function LastingHydrationPage() {
             the eye area.
           </p>
         </div>
-        <div className="border-l-2 border-ochre pl-6">
+        <div className="sc-reveal border-t border-ochre pt-6">
           <h2 className="font-serif text-h3 text-ochre">Lipids complete the picture</h2>
           <p className="mt-2 max-w-none text-base leading-[1.65] text-ink md:text-[1.0625rem]">
             Ceramides, cholesterol and squalane in Clarity Day Crème and
@@ -81,7 +81,7 @@ export default function LastingHydrationPage() {
             comfortable skin after the Essence.
           </p>
         </div>
-        <div className="border-l-2 border-champagne pl-6">
+        <div className="sc-reveal border-t border-champagne pt-6">
           <h2 className="font-serif text-h3 text-ochre">What this feels like</h2>
           <p className="mt-2 max-w-none text-base leading-[1.65] text-ink md:text-[1.0625rem]">
             A cushioned, comfortable finish. See{" "}
@@ -97,7 +97,7 @@ export default function LastingHydrationPage() {
       <p className="mt-14 max-w-2xl text-[12px] leading-relaxed text-ink">
         Hyaluronic acid, ceramides and squalane are established
         ingredients, not CHIAREL trademarks or proprietary technologies. This
-        page describes CHIAREL&rsquo;s formulation approach — not a guarantee
+        page describes CHIAREL&rsquo;s formulation approach, not a guarantee
         of individual results.
       </p>
 

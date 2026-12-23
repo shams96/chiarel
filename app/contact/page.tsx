@@ -6,7 +6,7 @@ import { CONTACT_EMAIL, ORDERS_EMAIL, PRESS_EMAIL } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with CHIAREL™ — general inquiries, order support, and press contact.",
+    "Get in touch with CHIAREL™: general inquiries, order support, and press contact.",
   alternates: { canonical: "/contact" },
 };
 
@@ -15,7 +15,7 @@ export default function ContactPage() {
     <div className="mx-auto max-w-2xl px-6 py-16">
       <h1 className="font-serif text-h1 leading-tight">Contact</h1>
       <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink">
-        CHIAREL™ is a small house — every message reaches a real person, not
+        CHIAREL™ is a small house, every message reaches a real person, not
         a queue.
       </p>
 

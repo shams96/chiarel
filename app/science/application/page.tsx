@@ -15,7 +15,7 @@ const faqs = [
   },
   {
     q: "How much product should I use?",
-    a: "A pea-sized amount for Clarity Essence; a small amount warmed between fingertips for Clarity Day Crème, Clarity Night Crème or Clarity Neck & Décolleté Crème. More product is not better — even distribution matters more than volume.",
+    a: "A pea-sized amount for Clarity Essence; a small amount warmed between fingertips for Clarity Day Crème, Clarity Night Crème or Clarity Neck & Décolleté Crème. More product is not better: even distribution matters more than volume.",
   },
   {
     q: "In what order do I apply the products?",
@@ -81,29 +81,29 @@ export default function ApplicationPage() {
       </section>
 
       <section className="mt-16 space-y-16">
-        <div className="border-l-2 border-champagne pl-6">
+        <div className="sc-reveal border-t border-champagne pt-6">
           <h2 className="font-serif text-h3 text-ochre">Apply to damp skin</h2>
           <p className="mt-2 max-w-none text-base leading-[1.65] text-ink md:text-[1.0625rem]">
             Damp skin helps the formula spread evenly and feel comfortable.
           </p>
         </div>
-        <div className="border-l-2 border-champagne pl-6">
+        <div className="sc-reveal border-t border-champagne pt-6">
           <h2 className="font-serif text-h3 text-ochre">Warm before applying</h2>
           <p className="mt-2 max-w-none text-base leading-[1.65] text-ink md:text-[1.0625rem]">
             Warm Clarity Day Crème, Clarity Night Crème or Clarity Neck
             &amp; Décolleté Crème between fingertips before pressing into
-            skin — this softens the texture for smoother, more even
+            skin: this softens the texture for smoother, more even
             distribution.
           </p>
         </div>
-        <div className="border-l-2 border-champagne pl-6">
+        <div className="sc-reveal border-t border-champagne pt-6">
           <h2 className="font-serif text-h3 text-ochre">Press, don&rsquo;t rub</h2>
           <p className="mt-2 max-w-none text-base leading-[1.65] text-ink md:text-[1.0625rem]">
             Pressing helps the formula settle into place without tugging at
             skin.
           </p>
         </div>
-        <div className="border-l-2 border-ochre pl-6">
+        <div className="sc-reveal border-t border-ochre pt-6">
           <h2 className="font-serif text-h3 text-ochre">Let each step set</h2>
           <p className="mt-2 max-w-none text-base leading-[1.65] text-ink md:text-[1.0625rem]">
             A brief pause between the{" "}

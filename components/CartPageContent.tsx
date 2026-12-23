@@ -9,7 +9,7 @@ import { productHref } from "@/lib/products";
 import { shippingFor } from "@/lib/shipping";
 import { track } from "@/lib/analytics";
 import PlanSelect from "@/components/PlanSelect";
-import { CTA } from "@/lib/plan-labels";
+import { CTA, PREORDER } from "@/lib/plan-labels";
 
 // The bag as its own page: one row per product with a plan selector, and a
 // summary panel beside it. Same numbers as the drawer and /checkout (shared
@@ -220,7 +220,7 @@ export default function CartPageContent() {
               href="/checkout"
               className="btn-press block w-full bg-ink py-4 text-center text-eyebrow uppercase text-ivory transition hover:bg-ochre"
             >
-              {CTA.bag} — ${total}
+              {CTA.bag} · ${total}
             </Link>
             <p className="mt-3 text-center text-[12px] text-ink">
               Secure payment, processed by Stripe.
@@ -294,9 +294,7 @@ function BagGuidance() {
     <div>
       <h2 className="sr-only">Additional information</h2>
       <InfoItem title="Shipping & handling">
-        Made to order in Isola del Liri, Italy. Allow standard processing time before dispatch;
-        shipping options and timing are shown at checkout. Shipping is complimentary on every
-        order.
+        {PREORDER.detail} Shipping is complimentary on every order.
       </InfoItem>
       <InfoItem title="Payment & sales tax">
         You enter your card details on the next screen, securely processed by Stripe. Sales tax,

@@ -38,17 +38,17 @@ export default function ReadingLabelPage() {
         </p>
         <p>
           <strong className="font-semibold text-ink">Outcome language</strong> describes{" "}
-          <em>the look of</em> something — smoother texture, an even
+          <em>the look of</em> something, smoother texture, an even
           surface, comfortable skin.{" "}
           <strong className="font-semibold text-ink">Promise language</strong> says a
           product <em>fixes</em>, <em>repairs</em>, or performs a{" "}
-          <em>miracle</em> — it claims a guaranteed result no formulation,
+          <em>miracle</em>, it claims a guaranteed result no formulation,
           however well made, can ethically promise. We only use the first
           kind.
         </p>
         <p>
           This is also why age never appears in our customer-facing copy.
-          Skin does not have a birthdate written into its biology — it has a
+          Skin does not have a birthdate written into its biology, it has a
           barrier, a texture, a reactivity threshold. We write to that, not
           to a number.
         </p>
@@ -62,7 +62,7 @@ export default function ReadingLabelPage() {
 
         <p>
           One more habit worth knowing: CHIAREL never names an ingredient in
-          a product title. A product is named for what it is for — Clarity
+          a product title. A product is named for what it is for, Clarity
           Essence™, not &ldquo;Peptide Serum.&rdquo; The formulation science
           lives in pages like this one, where it can be examined properly,
           not compressed into a headline.

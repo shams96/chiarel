@@ -127,7 +127,7 @@ export default function RitualGuidePage() {
           Clarity Eye Contour Concentrate is formulated for the delicate eye
           area. It sits in the evening ritual, right after Clarity Essence, and
           may be used morning or night. Use a light touch around the orbital
-          bone — avoid the immediate lash line.
+          bone, avoid the immediate lash line.
         </p>
       </section>
 

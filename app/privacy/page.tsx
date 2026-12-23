@@ -38,7 +38,7 @@ export default function PrivacyPage() {
             consent box, and every message includes an unsubscribe link. If
             we use an email service provider to send these messages, it
             receives your email address for that purpose only. We do not collect
-            or store your payment card details — those are handled entirely
+            or store your payment card details, those are handled entirely
             by our payment processor, Stripe (see below).
           </p>
         </section>
@@ -74,7 +74,7 @@ export default function PrivacyPage() {
             <li>To process and fulfill your order and manage subscriptions.</li>
             <li>To send order confirmations, receipts, and shipping updates.</li>
             <li>To respond to inquiries sent to us directly.</li>
-            <li>To improve the products and site — never sold to third parties.</li>
+            <li>To improve the products and site (never sold to third parties).</li>
           </ul>
         </section>
 
@@ -83,7 +83,7 @@ export default function PrivacyPage() {
           <h2 className="font-serif text-h4 text-ink">Third parties we work with</h2>
           <p className="mt-3">
             Payments are processed by Stripe, Inc., which receives and
-            secures your card details directly — we never see or store full
+            secures your card details directly, we never see or store full
             card numbers. Order and account data is stored in a hosted
             database used solely to operate this store. We do not sell your
             personal information to data brokers or advertisers.

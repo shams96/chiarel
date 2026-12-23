@@ -26,7 +26,7 @@ export default function TermsPage() {
             All prices are charged in USD and are current at the time of
             purchase, regardless of your shipping destination. Any price
             shown in another currency at checkout is an approximate,
-            informational conversion only — the amount actually charged to
+            informational conversion only, the amount actually charged to
             your card is the USD amount shown. Each CHIAREL™ product is made
             to order in small batches; by placing an order, you agree to the
             price and product shown at checkout. We reserve the right to
@@ -97,7 +97,7 @@ export default function TermsPage() {
           <p className="mt-3">
             This right does not apply to sealed goods that have been unsealed
             after delivery and are not suitable for return for health
-            protection or hygiene reasons — this includes CHIAREL™ products
+            protection or hygiene reasons, this includes CHIAREL™ products
             once their seal has been broken. It remains available for
             unopened, unused products within the 14-day window. This
             exception is separate from, and does not reduce, the 90-Day

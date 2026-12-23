@@ -607,3 +607,25 @@ summary:focus-visible {
   .poster-b { font-size: 1.4rem; }
   .poster-c { font-size: 4.6rem; }
 }
+
+/* Scroll reveal for editorial (STORY) pages only: House, Science, Journal index,
+   Founding Members. scrollcraft restraint rules: native scroll-driven animation,
+   transform and opacity only, one short rise, nothing hidden when the feature
+   is missing, nothing animated for people who ask for less motion, and print
+   always shows everything. Never applied to cart, checkout, account or legal. */
+@keyframes sc-reveal {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .sc-reveal {
+      animation: sc-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+@media print {
+  .sc-reveal { animation: none; opacity: 1; transform: none; }
+}

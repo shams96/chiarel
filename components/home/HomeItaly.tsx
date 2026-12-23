@@ -51,7 +51,7 @@ export default function HomeItaly() {
             <div className="mt-6 h-px w-24 bg-ivory/40" aria-hidden="true" />
             <p className="mt-6 max-w-measure text-body">
               Before the Liri falls through Isola del Liri as the Cascata
-              Grande, it is met by the Fibreno — a river fed entirely by
+              Grande, it is met by the Fibreno, a river fed entirely by
               limestone karst springs, with no surface tributaries of its
               own. That confluence, water arriving newly filtered rather than
               run off the surface, is what gives this place its character:

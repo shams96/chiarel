@@ -23,7 +23,7 @@ export default function JournalPage() {
       <div className={`col-span-full lg:col-span-8 lg:row-start-1 ${signupOn ? "lg:col-start-5" : "lg:col-start-3"}`}>
       <div className="divide-y divide-ink/10">
         {entries.map((e) => (
-          <article key={e.slug} className="py-8">
+          <article key={e.slug} className="sc-reveal py-8">
             <p className="text-eyebrow uppercase text-ochre">
               {e.tag}
             </p>

@@ -29,7 +29,7 @@ export default function HomeFormulator() {
           </p>
           <p className="mt-6 max-w-measure text-body text-ink">
             Every CHIAREL™ formulation is developed by the House of CHIAREL as a team effort and
-            produced in small, fresh batches in Isola del Liri — made to
+            produced in small, fresh batches in Isola del Liri, made to
             order rather than held in standing inventory.
           </p>
           <Link

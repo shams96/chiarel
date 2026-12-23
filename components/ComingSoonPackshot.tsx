@@ -112,7 +112,7 @@ ${shareUrl}`)}`,
     return (
       <div className="card-elevated flex w-full flex-col items-center gap-4 rounded-md bg-white p-8 text-center">
         <p className="font-serif text-xl text-ink">
-          You&rsquo;re on the list — welcome to the House.
+          You&rsquo;re on the list, welcome to the House.
         </p>
         <p className="max-w-xs text-[13px] leading-relaxed text-ink">
           Know someone who&rsquo;d love this? Send them your link.
@@ -221,7 +221,7 @@ ${shareUrl}`)}`,
       </button>
       {status === "error" && (
         <p className="mt-2 text-[12px] text-ochre" role="alert">
-          {errorMessage || "Something went wrong — please try again."}
+          {errorMessage || "Something went wrong. Please try again."}
         </p>
       )}
     </form>

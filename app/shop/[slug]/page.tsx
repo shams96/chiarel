@@ -100,7 +100,7 @@ export default async function ProductPage({
       {/* Hero — gallery left, buy box right on desktop, stacked on mobile.
           Mobile hero is deliberately shorter (aspect-[5/4] vs. desktop's
           aspect-[4/5]) and the name/price block sits with tight spacing
-          directly beneath it — a short image, not a full-viewport banner,
+          directly beneath it, a short image, not a full-viewport banner,
           so price and the buy CTA are reachable within roughly one
           screen-height of scroll on a phone, not two. */}
       <div className="mx-auto w-full max-w-container px-margin pt-4 md:pt-14">
@@ -355,7 +355,7 @@ function BrandStatement() {
     <PdpBlock id="house" title="A House Built on One Rule">
       <div className="max-w-measure space-y-5 text-body text-ink">
         <p>
-          The question started at a kitchen table, not a lab — one
+          The question started at a kitchen table, not a lab, one
           household, three different skin types, and a bathroom cabinet
           that couldn&rsquo;t keep up with any of them.
         </p>
@@ -371,7 +371,7 @@ function BrandStatement() {
           ingredients behind the formula.
         </p>
         <p>
-          Each formula is produced fresh, to order, in small batches —
+          Each formula is produced fresh, to order, in small batches,
           not manufactured ahead of demand and held in standing
           inventory.
         </p>
@@ -467,7 +467,7 @@ function IncludedSpatula() {
         <div>
           <h3 className="font-serif text-h4 text-ochre">The CHIAREL Spatula</h3>
           <p className="mt-2 text-sm leading-relaxed text-ink">
-            A Champagne Gold spatula for a hygienic, precise application —
+            A Champagne Gold spatula for a hygienic, precise application,
             the ritual&rsquo;s closing gesture, done properly.
           </p>
         </div>
@@ -802,8 +802,8 @@ function UsageGuidance() {
             </summary>
             <p className="mt-3 text-sm leading-relaxed text-ink">
               If your routine already includes a retinoid or an exfoliating
-              acid (AHA/BHA), introduce this product gradually — for
-              example, on alternating nights — and reduce frequency if you
+              acid (AHA/BHA), introduce this product gradually, for
+              example, on alternating nights, and reduce frequency if you
               notice irritation. When in doubt, space active treatments
               apart rather than layering them the same evening.
             </p>

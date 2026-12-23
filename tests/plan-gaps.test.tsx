@@ -34,14 +34,14 @@ describe("one CTA vocabulary for the buying funnel", () => {
   });
 
   it("the drawer and the bag say 'Checkout', and the pay step says 'Complete Your Order'", () => {
-    expect(read("components/CartDrawer.tsx")).toContain("{CTA.bag} —");
+    expect(read("components/CartDrawer.tsx")).toContain("{CTA.bag} ·");
     const bag = read("components/CartPageContent.tsx");
-    expect(bag).toContain("{CTA.bag} —");
+    expect(bag).toContain("{CTA.bag} ·");
     expect(bag).toMatch(/\{CTA\.bag\}\s*<\/Link>/); // the docked bar
     const pay = read("app/checkout/page.tsx");
     expect(pay).toContain("<h1");
     expect(pay).toMatch(/\{CTA\.pay\}<\/h1>/);
-    expect(pay).toContain("`${CTA.pay} — $${total}`");
+    expect(pay).toContain("`${CTA.pay} · $${total}`");
     expect(pay).not.toContain("Continue to Payment");
   });
 

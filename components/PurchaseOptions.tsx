@@ -7,7 +7,7 @@ import { useCart } from "@/lib/cart-context";
 import { purchaseOptionSummary, perDayPrice } from "@/lib/pricing";
 import { track } from "@/lib/analytics";
 import { setSelectedTier, useSelectedTier } from "@/lib/pdp-plan";
-import { addCtaLabel, tierToMode, type Tier } from "@/lib/plan-labels";
+import { addCtaLabel, tierToMode, type Tier, PREORDER } from "@/lib/plan-labels";
 
 /** Id the sticky bar watches: it appears only once this button has scrolled out of view. */
 export const PURCHASE_CTA_ID = "purchase-cta";
@@ -187,6 +187,10 @@ export default function PurchaseOptions({
         </button>
       </div>
 
+      <p className="mt-3 text-[13px] leading-snug text-ink">
+        <strong className="font-medium">{PREORDER.badge}.</strong> Ships after launch.
+      </p>
+
       <button
         id={PURCHASE_CTA_ID}
         type="button"
@@ -200,9 +204,7 @@ export default function PurchaseOptions({
           is taken from /terms (Subscriptions, Shipping, The 90-Day Guarantee). */}
       <ul className="mt-4 space-y-2 text-[12px] leading-relaxed text-ink">
         <li>
-          <span className="text-ink">Made to order</span> in Isola del Liri, Italy. Allow
-          standard processing time before dispatch; shipping options and timing are shown at
-          checkout.
+          <span className="text-ink">{PREORDER.badge}.</span> {PREORDER.detail}
         </li>
         <li>
           <Link href="/terms#guarantee" className="tap-area text-ink underline decoration-ink/30 hover:text-ochre">

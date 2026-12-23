@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useCart } from "@/lib/cart-context";
 import { track } from "@/lib/analytics";
 import { shippingFor } from "@/lib/shipping";
-import { CTA, PLAN_NAME } from "@/lib/plan-labels";
+import { CTA, PLAN_NAME, PREORDER } from "@/lib/plan-labels";
 import { regionsFor } from "@/lib/regions";
 import {
   firstErrorField,
@@ -358,7 +358,7 @@ export default function CheckoutPage() {
             {hasSubscription && (
               <div className="border border-champagne/60 bg-champagne/10 p-4 text-[12px] leading-relaxed text-ink">
                 Subscription items renew and ship every 45 days at the price
-                shown, until paused or cancelled. No commitment — write to
+                shown, until paused or cancelled. No commitment, write to
                 orders@chiarel.com to adjust anytime.
               </div>
             )}
@@ -409,8 +409,9 @@ export default function CheckoutPage() {
               disabled={submitting}
               className="btn-press mt-2 min-h-[44px] w-full bg-ink py-4 text-eyebrow uppercase text-ivory transition hover:bg-ochre disabled:cursor-wait disabled:opacity-60"
             >
-              {submitting ? "Continuing to payment…" : `${CTA.pay} — $${total}`}
+              {submitting ? "Continuing to payment…" : `${CTA.pay} · $${total}`}
             </button>
+            <p className="text-center text-[12px] text-ink">{PREORDER.short}</p>
             <p className="text-center text-[12px] text-ink">
               You&rsquo;ll enter your card details securely on the next
               screen, processed by Stripe.
@@ -483,7 +484,7 @@ export default function CheckoutPage() {
               <p className="text-right text-[12px] text-ink">Taxes are calculated at payment.</p>
               {country.currency !== "USD" && (
                 <p className="text-right text-[12px] text-ink">
-                  {approxConverted(total, country)} — charged in USD, see Terms
+                  {approxConverted(total, country)}, charged in USD, see Terms
                 </p>
               )}
             </div>

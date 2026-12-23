@@ -185,7 +185,7 @@ export default function ProductGallery({
                 className="flex h-11 w-11 items-center justify-center"
               >
                 <span
-                  className={`block h-1.5 rounded-full transition-all ${
+                  className={`block h-1.5 rounded-full transition-colors ${
                     i === active ? "w-5 bg-ochre" : "w-1.5 bg-ink/35"
                   }`}
                 />

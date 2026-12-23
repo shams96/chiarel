@@ -54,7 +54,7 @@ export default function BarrierResiliencePage() {
       </p>
 
       <section className="mt-16 space-y-16">
-        <div className="border-l-2 border-champagne pl-6">
+        <div className="sc-reveal border-t border-champagne pt-6">
           <h2 className="font-serif text-h3 text-ochre">Ceramides</h2>
           <p className="mt-2 max-w-none text-base leading-[1.65] text-ink md:text-[1.0625rem]">
             Ceramides are lipids found between skin cells. Clarity Day Crème
@@ -62,7 +62,7 @@ export default function BarrierResiliencePage() {
             comfortable, hydrated skin. Clarity Night Crème carries ceramide NP.
           </p>
         </div>
-        <div className="border-l-2 border-champagne pl-6">
+        <div className="sc-reveal border-t border-champagne pt-6">
           <h2 className="font-serif text-h3 text-ochre">Cholesterol and squalane</h2>
           <p className="mt-2 max-w-none text-base leading-[1.65] text-ink md:text-[1.0625rem]">
             Cholesterol is another of skin&rsquo;s own lipids. Squalane is a
@@ -70,7 +70,7 @@ export default function BarrierResiliencePage() {
             ceramides they give the crèmes a cushioned, comfortable finish.
           </p>
         </div>
-        <div className="border-l-2 border-champagne pl-6">
+        <div className="sc-reveal border-t border-champagne pt-6">
           <h2 className="font-serif text-h3 text-ochre">Niacinamide</h2>
           <p className="mt-2 max-w-none text-base leading-[1.65] text-ink md:text-[1.0625rem]">
             Niacinamide is chosen for the look of an even, healthy surface.
@@ -79,7 +79,7 @@ export default function BarrierResiliencePage() {
             Clarity Eye Contour Concentrate.
           </p>
         </div>
-        <div className="border-l-2 border-ochre pl-6">
+        <div className="sc-reveal border-t border-ochre pt-6">
           <h2 className="font-serif text-h3 text-ochre">For the neck and chest</h2>
           <p className="mt-2 max-w-none text-base leading-[1.65] text-ink md:text-[1.0625rem]">
             Clarity Neck &amp; Décolleté Crème pairs ceramides with

@@ -52,3 +52,17 @@ export function tierToMode(tier: Tier): PlanMode {
 export function modeToTier(mode: PlanMode): Tier {
   return mode === "subscription" ? "single" : mode;
 }
+
+/**
+ * Pre-order wording. CHIAREL is pre-order only until launch (owner decision
+ * 2026-12-23). One place, read by the product page, bag, checkout and order
+ * confirmation, so the four surfaces cannot drift. No ship date or charge
+ * timing is stated here: neither has been given by the owner.
+ */
+export const PREORDER = {
+  badge: "Pre-order only",
+  short: "Pre-order only. Ships after launch; we email your dispatch date.",
+  detail:
+    "Made to order in Isola del Liri, Italy, and shipped after launch. We email your dispatch date; shipping options and timing are shown at checkout.",
+  confirmation: "This is a pre-order. Nothing ships until launch, and we email your dispatch date.",
+} as const;
