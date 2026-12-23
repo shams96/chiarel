@@ -215,7 +215,7 @@ ${shareUrl}`)}`,
       <button
         type="submit"
         disabled={status === "loading"}
-        className="btn-press mt-3 w-full bg-ink py-4 text-[12px] uppercase tracking-[0.25em] text-ivory transition hover:bg-ochre disabled:cursor-wait disabled:opacity-60"
+        className="btn-press mt-3 w-full bg-ochre py-4 text-[12px] uppercase tracking-[0.25em] text-ivory transition hover:bg-garden disabled:cursor-wait disabled:opacity-60"
       >
         {status === "loading" ? "Joining the list…" : "Join the list"}
       </button>

@@ -131,7 +131,7 @@ export default function CartPageContent() {
           <p className="text-sm text-ink">Your bag is empty.</p>
           <Link
             href="/ritual"
-            className="btn-press inline-block bg-ink px-8 py-3.5 text-eyebrow uppercase text-ivory transition hover:bg-ochre"
+            className="btn-press inline-block bg-ochre px-8 py-3.5 text-eyebrow uppercase text-ivory transition hover:bg-garden"
           >
             Begin the Ritual
           </Link>
@@ -218,7 +218,7 @@ export default function CartPageContent() {
           >
             <Link
               href="/checkout"
-              className="btn-press block w-full bg-ink py-4 text-center text-eyebrow uppercase text-ivory transition hover:bg-ochre"
+              className="btn-press block w-full bg-ochre py-4 text-center text-eyebrow uppercase text-ivory transition hover:bg-garden"
             >
               {CTA.bag} · ${total}
             </Link>
@@ -275,7 +275,7 @@ export default function CartPageContent() {
             </p>
             <Link
               href="/checkout"
-              className="btn-press flex min-h-[44px] items-center whitespace-nowrap bg-ink px-8 text-eyebrow uppercase text-ivory transition hover:bg-ochre"
+              className="btn-press flex min-h-[44px] items-center whitespace-nowrap bg-ochre px-8 text-eyebrow uppercase text-ivory transition hover:bg-garden"
             >
               {CTA.bag}
             </Link>

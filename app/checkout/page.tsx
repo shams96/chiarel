@@ -221,7 +221,7 @@ export default function CheckoutPage() {
           <p className="text-sm text-ink">Your bag is empty.</p>
           <Link
             href="/ritual"
-            className="btn-press inline-block bg-ink px-8 py-3.5 text-eyebrow uppercase text-ivory transition hover:bg-ochre"
+            className="btn-press inline-block bg-ochre px-8 py-3.5 text-eyebrow uppercase text-ivory transition hover:bg-garden"
           >
             Begin the Ritual
           </Link>
@@ -407,7 +407,7 @@ export default function CheckoutPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="btn-press mt-2 min-h-[44px] w-full bg-ink py-4 text-eyebrow uppercase text-ivory transition hover:bg-ochre disabled:cursor-wait disabled:opacity-60"
+              className="btn-press mt-2 min-h-[44px] w-full bg-ochre py-4 text-eyebrow uppercase text-ivory transition hover:bg-garden disabled:cursor-wait disabled:opacity-60"
             >
               {submitting ? "Continuing to payment…" : `${CTA.pay} · $${total}`}
             </button>

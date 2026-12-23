@@ -10,7 +10,7 @@ const config: Config = {
     extend: {
       // Colours are CSS variables (RGB triplets, values in globals.css) so Day and
       // Evening share every class; `<alpha-value>` keeps opacity utilities (ink/15) working.
-      // Day values are the brand hexes: ink #1D1D1F, cloud #F5F5F7, ochre #9B4722, garden #1F5129.
+      // Day values (Quiet European Luxury): ink #040B15, cloud #F7F3EE, ochre #640000, garden #420001, champagne #B67E7D.
       colors: {
         cloud: "rgb(var(--c-cloud) / <alpha-value>)",
         ochre: "rgb(var(--c-ochre) / <alpha-value>)",

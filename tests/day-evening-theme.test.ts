@@ -31,12 +31,22 @@ describe("tokens", () => {
     }
   });
 
-  it("Day is the brand palette exactly", () => {
-    expect(day.ink).toEqual([29, 29, 31]); // #1D1D1F
-    expect(day.cloud).toEqual([245, 245, 247]); // #F5F5F7
-    expect(day.ochre).toEqual([155, 71, 34]); // #9B4722
-    expect(day.garden).toEqual([31, 81, 41]); // #1F5129
-    expect(day.champagne).toEqual([214, 197, 160]); // #D6C5A0
+  it("Day is the approved Quiet European Luxury palette exactly", () => {
+    expect(day.ink).toEqual([4, 11, 21]); // Midnight Navy #040B15
+    expect(day.cloud).toEqual([247, 243, 238]); // Warm Ivory #F7F3EE
+    expect(day.ochre).toEqual([100, 0, 0]); // Classic Burgundy #640000
+    expect(day.garden).toEqual([66, 0, 1]); // Deep Rouge #420001
+    expect(day.champagne).toEqual([182, 126, 125]); // Dusty Rose #B67E7D
+    expect(day.ivory).toEqual([255, 255, 255]); // White #FFFFFF
+  });
+
+  it("Day text and fills meet WCAG AA (Dusty Rose is decorative, never small text on white)", () => {
+    expect(ratio(day.ink, day.cloud)).toBeGreaterThanOrEqual(7); // navy on warm ivory
+    expect(ratio(day.ochre, day.cloud)).toBeGreaterThanOrEqual(7); // burgundy on warm ivory
+    expect(ratio(day.ochre, day.ivory)).toBeGreaterThanOrEqual(7); // burgundy on white
+    expect(ratio(day.ivory, day.ochre)).toBeGreaterThanOrEqual(7); // white on a burgundy fill
+    expect(ratio(day.ivory, day.garden)).toBeGreaterThanOrEqual(7); // white on a deep rouge fill
+    expect(ratio(day.champagne, day.ink)).toBeGreaterThanOrEqual(4.5); // rose on navy
   });
 
   it("Evening defines every token Day defines", () => {
@@ -140,16 +150,16 @@ describe("logos", () => {
 });
 
 describe("opulence in Evening", () => {
-  it("solid terracotta and green fills keep their Day jewel palette (no pastel blocks)", () => {
-    expect(css).toMatch(/\[data-theme="dark"\] \.bg-ochre,\s*\[data-theme="dark"\] \.bg-garden \{\s*--c-ink: 29 29 31;/);
+  it("solid burgundy and deep rouge fills keep their Day jewel palette (no pastel blocks)", () => {
+    expect(css).toMatch(/\[data-theme="dark"\] \.bg-ochre,\s*\[data-theme="dark"\] \.bg-garden \{\s*--c-ink: 4 11 21;/);
   });
-  it("Evening hairlines are champagne gold", () => {
+  it("Evening hairlines are Dusty Rose", () => {
     expect(evening.soft).toEqual(evening.champagne);
     expect(css).toMatch(/\[data-theme="dark"\] \.border-ink\\\/10,[\s\S]*?border-color: rgb\(var\(--c-champagne\) \/ 0\.28\)/);
   });
-  it("the page is a warm espresso, not neutral grey", () => {
+  it("the page is Midnight Navy, not neutral grey or black", () => {
     const [r, , b] = evening.cloud;
-    expect(r).toBeGreaterThan(b); // warm: red above blue
+    expect(b).toBeGreaterThan(r); // cool navy: blue above red
     expect(lum(evening.cloud)).toBeLessThan(0.01);
   });
   it("the toggle opens the new theme as a circle (View Transitions) over 900ms, with a fallback", () => {

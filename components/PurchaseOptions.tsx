@@ -195,7 +195,7 @@ export default function PurchaseOptions({
         id={PURCHASE_CTA_ID}
         type="button"
         onClick={() => add(slug, tierToMode(tier))}
-        className="btn-press mt-3 w-full bg-ink py-4 text-[12px] uppercase tracking-[0.25em] text-ivory transition hover:bg-ochre"
+        className="btn-press mt-3 w-full bg-ochre py-4 text-[12px] uppercase tracking-[0.25em] text-ivory transition hover:bg-garden"
       >
         {addCtaLabel(tier)}
       </button>

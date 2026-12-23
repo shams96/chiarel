@@ -280,7 +280,7 @@ describe("Outlined display type has a visible stroke (regression: it was transpa
     expect(css).toMatch(/\.ladder > span \{[^}]*-webkit-text-stroke: 1px rgb\(var\(--c-ink\)\)/);
   });
   it("light-on-ochre outline type overrides the stroke colour", () => {
-    expect(src("components/home/HomeItaly.tsx")).toContain("[--out-stroke:#F8F6F1]");
+    expect(src("components/home/HomeItaly.tsx")).toContain("[--out-stroke:#F7F3EE]");
   });
   it("every outlined element is decorative: an aria-hidden ancestor within a few lines", () => {
     for (const f of ["components/RoutineBand.tsx", "components/home/HomeItaly.tsx"]) {

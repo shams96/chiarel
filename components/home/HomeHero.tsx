@@ -46,7 +46,7 @@ export default function HomeHero() {
             <div className="mt-8 md:mt-10">
               <Link
                 href="/ritual"
-                className="btn-press inline-flex min-h-[48px] items-center bg-ink px-10 text-eyebrow uppercase text-ivory transition hover:bg-ochre"
+                className="btn-press inline-flex min-h-[48px] items-center bg-ochre px-10 text-eyebrow uppercase text-ivory transition hover:bg-garden"
               >
                 See the two-step morning ritual
               </Link>
@@ -79,7 +79,7 @@ export default function HomeHero() {
           <div className="relative order-first col-span-4 md:col-span-6 lg:order-none lg:col-span-6 lg:col-start-7">
             <div
               className="relative aspect-[5/4] w-full bg-ochre lg:aspect-[100/115]"
-              style={{ backgroundImage: "linear-gradient(155deg, rgb(255 255 255 / 0.06) 0%, rgb(50 49 45 / 0.34) 100%)" }}
+              style={{ backgroundImage: "linear-gradient(155deg, rgb(255 255 255 / 0.06) 0%, rgb(66 0 1 / 0.45) 100%)" }}
             >
               <div className="absolute -bottom-4 -right-4 left-4 top-4 border border-ink md:-bottom-6 md:-right-6 md:left-6 md:top-6 lg:-bottom-8 lg:-right-8 lg:left-12 lg:top-12">
                 <ResponsiveImage

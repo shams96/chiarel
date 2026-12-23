@@ -150,7 +150,7 @@ export default function CodeLogin({ googleEnabled = false, returnTo = "/account"
   const input =
     "w-full border border-ink/30 bg-white/60 px-4 py-3 text-[16px] text-ink outline-none transition focus:border-garden focus-visible:ring-2 focus-visible:ring-garden/40 disabled:opacity-70";
   const primary =
-    "flex min-h-[48px] w-full items-center justify-center bg-garden px-5 py-3 text-[14px] uppercase tracking-[0.18em] text-white transition-colors hover:bg-ink disabled:cursor-not-allowed disabled:opacity-70";
+    "flex min-h-[48px] w-full items-center justify-center bg-ochre px-5 py-3 text-[14px] uppercase tracking-[0.18em] text-white transition-colors hover:bg-garden disabled:cursor-not-allowed disabled:opacity-70";
 
   return (
     <div className={compact ? "" : "w-full max-w-md"}>
@@ -191,7 +191,7 @@ export default function CodeLogin({ googleEnabled = false, returnTo = "/account"
               {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
               <a
                 href={`/api/auth/google/start?intent=customer&return_to=${encodeURIComponent(returnTo)}`}
-                className="flex min-h-[48px] w-full items-center justify-center border border-garden px-5 py-3 text-[14px] uppercase tracking-[0.18em] text-garden transition-colors hover:bg-garden hover:text-white"
+                className="flex min-h-[48px] w-full items-center justify-center border border-ochre px-5 py-3 text-[14px] uppercase tracking-[0.18em] text-ochre transition-colors hover:bg-ochre hover:text-white"
               >
                 Continue with Google
               </a>

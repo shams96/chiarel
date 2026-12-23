@@ -2,11 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Colour tokens, Day and Evening (docs: claudedocs/specs/day-evening-theme).
+/* Palette (Quiet European Luxury, approved direction). Token NAMES are unchanged so every
+   component picks the palette up from here: ink = Midnight Navy #040B15, cloud = Warm Ivory
+   #F7F3EE (the dominant ground), ivory/white = White, ochre = Classic Burgundy #640000,
+   garden = Deep Rouge #420001, champagne = Dusty Rose #B67E7D, peach/peachdust = a Dusty Rose
+   tint. Product-coded colours (lib/color.ts) describe real packaging and are not remapped.
+
+   Colour tokens, Day and Evening (docs: claudedocs/specs/day-evening-theme).
    RGB triplets so Tailwind's opacity utilities work. Day is the default and is
    the brand palette exactly. Evening is the same palette inverted: the page is
    brand ink, text is cloud, and the accents are lightened to keep AA contrast
-   (ochre 5.98:1 and garden 5.98:1 on the Evening page). Pairs invert together
+   (Dusty Rose 5.9:1 on the Evening page). Pairs invert together
    (dark text on a light fill becomes light text on a dark fill), so components
    need no theme classes. The admin console is pinned to Day with data-theme="light". */
 :root,
@@ -16,35 +22,37 @@
    untouched. Pairs stay AA because the whole Day set applies inside the fill. */
 [data-theme="dark"] .bg-ochre,
 [data-theme="dark"] .bg-garden {
-  --c-ink: 29 29 31;
-  --c-soft: 50 49 45;
-  --c-cloud: 245 245 247;
-  --c-ochre: 155 71 34;
-  --c-garden: 31 81 41;
-  --c-peach: 250 214 201;
-  --c-ocean: 12 45 56;
-  --c-champagne: 214 197 160;
-  --c-ivory: 255 255 255;
+  --c-ink: 4 11 21; /* Midnight Navy #040B15: type, navigation, dark sections */
+  --c-soft: 53 57 64; /* navy lifted toward ivory: secondary text */
+  --c-cloud: 247 243 238; /* Warm Ivory #F7F3EE: the dominant page background */
+  --c-ochre: 100 0 0; /* Classic Burgundy #640000: buttons, links, accents */
+  --c-garden: 66 0 1; /* Deep Rouge #420001: premium feature fills, selected emphasis */
+  --c-peach: 235 222 218; /* Dusty Rose at ~18% over ivory: a subtle rose ground */
+  --c-ocean: 4 11 21;
+  --c-champagne: 182 126 125; /* Dusty Rose #B67E7D: restrained decorative detail */
+  --c-ivory: 255 255 255; /* White #FFFFFF: clean product and information sections */
   --c-white: 255 255 255;
-  --c-peachdust: 240 216 204;
-  --c-scrim: 29 29 31;
+  --c-peachdust: 235 222 218;
+  --c-scrim: 4 11 21;
   color-scheme: light;
 }
 /* An explicit Day wrapper (data-theme="light" below the root) also resets text colour, which
    would otherwise be inherited from the Evening page. */
 [data-theme="light"]:not(:root) { color: rgb(var(--c-ink)); }
+/* A navy feature section on a Day page (data-theme="dark" below the root) sets its own ivory type. */
+[data-theme="dark"]:not(:root) { color: rgb(var(--c-ink)); }
 [data-theme="dark"] {
-  --c-ink: 245 240 232;
-  --c-soft: 214 197 160;
-  --c-cloud: 24 20 18;
-  --c-ochre: 217 133 94;
-  --c-garden: 122 164 130;
-  --c-peach: 74 54 48;
-  --c-ocean: 12 45 56;
-  --c-champagne: 214 197 160;
-  --c-ivory: 37 32 29;
-  --c-white: 37 32 29;
-  --c-peachdust: 46 38 34;
+  --c-ink: 247 243 238; /* Warm Ivory type on the navy page */
+  --c-soft: 182 126 125;
+  --c-cloud: 4 11 21; /* Midnight Navy page */
+  --c-ochre: 182 126 125; /* accents lighten to Dusty Rose to keep AA on navy (5.9:1) */
+  --c-garden: 182 126 125;
+  --c-peach: 66 0 1;
+  --c-ocean: 4 11 21;
+  --c-champagne: 182 126 125;
+  --c-ivory: 12 22 36; /* raised navy surface */
+  --c-white: 12 22 36;
+  --c-peachdust: 30 12 18;
   --c-scrim: 0 0 0;
   color-scheme: dark;
 }
@@ -94,6 +102,15 @@ html.theme-fade *::after {
 .logo-evening { display: none; }
 [data-theme="dark"] .logo-day { display: none; }
 [data-theme="dark"] .logo-evening { display: contents; }
+/* Footer.tsx is untouched. Its page-level ground becomes Midnight Navy here, and link hovers on
+   its burgundy card use white, because Dusty Rose on burgundy is only 4.1:1. */
+footer.bg-cloud { background-color: rgb(var(--c-ink)); border-color: rgb(var(--c-champagne) / 0.25); }
+[data-theme="dark"] footer.bg-cloud { background-color: rgb(var(--c-ivory)); }
+footer .bg-ochre a:hover, footer .bg-ochre button:hover { color: rgb(var(--c-white)); }
+/* Its legal line is set in ink, which is navy on the navy Day footer: use the ivory token there. */
+[data-theme="light"] footer.bg-cloud .text-ink { color: rgb(var(--c-cloud)); }
+/* Its outlined wordmarks carry an inline gold stroke; recolour them to Dusty Rose without editing Footer.tsx. */
+footer [style*="text-stroke"] { -webkit-text-stroke-color: rgb(var(--c-champagne) / 0.6) !important; }
 /* Footer.tsx is untouched; this keeps its hover accent readable on the Evening terracotta card. */
 [data-theme="dark"] footer a:hover { color: rgb(var(--c-white)); }
 

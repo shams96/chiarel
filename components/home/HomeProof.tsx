@@ -26,18 +26,19 @@ const ingredients = [
 
 export default function HomeProof() {
   return (
-    <section className="section-y-lg bg-cloud">
+    <section data-theme="dark" className="section-y-lg bg-cloud">
       <div className="mx-auto w-full max-w-container px-margin">
         <Reveal className="max-w-2xl">
           <SectionHeading
+            tone="light"
             lead="CHIAREL formulates with established, well-known ingredients rather than novel, unstudied compounds. Here is what each one is there for."
           >
             The Ingredients Behind the Formulas
           </SectionHeading>
         </Reveal>
-        <ul className="mt-12 grid gap-px border border-champagne bg-champagne sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {ingredients.map((item, i) => (
-            <li key={item.name} className="bg-ivory">
+            <li key={item.name} className="border border-champagne/60 bg-ivory">
               <Reveal delay={i * 0.08} className="flex h-full flex-col p-7 md:p-8">
                 <span aria-hidden="true" className="font-serif text-[13px] tracking-[0.2em] text-ochre">
                   {String(i + 1).padStart(2, "0")}
