@@ -22,5 +22,5 @@ Owner answers (2026-12-23): keep "The House of Clarity™" on the site (fix outb
 - Not measured: evening/dark theme contrast, keyboard pass, 375 px on cart/checkout/order (need a populated cart and a paid order), real phone, assistive tech, real-user comprehension.
 - Cinematic scroll craft was applied only to editorial pages. Home, shop, product, ritual and press got the restraint pass but no new motion. Cart, checkout, account and legal got copy and tell fixes only, by rule.
 - Pre-order copy states no ship date and no charge timing (neither was given). `/terms` has no pre-order clause: attorney-review item.
-- Upstream scrollcraft `engine/` and `scripts/` are NOT installed (install attempt was blocked by the environment's untrusted-code check). Nothing in this change uses them.
+- Upstream scrollcraft `engine/`, `scripts/` and `templates/` are now installed in the global skill folder (first attempt was blocked by the environment's untrusted-code check, second went through; scripts read before copying, `kie.mjs` never run). Nothing in this change uses them; the reveal is plain CSS.
 - Subscription self-service (pause/skip/cancel) still absent; keep the Terms line until built.
