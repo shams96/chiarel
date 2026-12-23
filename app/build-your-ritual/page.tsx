@@ -66,7 +66,7 @@ export default function BuildYourRitualPage() {
       <PageHead lines={["Build Your", "Ritual"]}>
         <p>
           Choose exactly the steps your skin needs from the five-product CHIAREL
-          ritual. Each is priced and delivered on its own — nothing is bundled
+          ritual. Each is priced and delivered on its own, nothing is bundled
           into a set price, so what you leave out costs you nothing.
         </p>
       </PageHead>

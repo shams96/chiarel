@@ -9,7 +9,7 @@ export default function StagingBanner() {
       role="status"
       className="pointer-events-none fixed inset-x-0 bottom-0 z-[9999] bg-ink/90 py-1 text-center text-[12px] font-medium uppercase tracking-widest text-white"
     >
-      STAGING — not the live store
+      STAGING: not the live store
     </div>
   );
 }

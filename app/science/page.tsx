@@ -71,7 +71,7 @@ export default function SciencePage() {
       <div className="col-span-full lg:col-span-8 lg:col-start-5 lg:row-start-1">
       <div className="space-y-8">
         {entries.map((e) => (
-          <div key={e.slug} className="border-l-2 border-champagne pl-6">
+          <div key={e.slug} className="sc-reveal border-t border-champagne pt-6">
             <h2 className="font-serif text-h3 text-ochre">{e.name}</h2>
             <p className="mt-1 text-eyebrow uppercase text-ink">
               {e.answers}

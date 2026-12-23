@@ -34,26 +34,26 @@ export default function HousePage() {
       </aside>
 
       <div className="text-body text-ink col-span-full lg:col-span-8 lg:col-start-5">
-        <section className="border-t border-ink/10 pt-10 first:border-t-0 first:pt-0 [&:not(:first-child)]:mt-10">
+        <section className="sc-reveal border-t border-ink/10 pt-10 first:border-t-0 first:pt-0 [&:not(:first-child)]:mt-10">
           <h2 className="font-serif text-h3 text-ochre">Isola del Liri</h2>
           <p className="mt-2 max-w-2xl">
             An hour and a half from Rome, in the Liri valley of central Italy,
-            stands a town built around a waterfall — the Cascata Grande falls
+            stands a town built around a waterfall, the Cascata Grande falls
             through Isola del Liri itself. It is here, with our manufacturing
             partner Natural You Srl, that CHIAREL™ formulations are crafted.
           </p>
         </section>
-        <section className="border-t border-ink/10 pt-10 first:border-t-0 first:pt-0 [&:not(:first-child)]:mt-10">
+        <section className="sc-reveal border-t border-ink/10 pt-10 first:border-t-0 first:pt-0 [&:not(:first-child)]:mt-10">
           <h2 className="font-serif text-h3 text-ochre">A Red Drawn From the Land</h2>
           <p className="mt-2 max-w-2xl">
             Red Ochre is not a packaging colour chosen from a swatch book. It is
-            the colour of Isola del Liri itself — the terracotta, clay, and
-            sun-warmed stone of the Liri valley — carried into the House as
+            the colour of Isola del Liri itself, the terracotta, clay, and
+            sun-warmed stone of the Liri valley, carried into the House as
             its one signature red. The water stays water. The green stays
             green. Only the red is CHIAREL&rsquo;s.
           </p>
         </section>
-        <section className="border-t border-ink/10 pt-10 first:border-t-0 first:pt-0 [&:not(:first-child)]:mt-10">
+        <section className="sc-reveal border-t border-ink/10 pt-10 first:border-t-0 first:pt-0 [&:not(:first-child)]:mt-10">
           <h2 className="font-serif text-h3 text-ochre">Where It Began</h2>
           <p className="mt-2 max-w-2xl">
             The question started at a kitchen table, not a lab: one household,
@@ -65,7 +65,7 @@ export default function HousePage() {
             serve it should not pretend otherwise.
           </p>
         </section>
-        <section className="border-t border-ink/10 pt-10 first:border-t-0 first:pt-0 [&:not(:first-child)]:mt-10">
+        <section className="sc-reveal border-t border-ink/10 pt-10 first:border-t-0 first:pt-0 [&:not(:first-child)]:mt-10">
           <h2 className="font-serif text-h3 text-ochre">Modern Biological Stress™</h2>
           <p className="mt-2 max-w-2xl">
             A working woman&rsquo;s day asks a great deal of her body and her
@@ -77,23 +77,23 @@ export default function HousePage() {
             mission, Advancing Cellular Clarity™.
           </p>
         </section>
-        <section className="border-t border-ink/10 pt-10 first:border-t-0 first:pt-0 [&:not(:first-child)]:mt-10">
+        <section className="sc-reveal border-t border-ink/10 pt-10 first:border-t-0 first:pt-0 [&:not(:first-child)]:mt-10">
           <h2 className="font-serif text-h3 text-ochre">Clarity</h2>
           <p className="mt-2 max-w-2xl">
             Five formulations, each made for one purpose. Each carries the name
             of our mission: Clarity.
           </p>
         </section>
-        <section className="border-t border-ink/10 pt-10 first:border-t-0 first:pt-0 [&:not(:first-child)]:mt-10">
+        <section className="sc-reveal border-t border-ink/10 pt-10 first:border-t-0 first:pt-0 [&:not(:first-child)]:mt-10">
           <h2 className="font-serif text-h3 text-ochre">La Bella Figura</h2>
           <p className="mt-2 max-w-2xl">
-            The Italian art of presenting one&rsquo;s best self — not vanity,
+            The Italian art of presenting one&rsquo;s best self, not vanity,
             but discipline and quiet confidence. It is the cultural philosophy
             of the House: skincare as a considered daily practice, never a
             performance.
           </p>
         </section>
-        <section className="border-t border-ink/10 pt-10 first:border-t-0 first:pt-0 [&:not(:first-child)]:mt-10">
+        <section className="sc-reveal border-t border-ink/10 pt-10 first:border-t-0 first:pt-0 [&:not(:first-child)]:mt-10">
           <h2 className="font-serif text-h3 text-ochre">Formulated By</h2>
           <p className="mt-2 max-w-2xl">
             Natural You Srl is guided by Grazia Savoriti, a pharmacist with
@@ -111,7 +111,7 @@ export default function HousePage() {
             .
           </p>
         </section>
-        <section className="border-t border-ink/10 pt-10 first:border-t-0 first:pt-0 [&:not(:first-child)]:mt-10">
+        <section className="sc-reveal border-t border-ink/10 pt-10 first:border-t-0 first:pt-0 [&:not(:first-child)]:mt-10">
           <h2 className="font-serif text-h3 text-ochre">A Considered Practice</h2>
           <p className="mt-2 max-w-2xl">
             Small, made-to-order batches. Glass bottles and jars. Every active

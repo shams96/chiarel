@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "What is Bifida Ferment Lysate?",
-    a: "Bifida Ferment Lysate is a postbiotic — the lysate of fermented Bifidobacterium species. It is an established ingredient used across cosmetic formulation, not a CHIAREL-exclusive ingredient.",
+    a: "Bifida Ferment Lysate is a postbiotic: the lysate of fermented Bifidobacterium species. It is an established ingredient used across cosmetic formulation, not a CHIAREL-exclusive ingredient.",
   },
   {
     q: "What does a postbiotic do for skin?",
@@ -19,7 +19,7 @@ const faqs = [
   },
   {
     q: "Is this different from a probiotic?",
-    a: "Yes. A probiotic is a live microorganism; a postbiotic like a ferment lysate is the (non-living) byproduct of fermentation — often better suited to shelf-stable formulation.",
+    a: "Yes. A probiotic is a live microorganism; a postbiotic like a ferment lysate is the (non-living) byproduct of fermentation, often better suited to shelf-stable formulation.",
   },
   {
     q: "Which CHIAREL products contain it?",
@@ -57,27 +57,27 @@ export default function BifidaPage() {
       </p>
 
       <section className="mt-16 space-y-16">
-        <div className="border-l-2 border-champagne pl-6">
+        <div className="sc-reveal border-t border-champagne pt-6">
           <h2 className="font-serif text-h3 text-ochre">What it is</h2>
           <p className="mt-2 max-w-none text-base leading-[1.65] text-ink md:text-[1.0625rem]">
             A postbiotic lysate derived from fermented Bifidobacterium.
             Widely used across cosmetic formulation.
           </p>
         </div>
-        <div className="border-l-2 border-champagne pl-6">
+        <div className="sc-reveal border-t border-champagne pt-6">
           <h2 className="font-serif text-h3 text-ochre">How it works</h2>
           <p className="mt-2 max-w-none text-base leading-[1.65] text-ink md:text-[1.0625rem]">
             Used here for the look and feel of a comfortable surface.
           </p>
         </div>
-        <div className="border-l-2 border-champagne pl-6">
+        <div className="sc-reveal border-t border-champagne pt-6">
           <h2 className="font-serif text-h3 text-ochre">Associated outcomes</h2>
           <ul className="mt-2 max-w-none list-disc space-y-1 pl-5 text-base leading-[1.65] text-ink md:text-[1.0625rem]">
             <li>Skin that feels comfortable and balanced</li>
             <li>The look of a healthy, even surface</li>
           </ul>
         </div>
-        <div className="border-l-2 border-ochre pl-6">
+        <div className="sc-reveal border-t border-ochre pt-6">
           <h2 className="font-serif text-h3 text-ochre">How CHIAREL formulates with it</h2>
           <p className="mt-2 max-w-none text-base leading-[1.65] text-ink md:text-[1.0625rem]">
             Found in four products: Clarity Essence, Clarity Day Crème,

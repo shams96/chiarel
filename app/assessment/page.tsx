@@ -76,7 +76,7 @@ export default function AssessmentPage() {
                       href={productHref(p.slug)}
                       className="tabular-nums border-b border-ochre pb-0.5 text-eyebrow uppercase text-ochre"
                     >
-                      View — ${p.price!.subscription} with subscription
+                      View · ${p.price!.subscription} with subscription
                     </Link>
                     <button
                       onClick={() => add(p.slug, "subscription")}

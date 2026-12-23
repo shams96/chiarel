@@ -22,14 +22,14 @@ export default function ThreeSkinsPage() {
       <div className="mt-10 space-y-6 text-base leading-[1.65] text-ink md:text-[1.0625rem] [&>p]:max-w-none">
         <p>
           The question started at a kitchen table, not a lab: one household,
-          three different skin types — reactive, combination, mature — and a
+          three different skin types, reactive, combination, mature, and a
           bathroom cabinet that couldn&rsquo;t keep up with any of them.
           Every formula on the market seemed built for one skin and merely
           tolerated by the other two.
         </p>
         <p>
           That question needed a real answer, not a home remedy. It led to
-          Isola del Liri, Italy, and to a partnership with Natural You Srl —
+          Isola del Liri, Italy, and to a partnership with Natural You Srl,
           each formulation developed by the House of CHIAREL as a team effort,
           with CHIAREL&rsquo;s pharmacist, Grazia Savoriti, rather than adapted from someone
           else&rsquo;s default.
@@ -37,7 +37,7 @@ export default function ThreeSkinsPage() {
         <p>
           The premise was never <em>who might like this</em>. It was harder
           than that: why does an entire category still ask everyone to
-          trust the same formula? Skin is not one thing — a house built to
+          trust the same formula? Skin is not one thing, a house built to
           serve it shouldn&rsquo;t pretend otherwise.
         </p>
         <p>

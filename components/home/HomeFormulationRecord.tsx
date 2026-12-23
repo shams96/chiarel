@@ -25,7 +25,7 @@ export default function HomeFormulationRecord() {
   return (
     <section className="section-y bg-cloud" id="formulation-record">
       <div className="section-x">
-        <div className="border border-champagne border-l-4 border-l-ochre bg-white px-6 py-8 md:px-10 md:py-10">
+        <div className="border border-champagne bg-white px-6 py-8 md:px-10 md:py-10">
           <p className="mb-8 max-w-2xl text-[15px] leading-relaxed text-ink" data-formulation-statement>
             {formulationLine()} {FREE_FROM_SENTENCE}
           </p>

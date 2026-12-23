@@ -110,7 +110,7 @@ describe("staging (APP_ENV=staging)", () => {
   it("renders the banner", () => {
     const el = StagingBanner() as { props: { children: string } } | null;
     expect(el).not.toBeNull();
-    expect(el!.props.children).toBe("STAGING — not the live store");
+    expect(el!.props.children).toBe("STAGING: not the live store");
   });
   it("dispute scheduler is a no-op: no check, no timer, no mail", () => {
     const si = vi.spyOn(globalThis, "setInterval");

@@ -72,7 +72,7 @@ const faqs = [
   {
     question: "Who formulates CHIAREL?",
     answer:
-      "Every CHIAREL formulation is developed by the House of CHIAREL as a team effort. The team includes Grazia Savoriti, a pharmacist specialising in cosmetic and nutraceutical research. Its work runs from Clarity Essence's peptides to Clarity Day Crème's ceramides. Each batch is then produced fresh, to order, in Isola del Liri, Italy — never manufactured in bulk ahead of demand.",
+      "Every CHIAREL formulation is developed by the House of CHIAREL as a team effort. The team includes Grazia Savoriti, a pharmacist specialising in cosmetic and nutraceutical research. Its work runs from Clarity Essence's peptides to Clarity Day Crème's ceramides. Each batch is then produced fresh, to order, in Isola del Liri, Italy, never manufactured in bulk ahead of demand.",
   },
   {
     question: "Where can I buy CHIAREL?",
@@ -87,7 +87,7 @@ const faqs = [
   {
     question: "Where is CHIAREL made?",
     answer:
-      "CHIAREL formulas are produced in Isola del Liri, Italy, with manufacturing partner Natural You Srl. Formulation uses water drawn where the Liri meets the Fibreno — a river fed entirely by limestone karst springs, with no surface tributaries of its own. Formulation happens on-site, so every CHIAREL batch is produced fresh, to order — never held in standing inventory.",
+      "CHIAREL formulas are produced in Isola del Liri, Italy, with manufacturing partner Natural You Srl. Formulation uses water drawn where the Liri meets the Fibreno, a river fed entirely by limestone karst springs, with no surface tributaries of its own. Formulation happens on-site, so every CHIAREL batch is produced fresh, to order, never held in standing inventory.",
   },
   {
     question: "What is the CHIAREL ritual?",

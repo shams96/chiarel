@@ -21,12 +21,12 @@ const launchSkus = products.filter((p) => p.launchStatus === "launch");
 const assets = [
   {
     file: "CHIAREL_Wordmark_RedOchre.svg",
-    label: "Wordmark — Red Ochre",
+    label: "Wordmark, Red Ochre",
     bg: "bg-ivory",
   },
   {
     file: "CHIAREL_Wordmark_PeachDust.svg",
-    label: "Wordmark — Peach Dust",
+    label: "Wordmark, Peach Dust",
     bg: "bg-ocean",
   },
   {
@@ -70,7 +70,7 @@ export default function PressPage() {
               Mission
             </dt>
             <dd className="mt-1 max-w-xl">
-              Advancing Cellular Clarity™ — supporting the skin&rsquo;s own
+              Advancing Cellular Clarity™, supporting the skin&rsquo;s own
               intelligence against Modern Biological Stress™, with restraint,
               precision, and respect for the skin&rsquo;s biology.
             </dd>
@@ -80,7 +80,7 @@ export default function PressPage() {
               Founding Story
             </dt>
             <dd className="mt-1 max-w-xl">
-              The question started at a kitchen table, not a lab — one
+              The question started at a kitchen table, not a lab, one
               household, three different skin types (reactive, combination,
               mature), and no formulation house precise enough to serve all
               three with equal rigor. That question became the brief, formulated
@@ -99,9 +99,9 @@ export default function PressPage() {
               Provenance
             </dt>
             <dd className="mt-1 max-w-xl">
-              Formulated in Isola del Liri, Italy — a town in the Liri valley
+              Formulated in Isola del Liri, Italy, a town in the Liri valley
               built around the Cascata Grande waterfall, roughly an hour and
-              a half from Rome — in partnership with manufacturing partner
+              a half from Rome, in partnership with manufacturing partner
               Natural You Srl.{" "}
               <Link href="/house" className="border-b border-ochre text-ochre">
                 More on the House

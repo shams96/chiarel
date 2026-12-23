@@ -320,7 +320,7 @@
     "launchStatus": "launch",
     "productColorToken": "Formal Garden",
     "howToUse": [
-      "Use a small amount — approximately lentil-sized for the full face.",
+      "Use a small amount, approximately lentil-sized for the full face.",
       "Warm thoroughly between your fingertips.",
       "Press and smooth onto slightly damp skin after Clarity Essence™.",
       "Use in the evening."
@@ -525,7 +525,7 @@
     "productColorToken": "Peach Dust",
     "howToUse": [
       "Made for the evening, after Clarity Essence™; it may be used morning or night.",
-      "Use a light touch around the orbital bone — avoid the immediate lash line."
+      "Use a light touch around the orbital bone; avoid the immediate lash line."
     ],
     "howToUseSource": "app/journal/chiarel-ritual-guide/page.tsx",
     "actives": [

@@ -29,17 +29,17 @@ export function HomePhilosophy() {
           <Eyebrow className="text-ochre">
             <span id="the-house-heading">The House</span>
           </Eyebrow>
-          <p className="mt-6 border-l-2 border-ochre pl-6 font-serif text-h3 text-ink md:text-h2">
+          <p className="mt-6 border-t border-ochre pt-6 font-serif text-h3 text-ink md:text-h2">
             &ldquo;Skin is not one thing. A house built to serve it should not
             pretend otherwise.&rdquo;
           </p>
           <p className="mt-8 max-w-measure text-body text-ink">
-            The House began as a question at a kitchen table —
+            The House began as a question at a kitchen table,
             the working method still holds: start with the biology in front
             of you, formulate it properly, and name the ingredients that
             matter. Advancing Cellular Clarity™ against Modern Biological
             Stress™ is the mission behind every formula. It is
-            the same discipline behind La Bella Figura — presenting one&rsquo;s
+            the same discipline behind La Bella Figura, presenting one&rsquo;s
             best self, quietly, without announcement.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-7">

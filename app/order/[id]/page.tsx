@@ -5,7 +5,7 @@ import { db } from "@/lib/db";
 import { stripe } from "@/lib/stripe";
 import { getOrCreateCart } from "@/lib/cart-server";
 import { settleCheckoutSession } from "@/lib/order-payment";
-import { PLAN_NAME } from "@/lib/plan-labels";
+import { PLAN_NAME, PREORDER } from "@/lib/plan-labels";
 import TrackPurchase from "@/components/TrackPurchase";
 import RefreshBag from "@/components/RefreshBag";
 import { getProduct } from "@/lib/products";
@@ -122,18 +122,21 @@ export default async function OrderConfirmationPage({
       {isPaid && <p className="mb-3 text-eyebrow uppercase text-ochre">Welcome to the House of Clarity</p>}
       <h1 className="font-serif text-3xl">Thank you, {order.firstName}.</h1>
       {isPaid ? (
+        <>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink">
           Payment received. Order{" "}
           <span className="font-medium text-ink">#{order.id.slice(-8).toUpperCase()}</span>{" "}
           is confirmed
-          {order.confirmationEmailAt ? ` — a confirmation has been sent to ${order.email}.` : "."}
+          {order.confirmationEmailAt ? `. A confirmation has been sent to ${order.email}.` : "."}
         </p>
+        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink">{PREORDER.confirmation}</p>
+        </>
       ) : (
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink">
           We couldn&rsquo;t confirm payment for order{" "}
           <span className="font-medium text-ink">#{order.id.slice(-8).toUpperCase()}</span>{" "}
           yet. If you completed checkout, please{" "}
-          <Link href="/contact" className="tap-area underline">contact us</Link> — otherwise no
+          <Link href="/contact" className="tap-area underline">contact us</Link>, otherwise no
           charge has been made.
         </p>
       )}

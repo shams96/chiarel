@@ -26,6 +26,6 @@ export const journalEntries = [
     title: "Reading a Label Like the House Does",
     tag: "The Science",
     excerpt:
-      "Outcome language over promise language — how CHIAREL™ chooses its words, and the words it retires.",
+      "Outcome language over promise language: how CHIAREL™ chooses its words, and the words it retires.",
   },
 ];
