@@ -31,6 +31,36 @@ describe("/api/health", () => {
     expect(JSON.stringify(badBody)).not.toContain("secret host details");
   });
 
+  it("?mail=1 reports whether mail is configured, as booleans, without touching the database or leaking values", async () => {
+    const keys = ["HOSTINGER_SMTP_HOST", "HOSTINGER_SMTP_PORT", "HOSTINGER_SMTP_USER", "HOSTINGER_SMTP_PASS", "ACCOUNTS_SMTP_USER", "ACCOUNTS_SMTP_PASS", "ACCOUNTS_SMTP_PASSWORD"];
+    const saved = Object.fromEntries(keys.map((k) => [k, process.env[k]]));
+    try {
+      for (const k of keys) delete process.env[k];
+      const none = await (await GET(req("?mail=1"))).json();
+      expect(none.mail).toEqual({ orders: false, accounts: false });
+
+      Object.assign(process.env, {
+        HOSTINGER_SMTP_HOST: "smtp.example.test",
+        HOSTINGER_SMTP_PORT: "465",
+        HOSTINGER_SMTP_USER: "orders@example.test",
+        HOSTINGER_SMTP_PASS: "hunter2-secret",
+      });
+      const orders = await (await GET(req("?mail=1"))).json();
+      expect(orders.mail).toEqual({ orders: true, accounts: false });
+
+      Object.assign(process.env, { ACCOUNTS_SMTP_USER: "accounts@example.test", ACCOUNTS_SMTP_PASSWORD: "another-secret" });
+      const text = await (await GET(req("?mail=1"))).text();
+      expect(JSON.parse(text).mail).toEqual({ orders: true, accounts: true });
+      expect(text).not.toMatch(/hunter2|another-secret|smtp\.example|example\.test/);
+      expect(queryRaw).not.toHaveBeenCalled();
+    } finally {
+      for (const k of keys) {
+        if (saved[k] === undefined) delete process.env[k];
+        else process.env[k] = saved[k];
+      }
+    }
+  });
+
   it("?db=1 is throttled per IP so it cannot be used to exhaust the pool", async () => {
     queryRaw.mockResolvedValue([{}]);
     const statuses: number[] = [];

@@ -13,6 +13,19 @@ export function accountsSmtpPass(): string | undefined {
   return process.env.ACCOUNTS_SMTP_PASS || process.env.ACCOUNTS_SMTP_PASSWORD || undefined;
 }
 
+/**
+ * Which mail settings are present, as booleans only (never values). Lets the
+ * health route answer "can this server send a receipt or a sign-in code?" from
+ * outside, because the host exposes no runtime log or readable env values.
+ */
+export function mailConfigStatus(): { orders: boolean; accounts: boolean } {
+  const base = Boolean(process.env.HOSTINGER_SMTP_HOST && process.env.HOSTINGER_SMTP_PORT);
+  return {
+    orders: base && Boolean(process.env.HOSTINGER_SMTP_USER && process.env.HOSTINGER_SMTP_PASS),
+    accounts: base && Boolean(process.env.ACCOUNTS_SMTP_USER && accountsSmtpPass()),
+  };
+}
+
 function getTransport(useAccounts: boolean) {
   const host = process.env.HOSTINGER_SMTP_HOST;
   const port = process.env.HOSTINGER_SMTP_PORT;

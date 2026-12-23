@@ -4,10 +4,14 @@ import { db } from "@/lib/db";
 import { dbBreaker, dbGeneration, replaceDbClient } from "@/lib/db-client";
 import { isConnectivityError } from "@/lib/db-resilience";
 import { clientIp, isRateLimited } from "@/lib/rate-limit";
+import { mailConfigStatus } from "@/lib/mail";
 
 // Liveness and readiness in one place, so an outage can be told apart quickly:
 //   /api/health        answers without touching the database. If this hangs or
 //                      fails, the Node process or the host is the problem.
+//   /api/health?mail=1 reports, as booleans only, whether the receipt mailbox
+//                      (orders) and the sign-in-code mailbox (accounts) are
+//                      configured. No values, and no connection is made.
 //   /api/health?db=1   also runs `select 1` and reports how long it took. If
 //                      the first answers and this one fails or is slow, the
 //                      database connection is the problem.
@@ -24,6 +28,9 @@ export async function GET(req: NextRequest) {
     ok: true,
     uptimeSeconds: Math.round((Date.now() - startedAt) / 1000),
   };
+  if (new URL(req.url).searchParams.get("mail") === "1") {
+    body.mail = mailConfigStatus();
+  }
   if (new URL(req.url).searchParams.get("db") === "1") {
     // The database check uses a pooled connection, so it is throttled per IP.
     if (isRateLimited(`health-db:${clientIp(req)}`, 10, 60_000)) {
