@@ -180,6 +180,20 @@ export function isPurchasable(
  * data/products.json without updating every caller, this turns that into a
  * traceable build/runtime error instead of a silent `undefined.price` crash.
  */
+/**
+ * Display name and image for an order line. The code catalogue (data/products.json) is the
+ * source of truth for both; the database Product row is only a fallback. Rows seeded before a
+ * rename or an image swap keep the old name and a file that no longer exists, which showed up as
+ * "CHIAREL Essence" and a broken picture on the confirmation page and in the receipt email.
+ */
+export function orderLineProduct(
+  slug: string,
+  row: { name: string; image?: string },
+): { name: string; image: string } {
+  const p = getProduct(slug);
+  return { name: p?.name ?? row.name, image: p?.image ?? row.image ?? "" };
+}
+
 export function getProductOrThrow(slug: string): Product {
   const product = getProduct(slug);
   if (!product) {

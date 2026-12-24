@@ -8,7 +8,7 @@ import { settleCheckoutSession } from "@/lib/order-payment";
 import { PLAN_NAME, PREORDER } from "@/lib/plan-labels";
 import TrackPurchase from "@/components/TrackPurchase";
 import RefreshBag from "@/components/RefreshBag";
-import { getProduct } from "@/lib/products";
+import { getProduct, orderLineProduct } from "@/lib/products";
 import { cookies } from "next/headers";
 import SaveRitual from "@/components/account/SaveRitual";
 import { CUSTOMER_COOKIE, resolveCustomerSession } from "@/lib/customer-session";
@@ -90,7 +90,7 @@ export default async function OrderConfirmationPage({
   const usage = isPaid
     ? order.items.flatMap((i) => {
         const steps = getProduct(i.productSlug)?.howToUse;
-        return steps && steps.length > 0 ? [{ slug: i.productSlug, name: i.product.name, steps }] : [];
+        return steps && steps.length > 0 ? [{ slug: i.productSlug, name: orderLineProduct(i.productSlug, i.product).name, steps }] : [];
       })
     : [];
   const taxCents = order.taxCents ?? 0;
@@ -112,7 +112,7 @@ export default async function OrderConfirmationPage({
             shipping: order.shipping,
             items: order.items.map((i) => ({
               item_id: i.productSlug,
-              item_name: i.product.name,
+              item_name: orderLineProduct(i.productSlug, i.product).name,
               price: i.unitPrice,
               quantity: i.qty,
             })),
@@ -146,15 +146,15 @@ export default async function OrderConfirmationPage({
           <li key={item.id} className="flex gap-4">
             <div className="relative h-16 w-16 shrink-0 overflow-hidden bg-cloud/50">
               <Image
-                src={item.product.image}
-                alt={item.product.name}
+                src={orderLineProduct(item.productSlug, item.product).image}
+                alt={orderLineProduct(item.productSlug, item.product).name}
                 fill
                 sizes="64px"
                 className="object-cover"
               />
             </div>
             <div className="flex-1 text-sm">
-              <p className="leading-tight">{item.product.name}</p>
+              <p className="leading-tight">{orderLineProduct(item.productSlug, item.product).name}</p>
               <p className="text-[12px] text-ink">
                 {modeLabel[item.mode]} · Qty {item.qty}
               </p>

@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import { ORDERS_EMAIL } from "@/lib/seo";
-import { productHref } from "@/lib/products";
+import { orderLineProduct, productHref } from "@/lib/products";
 import { orderTotalLabel, orderTotalText } from "@/lib/order-total";
 import { CUSTOMER_COOKIE, resolveCustomerSession } from "@/lib/customer-session";
 import SignOutButton from "@/components/account/SignOutButton";
@@ -115,7 +115,7 @@ export default async function AccountPage() {
                 {o.items.map((i) => (
                   <li key={i.id} className="flex items-baseline justify-between gap-3 text-sm">
                     <span>
-                      {i.product.name}
+                      {orderLineProduct(i.productSlug, i.product).name}
                       <span className="text-ink"> · Qty {i.qty}</span>
                     </span>
                     <Link

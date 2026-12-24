@@ -1,5 +1,6 @@
 import { db } from "@/lib/db";
 import { sendMail } from "@/lib/mail";
+import { orderLineProduct } from "@/lib/products";
 
 function dollars(cents: number): string {
   return `$${(cents / 100).toFixed(2)}`;
@@ -15,7 +16,7 @@ type EmailOrder = {
   total: number;
   amountPaidCents: number | null;
   taxCents: number | null;
-  items: { qty: number; unitPrice: number; mode: string; product: { name: string } }[];
+  items: { productSlug?: string; qty: number; unitPrice: number; mode: string; product: { name: string } }[];
 };
 
 const MODE: Record<string, string> = {
@@ -28,7 +29,7 @@ const MODE: Record<string, string> = {
 export function composeOrderConfirmation(order: EmailOrder): { subject: string; text: string } {
   const ref = order.id.slice(-8).toUpperCase();
   const lines = order.items.map(
-    (i) => `${i.product.name} (${MODE[i.mode] ?? i.mode}) x ${i.qty}   ${dollars(i.unitPrice * i.qty * 100)}`,
+    (i) => `${orderLineProduct(i.productSlug ?? "", i.product).name} (${MODE[i.mode] ?? i.mode}) x ${i.qty}   ${dollars(i.unitPrice * i.qty * 100)}`,
   );
   const tax = order.taxCents ?? 0;
   const paid = order.amountPaidCents ?? order.total * 100;
