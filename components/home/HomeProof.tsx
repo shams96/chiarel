@@ -7,7 +7,7 @@ import SectionHeading from "@/components/layout/SectionHeading";
 // is on file, and a search-results page is not a source.
 //
 // Each sentence stays whole; its leading ingredient name is set large so the
-// section scans as four specimens instead of a bullet list.
+// section scans as three specimens instead of a bullet list.
 const ingredients = [
   {
     name: "Peptides",
@@ -35,7 +35,7 @@ export default function HomeProof() {
             The Ingredients Behind the Formulas
           </SectionHeading>
         </Reveal>
-        <ul className="mt-12 grid gap-px border border-champagne bg-champagne sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid gap-px border border-champagne bg-champagne md:grid-cols-3">
           {ingredients.map((item, i) => (
             <li key={item.name} className="bg-ivory">
               <Reveal delay={i * 0.08} className="flex h-full flex-col p-7 md:p-8">
