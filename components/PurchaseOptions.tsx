@@ -78,7 +78,7 @@ export default function PurchaseOptions({
           };
 
   const optionClass = (selected: boolean) =>
-    `btn-press flex w-full items-start justify-between gap-4 rounded-sm border px-4 py-2.5 text-left transition ${
+    `btn-press flex w-full items-start justify-between gap-4 rounded-sm border px-5 py-3.5 text-left transition ${
       selected ? "border-ochre bg-white" : "border-ink/15 bg-transparent hover:border-ink/30"
     }`;
 
@@ -109,7 +109,7 @@ export default function PurchaseOptions({
 
       {/* role="radiogroup"/"radio": a mutually exclusive choice; aria-checked
           carries the same state sighted users get from the ochre border. */}
-      <div role="radiogroup" aria-label="Purchase plan" onKeyDown={onGroupKeyDown} className="mt-4 space-y-2">
+      <div role="radiogroup" aria-label="Purchase plan" onKeyDown={onGroupKeyDown} className="mt-6 space-y-3">
         <button
           type="button"
           role="radio"
@@ -120,7 +120,7 @@ export default function PurchaseOptions({
           className={optionClass(tier === "single")}
         >
           <span className="min-w-0">
-            <span className="block text-[12px] uppercase tracking-[0.16em] text-ink">
+            <span className="block text-[12px] uppercase tracking-[0.22em] text-ink">
               Subscribe &amp; save
             </span>
             <span className="mt-0.5 block text-[13px] leading-snug text-ink">
@@ -150,7 +150,7 @@ export default function PurchaseOptions({
           className={optionClass(tier === "ninetyDay")}
         >
           <span className="min-w-0">
-            <span className="block text-[12px] uppercase tracking-[0.16em] text-ochre">
+            <span className="block text-[12px] uppercase tracking-[0.22em] text-ochre">
               The 90-Day Plan
             </span>
             <span className="mt-0.5 block text-[13px] leading-snug text-ink">
@@ -174,7 +174,7 @@ export default function PurchaseOptions({
           className={optionClass(tier === "oneTime")}
         >
           <span className="min-w-0">
-            <span className="block text-[12px] uppercase tracking-[0.16em] text-ink">
+            <span className="block text-[12px] uppercase tracking-[0.22em] text-ink">
               One-time purchase
             </span>
             <span className="mt-0.5 block text-[13px] leading-snug text-ink">
@@ -187,7 +187,7 @@ export default function PurchaseOptions({
         </button>
       </div>
 
-      <p className="mt-3 text-[13px] leading-snug text-ink">
+      <p className="mt-5 text-[13px] leading-snug text-ink">
         <strong className="font-medium">{PREORDER.badge}.</strong> Ships after launch.
       </p>
 
@@ -195,7 +195,7 @@ export default function PurchaseOptions({
         id={PURCHASE_CTA_ID}
         type="button"
         onClick={() => add(slug, tierToMode(tier))}
-        className="btn-press mt-3 w-full bg-ink py-4 text-[12px] uppercase tracking-[0.25em] text-ivory transition hover:bg-ochre"
+        className="btn-press mt-5 w-full bg-ochre py-[1.125rem] text-[12px] uppercase tracking-[0.25em] text-ivory transition hover:bg-garden"
       >
         {addCtaLabel(tier)}
       </button>

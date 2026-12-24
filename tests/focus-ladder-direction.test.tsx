@@ -175,11 +175,13 @@ describe("Ritual numerals, ochre field and specification sheet", () => {
 
 describe("Gallery rail (image treatment D)", () => {
   const g = src("components/ProductGallery.tsx");
-  it("puts a vertical thumbnail rail on the left from lg and below the image at md, with the rail first in the DOM", () => {
-    expect(g).toContain("flex flex-col lg:grid lg:grid-cols-[5rem_1fr]");
+  it("shows a two-column image grid from lg, and the thumbnail row only below lg, with the thumbnails first in the DOM", () => {
+    // La Mer-style grid (owner-requested): large captioned tiles on desktop, no vertical rail
+    expect(g).toContain("hidden lg:grid lg:grid-cols-2");
+    expect(g).not.toContain("lg:grid-cols-[5rem_1fr]");
     expect(g).toContain("order-2 mt-3 hidden gap-2");
-    expect(g).toContain("lg:order-none");
-    expect(g).toContain("lg:flex-col");
+    expect(g).toContain("md:flex lg:hidden");
+    expect(g).toContain('isMultiple ? "lg:hidden" : "lg:order-none"');
     // keyboard and screen-reader order: the thumbnail buttons come before the image frame
     expect(g.indexOf("View image ${i + 1} of ${images.length}")).toBeGreaterThan(-1);
     expect(g.indexOf("View image ${i + 1} of ${images.length}")).toBeLessThan(g.indexOf("relative order-1 aspect-[5/4]"));
@@ -280,7 +282,7 @@ describe("Outlined display type has a visible stroke (regression: it was transpa
     expect(css).toMatch(/\.ladder > span \{[^}]*-webkit-text-stroke: 1px rgb\(var\(--c-ink\)\)/);
   });
   it("light-on-ochre outline type overrides the stroke colour", () => {
-    expect(src("components/home/HomeItaly.tsx")).toContain("[--out-stroke:#F8F6F1]");
+    expect(src("components/home/HomeItaly.tsx")).toContain("[--out-stroke:#F7F3EE]");
   });
   it("every outlined element is decorative: an aria-hidden ancestor within a few lines", () => {
     for (const f of ["components/RoutineBand.tsx", "components/home/HomeItaly.tsx"]) {

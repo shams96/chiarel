@@ -32,7 +32,7 @@ export default function Error({
       <div className="mt-8 flex items-center gap-6">
         <button
           onClick={reset}
-          className="btn-press bg-ink px-8 py-3 text-[12px] uppercase tracking-[0.25em] text-ivory transition hover:bg-ochre"
+          className="btn-press bg-ochre px-8 py-3 text-[12px] uppercase tracking-[0.25em] text-ivory transition hover:bg-garden"
         >
           Try again
         </button>

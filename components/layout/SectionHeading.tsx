@@ -11,6 +11,7 @@ export default function SectionHeading({
   subhead,
   lead,
   rule = true,
+  tone = "default",
   className = "",
   children,
 }: {
@@ -19,12 +20,14 @@ export default function SectionHeading({
   subhead?: ReactNode;
   lead?: ReactNode;
   rule?: boolean;
+  /** "light" is for a dark feature section (data-theme="dark"): ivory type, Dusty Rose rule. */
+  tone?: "default" | "light";
   className?: string;
   children: ReactNode;
 }) {
   return (
-    <div className={`${rule ? "border-t border-ochre pt-7" : ""} ${className}`}>
-      <Heading level="h2" as={as} id={id} className="text-ochre">
+    <div className={`${rule ? (tone === "light" ? "border-t border-champagne pt-7" : "border-t border-ochre pt-7") : ""} ${className}`}>
+      <Heading level="h2" as={as} id={id} className={tone === "light" ? "text-ink" : "text-ochre"}>
         {children}
       </Heading>
       {subhead && <p className="mt-3 font-serif text-lead italic">{subhead}</p>}
