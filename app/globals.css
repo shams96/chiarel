@@ -36,6 +36,16 @@
   --c-scrim: 4 11 21;
   color-scheme: light;
 }
+
+/* Evening: a deep burgundy fill sinks into the navy page, so the primary button leads in Dusty Rose
+   with navy type instead. Day keeps the burgundy jewel. Scoped to main so Footer.tsx is untouched. */
+[data-theme="dark"] main .btn-press.bg-ochre {
+  background-color: rgb(182 126 125);
+  color: rgb(4 11 21);
+}
+[data-theme="dark"] main .btn-press.bg-ochre:hover {
+  background-color: rgb(201 152 151);
+}
 /* An explicit Day wrapper (data-theme="light" below the root) also resets text colour, which
    would otherwise be inherited from the Evening page. */
 [data-theme="light"]:not(:root) { color: rgb(var(--c-ink)); }
@@ -646,3 +656,26 @@ summary:focus-visible {
 @media print {
   .sc-reveal { animation: none; opacity: 1; transform: none; }
 }
+
+/* One label style for every caption or badge that sits on a photo (gallery, product cards, ritual
+   builder): transparent, default ink type, a soft glow, and a faint fade on the frame so it reads
+   on dark photos too. Always on an absolutely positioned element (z-index needs it). Keep this the single source: never a white box, never ad-hoc colours. */
+.photo-label {
+  z-index: 2;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: rgb(var(--c-ink));
+  text-shadow: 0 0 10px rgb(var(--c-cloud) / 0.9), 0 0 3px rgb(var(--c-cloud) / 0.6);
+}
+.photo-fade { position: relative; }
+.photo-fade::before,
+.photo-fade::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 4.5rem;
+  pointer-events: none;
+  z-index: 1;
+}
+.photo-fade::before { top: 0; background: linear-gradient(to bottom, rgb(var(--c-cloud) / 0.6), transparent); }
+.photo-fade::after { bottom: 0; background: linear-gradient(to top, rgb(var(--c-cloud) / 0.6), transparent); }

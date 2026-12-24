@@ -16,6 +16,20 @@ import type { ProductGalleryImage } from "@/lib/products";
 const studioFit = (img: ProductGalleryImage) =>
   img.role === "studio" ? "object-[50%_95%] md:object-center" : "";
 
+// Plain descriptions of what each image shows, so the rail reads as a sequence instead of
+// anonymous squares. Labels describe the picture, never a claim (a portrait is "Portrait", not
+// "Application", unless the photo really shows the product being applied).
+const ROLE_LABEL: Record<NonNullable<ProductGalleryImage["role"]>, string> = {
+  studio: "The scene",
+  hero: "The product",
+  application: "Portrait",
+  lifestyle: "In situ",
+  texture: "Texture",
+  ingredient: "Ingredient",
+  detail: "Detail",
+};
+const labelOf = (img: ProductGalleryImage) => (img.role ? ROLE_LABEL[img.role] : undefined);
+
 export default function ProductGallery({
   images,
   step,
@@ -68,7 +82,7 @@ export default function ProductGallery({
 
   return (
     <div
-      className={isMultiple ? "flex flex-col lg:grid lg:grid-cols-[5rem_1fr] lg:items-start lg:gap-gutter" : undefined}
+      className={isMultiple ? "flex flex-col" : undefined}
       role={isMultiple ? "group" : undefined}
       aria-roledescription={isMultiple ? "image gallery" : undefined}
       aria-label={isMultiple ? current.alt : undefined}
@@ -91,29 +105,78 @@ export default function ProductGallery({
       }
     >
       {isMultiple && (
-        <div className="order-2 mt-3 hidden gap-2 overflow-x-auto p-1 [scrollbar-width:none] md:flex lg:order-none lg:mt-0 lg:flex-col lg:overflow-visible lg:p-0 [&::-webkit-scrollbar]:hidden">
+        <div className="order-2 mt-3 hidden gap-2 overflow-x-auto p-1 [scrollbar-width:none] md:flex lg:hidden [&::-webkit-scrollbar]:hidden">
           {images.map((img, i) => (
-            <button
-              key={img.src}
-              type="button"
-              onClick={() => goTo(i)}
-              aria-current={i === active}
-              aria-label={`View image ${i + 1} of ${images.length}: ${img.alt}`}
-              className={`relative aspect-[4/5] w-14 flex-none overflow-hidden border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ochre lg:w-full ${
-                i === active ? "border-ink" : "border-ink/15 hover:border-ink/50"
-              }`}
-              style={{ backgroundColor: NEUTRAL_FRAME_BG }}
-            >
-              <ResponsiveImage src={img.src} alt="" priority sizes="(min-width: 1024px) 80px, 56px" className="object-cover" />
-            </button>
+            <div key={img.src} className="flex w-14 flex-none flex-col lg:w-full">
+              <button
+                type="button"
+                onClick={() => goTo(i)}
+                aria-current={i === active}
+                aria-label={`View image ${i + 1} of ${images.length}: ${img.alt}`}
+                className={`relative aspect-[4/5] w-14 flex-none overflow-hidden border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ochre lg:w-full ${
+                  i === active ? "border-ink" : "border-ink/15 hover:border-ink/50"
+                }`}
+                style={{ backgroundColor: NEUTRAL_FRAME_BG }}
+              >
+                <ResponsiveImage src={img.src} alt="" priority sizes="(min-width: 1024px) 80px, 56px" className="object-cover" />
+              </button>
+              {labelOf(img) && (
+                <span
+                  aria-hidden="true"
+                  className={`mt-1.5 block text-center text-[10px] uppercase leading-tight tracking-[0.14em] ${
+                    i === active ? "text-ink" : "text-soft"
+                  }`}
+                >
+                  {labelOf(img)}
+                </span>
+              )}
+            </div>
           ))}
+        </div>
+      )}
+      {/* Desktop: a two-column grid of large, captioned tiles (the La Mer pattern) instead of a
+          thumbnail rail plus one image. An odd last tile spans both columns. Hidden below lg,
+          where the swipe track and thumbnail row above take over. */}
+      {isMultiple && (
+        <div className="hidden lg:grid lg:grid-cols-2 lg:gap-3">
+          {images.map((img, i) => {
+            const spansTwo = images.length % 2 === 1 && i === images.length - 1;
+            return (
+              <figure
+                key={img.src}
+                className={`photo-fade relative m-0 overflow-hidden ${spansTwo ? "col-span-2 aspect-[3/2]" : "aspect-[4/5]"}`}
+                style={{ backgroundColor: NEUTRAL_FRAME_BG }}
+              >
+                <ResponsiveImage
+                  src={img.src}
+                  alt={img.alt}
+                  priority={i < 2}
+                  sizes="(min-width: 1024px) 30vw, 100vw"
+                  className={`object-cover ${studioFit(img)}`}
+                />
+                {i === 0 && badge && (
+                  <span className="absolute left-4 top-4 photo-label text-[12px]">
+                    {badge}
+                  </span>
+                )}
+                {labelOf(img) && (
+                  <figcaption
+                    aria-hidden="true"
+                    className="absolute bottom-4 left-4 photo-label text-[11px]"
+                  >
+                    {labelOf(img)}
+                  </figcaption>
+                )}
+              </figure>
+            );
+          })}
         </div>
       )}
       {/* Fixed aspect ratio reserves the space before any image loads, so the
           gallery never shifts the buy box (no CLS). tabIndex makes the
           swipe track reachable by keyboard: arrows, Home and End change image. */}
       <div
-        className="relative order-1 aspect-[5/4] max-md:aspect-square w-full overflow-hidden lg:order-none focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ochre md:aspect-[4/5]"
+        className={`photo-fade relative order-1 aspect-[5/4] max-md:aspect-square w-full overflow-hidden ${isMultiple ? "lg:hidden" : "lg:order-none"} focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ochre md:aspect-[4/5]`}
         style={{ backgroundColor: NEUTRAL_FRAME_BG }}
       >
         {isMultiple ? (
@@ -162,8 +225,17 @@ export default function ProductGallery({
           </motion.div>
         )}
 
+        {labelOf(current) && (
+          <span
+            aria-hidden="true"
+            className="absolute bottom-4 left-4 photo-label text-[11px] max-md:bottom-12"
+          >
+            {labelOf(current)}
+          </span>
+        )}
+
         {badge && (
-          <span className="absolute left-4 top-4 bg-ivory px-3 py-1 text-[12px] uppercase tracking-[0.18em] text-ochre">
+          <span className="absolute left-4 top-4 photo-label text-[12px]">
             {badge}
           </span>
         )}

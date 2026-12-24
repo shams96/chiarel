@@ -87,7 +87,7 @@ export default function BuildYourRitualPage() {
               }`}
             >
               <div
-                className="relative aspect-square w-full overflow-hidden bg-cloud [[data-theme=dark]_&]:bg-ivory"
+                className="photo-fade relative aspect-square w-full overflow-hidden bg-cloud [[data-theme=dark]_&]:bg-ivory"
               >
                 <Image
                   src={p.image}
@@ -129,7 +129,7 @@ export default function BuildYourRitualPage() {
             className={`flex flex-col items-start gap-3 rounded-sm border border-ink/10 bg-cloud/20 p-4 text-left opacity-70 lg:col-span-2 ${tileStart(selectableProducts.length + j)}`}
           >
             <div
-              className="relative aspect-square w-full overflow-hidden bg-cloud [[data-theme=dark]_&]:bg-ivory"
+              className="photo-fade relative aspect-square w-full overflow-hidden bg-cloud [[data-theme=dark]_&]:bg-ivory"
             >
               <Image
                 src={p.image}
@@ -138,7 +138,7 @@ export default function BuildYourRitualPage() {
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                 className="object-contain p-4"
               />
-              <span className="absolute left-2 top-2 bg-ivory/90 px-2 py-1 text-eyebrow uppercase text-ink">
+              <span className="absolute left-2 top-2 photo-label text-eyebrow">
                 Coming Soon
               </span>
             </div>

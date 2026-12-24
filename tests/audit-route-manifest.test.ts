@@ -43,13 +43,20 @@ describe("audit route manifest", () => {
   });
 });
 
-describe("product badges stay readable in Evening", () => {
-  it("badges use a solid ivory surface, not a translucent one the photo shows through", () => {
+describe("product badges stay readable without a fill", () => {
+  // Owner decision (Dec 2026): badges over photos have no white box. Legibility now comes from
+  // the default ink type with a soft ivory glow, so the text stays readable over the photo.
+  it("badges use the shared .photo-label (transparent, default ink, soft glow), no background fill", () => {
     for (const f of ["components/ProductCard.tsx", "components/ProductGallery.tsx"]) {
       const src = readFileSync(f, "utf8");
-      const badge = src.match(/<span className="absolute [^"]*text-ochre[^"]*"/)?.[0] ?? "";
-      expect(badge, f).toContain("bg-ivory ");
-      expect(badge, f).not.toContain("bg-ivory/");
+      const badge = src.match(/<span className="absolute [^"]*photo-label[^"]*"/)?.[0] ?? "";
+      expect(badge, f).toContain("photo-label");
+      expect(badge, f).not.toMatch(/\bbg-/);
     }
+    const css = readFileSync("app/globals.css", "utf8");
+    const rule = css.match(/\.photo-label \{[^}]*\}/)?.[0] ?? "";
+    expect(rule).toContain("var(--c-ink)");
+    expect(rule).toContain("text-shadow");
+    expect(rule).not.toContain("background");
   });
 });
