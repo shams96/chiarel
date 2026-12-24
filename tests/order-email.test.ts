@@ -89,3 +89,20 @@ describe("sendOrderConfirmation", () => {
     expect(sendMail).not.toHaveBeenCalled();
   });
 });
+
+describe("order lines use the catalogue name, not a stale database row", () => {
+  it("shows the current catalogue name when the database row still has the old one", () => {
+    const o = order();
+    (o.items[0] as any).productSlug = "chiarel-essence";
+    (o.items[0] as any).product = { name: "CHIAREL Essence™" };
+    const { text } = composeOrderConfirmation(o as any);
+    expect(text).toContain("Clarity Essence");
+    expect(text).not.toContain("CHIAREL Essence");
+  });
+  it("falls back to the database name for a product that is not in the catalogue", () => {
+    const o = order();
+    (o.items[0] as any).productSlug = "retired-thing";
+    (o.items[0] as any).product = { name: "Retired Thing" };
+    expect(composeOrderConfirmation(o as any).text).toContain("Retired Thing");
+  });
+});
