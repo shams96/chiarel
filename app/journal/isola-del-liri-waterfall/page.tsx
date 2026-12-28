@@ -1,17 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ResponsiveImage from "@/components/ResponsiveImage";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, articleJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "A Town Built Around a Waterfall",
   description:
     "Isola del Liri, the karst-spring confluence at the heart of the town, and why CHIAREL's provenance shapes how every formulation is made.",
   alternates: { canonical: "/journal/isola-del-liri-waterfall" },
+  openGraph: { images: [{ url: "/assets/editorial/og-isola-cascata.jpg", width: 1200, height: 630 }] },
 };
 
 export default function WaterfallPage() {
   return (
     <div className="mx-auto w-full max-w-3xl px-margin py-16">
+<JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Journal", path: "/journal" }, { name: "A Town Built Around a Waterfall", path: "/journal/isola-del-liri-waterfall" }])} />
+<JsonLd data={articleJsonLd({ headline: "A Town Built Around a Waterfall", description: "Isola del Liri, the karst-spring confluence at the heart of the town, and why CHIAREL's provenance shapes how every formulation is made.", path: "/journal/isola-del-liri-waterfall", image: "/assets/editorial/og-isola-cascata.jpg" })} />
       <Link href="/journal" className="text-[12px] text-ink hover:text-ochre">
         ← Journal
       </Link>

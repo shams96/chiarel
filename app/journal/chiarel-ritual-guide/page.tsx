@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, articleJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "How to Use the CHIAREL Daily Ritual",
   description:
     "The CHIAREL daily ritual in five products: Clarity Essence, Clarity Day Crème and SPF in the morning; Essence, Eye Contour Concentrate, Night Crème and Neck & Décolleté Crème in the evening. Lightest texture first.",
   alternates: { canonical: "/journal/chiarel-ritual-guide" },
+  openGraph: { images: [{ url: "/assets/editorial/og-spring-essence.jpg", width: 1200, height: 630 }] },
 };
 
 const faqs = [
@@ -40,6 +43,8 @@ const faqJsonLd = {
 export default function RitualGuidePage() {
   return (
     <div className="mx-auto w-full max-w-3xl px-margin py-16">
+<JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Journal", path: "/journal" }, { name: "How to Use the CHIAREL Daily Ritual", path: "/journal/chiarel-ritual-guide" }])} />
+<JsonLd data={articleJsonLd({ headline: "How to Use the CHIAREL Daily Ritual", description: "The CHIAREL daily ritual in five products: Clarity Essence, Clarity Day Crème and SPF in the morning; Essence, Eye Contour Concentrate, Night Crème and Neck & Décolleté Crème in the evening. Lightest texture first.", path: "/journal/chiarel-ritual-guide", image: "/assets/editorial/og-spring-essence.jpg" })} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}

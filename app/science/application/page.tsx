@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "How to Apply CHIAREL",
@@ -40,6 +42,7 @@ const faqJsonLd = {
 export default function ApplicationPage() {
   return (
     <div className="mx-auto w-full max-w-3xl px-margin py-16">
+<JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "The Science", path: "/science" }, { name: "Application", path: "/science/application" }])} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}

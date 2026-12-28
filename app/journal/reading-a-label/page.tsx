@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, articleJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Reading a Label Like the House Does",
   description:
     "Why CHIAREL uses outcome language instead of promise language, and how to tell the difference when reading any skincare label.",
   alternates: { canonical: "/journal/reading-a-label" },
+  openGraph: { images: [{ url: "/assets/editorial/og-spring-essence.jpg", width: 1200, height: 630 }] },
 };
 
 const retired = [
@@ -21,6 +24,8 @@ const retired = [
 export default function ReadingLabelPage() {
   return (
     <div className="mx-auto w-full max-w-3xl px-margin py-16">
+<JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Journal", path: "/journal" }, { name: "Reading a Label Like the House Does", path: "/journal/reading-a-label" }])} />
+<JsonLd data={articleJsonLd({ headline: "Reading a Label Like the House Does", description: "Why CHIAREL uses outcome language instead of promise language, and how to tell the difference when reading any skincare label.", path: "/journal/reading-a-label", image: "/assets/editorial/og-spring-essence.jpg" })} />
       <Link href="/journal" className="text-[12px] text-ink hover:text-ochre">
         ← Journal
       </Link>

@@ -7,6 +7,9 @@ import PageHead from "@/components/layout/PageHead";
 import Container from "@/components/layout/Container";
 import FindYourRitual from "@/components/shop/FindYourRitual";
 import ShopServiceStrip from "@/components/shop/ShopServiceStrip";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, productListJsonLd } from "@/lib/seo";
+import { products, isPurchasable } from "@/lib/products";
 
 export const metadata = {
   title: "Shop",
@@ -40,6 +43,8 @@ export default function ShopPage() {
 
   return (
     <>
+<JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Shop", path: "/shop" }])} />
+<JsonLd data={productListJsonLd(products.filter(isPurchasable))} />
       <Container className="pt-4 md:pt-8">
         <nav aria-label="Breadcrumb" className="text-[12px] uppercase tracking-[0.14em] text-ink">
           <ol className="flex items-center gap-2">

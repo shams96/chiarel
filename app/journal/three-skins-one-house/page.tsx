@@ -1,16 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, articleJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Three Skins, One House: The CHIAREL Origin Story",
   description:
     "Why CHIAREL exists: one household, three different skin types, and no formulation house precise enough to serve all three.",
   alternates: { canonical: "/journal/three-skins-one-house" },
+  openGraph: { images: [{ url: "/assets/editorial/og-isola-bridge.jpg", width: 1200, height: 630 }] },
 };
 
 export default function ThreeSkinsPage() {
   return (
     <div className="mx-auto w-full max-w-3xl px-margin py-16">
+<JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Journal", path: "/journal" }, { name: "Three Skins, One House", path: "/journal/three-skins-one-house" }])} />
+<JsonLd data={articleJsonLd({ headline: "Three Skins, One House: The CHIAREL Origin Story", description: "Why CHIAREL exists: one household, three different skin types, and no formulation house precise enough to serve all three.", path: "/journal/three-skins-one-house", image: "/assets/editorial/og-isola-bridge.jpg" })} />
       <Link href="/journal" className="text-[12px] text-ink hover:text-ochre">
         ← Journal
       </Link>
