@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { products, productHref } from "@/lib/products";
-import { SITE_URL } from "@/lib/seo";
+import { SITE_URL, CONTENT_LAST_MODIFIED } from "@/lib/seo";
 import { isStaging } from "@/lib/app-env";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -25,14 +25,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/founding-100",
   ].map((route) => ({
     url: `${SITE_URL}${route}`,
-    lastModified: new Date(),
+    lastModified: CONTENT_LAST_MODIFIED,
     changeFrequency: "weekly" as const,
     priority: route === "" ? 1 : 0.8,
   }));
 
   const productRoutes = products.map((p) => ({
     url: `${SITE_URL}${productHref(p.slug)}`,
-    lastModified: new Date(),
+    lastModified: CONTENT_LAST_MODIFIED,
     changeFrequency: "weekly" as const,
     priority: 0.9,
   }));

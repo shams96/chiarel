@@ -3,12 +3,15 @@ import EmailSignup from "@/components/EmailSignup";
 import { journalEntries as entries } from "@/lib/journal-entries";
 import PageHead from "@/components/layout/PageHead";
 import Container from "@/components/layout/Container";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata = {
   title: "Journal",
   description:
     "Notes from the House of Clarity™: the ritual, the label and the town of Isola del Liri.",
   alternates: { canonical: "/journal" },
+  openGraph: { images: [{ url: "/assets/editorial/og-isola-bridge.jpg", width: 1200, height: 630 }] },
 };
 
 
@@ -17,6 +20,7 @@ export default function JournalPage() {
   const signupOn = process.env.NEXT_PUBLIC_EMAIL_SIGNUP === "on";
   return (
     <>
+<JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Journal", path: "/journal" }])} />
       <PageHead lines={["Notes from", "the House"]} />
       <Container className="pb-section">
       <div className="grid-12">

@@ -2,6 +2,8 @@ import Link from "next/link";
 import { productHref } from "@/lib/products";
 import PageHead from "@/components/layout/PageHead";
 import Container from "@/components/layout/Container";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata = {
   title: "The Science",
@@ -51,6 +53,7 @@ const entries = [
 export default function SciencePage() {
   return (
     <>
+<JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "The Science", path: "/science" }])} />
       <PageHead eyebrow="The House of Clarity™" lines={["The Science"]}>
         <p>
           Screens, dry indoor air, early starts and too little sleep: skin

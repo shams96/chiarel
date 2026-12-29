@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Building a More Resilient Skin Barrier",
@@ -36,6 +38,7 @@ const faqJsonLd = {
 export default function BarrierResiliencePage() {
   return (
     <div className="mx-auto w-full max-w-3xl px-margin py-16">
+<JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "The Science", path: "/science" }, { name: "Skin Barrier Resilience", path: "/science/barrier-resilience" }])} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import ResponsiveImage from "@/components/ResponsiveImage";
 import { RoutineBand, morningRoute, eveningRoute } from "@/components/RoutineBand";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata = {
   title: "The Ritual",
@@ -14,6 +16,7 @@ export const metadata = {
 export default function RitualPage() {
   return (
     <>
+<JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "The Ritual", path: "/ritual" }])} />
     <div className="mx-auto w-full max-w-container px-margin pt-16">
       <h1 className="max-w-4xl font-serif text-[clamp(2.5rem,1.4rem+4.6vw,4.5rem)] font-medium leading-[1.06] tracking-[-0.015em]">
         Five formulations, two daily gestures: shield for the day, replenish for the night.

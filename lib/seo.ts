@@ -1,5 +1,10 @@
 import { productHref } from "@/lib/products";
 export const SITE_URL = "https://chiarel.com";
+
+/** Sitemap lastmod. Bump when page content materially changes; never "now". */
+export const CONTENT_LAST_MODIFIED = "2026-12-27";
+/** Pre-order only until launch: structured data must not claim stock. */
+const PRE_ORDER = "https://schema.org/PreOrder";
 export const SITE_NAME = "CHIAREL™";
 
 // General inquiries — follows the same @chiarel.com convention already used
@@ -184,7 +189,7 @@ export function offerCatalogJsonLd(
       priceCurrency: "USD",
       price: p.price.oneTime,
       itemCondition: "https://schema.org/NewCondition",
-      availability: "https://schema.org/InStock",
+      availability: PRE_ORDER,
       areaServed: "US",
       seller: { "@type": "Organization", name: "CHIAREL", url: SITE_URL },
       itemOffered: { "@type": "Product", name: p.name },
@@ -214,7 +219,7 @@ export function productListJsonLd(
           url: `${SITE_URL}${productHref(p.slug)}`,
           priceCurrency: "USD",
           price: p.price.oneTime,
-          availability: "https://schema.org/InStock",
+          availability: PRE_ORDER,
           itemCondition: "https://schema.org/NewCondition",
         },
       },
@@ -273,7 +278,21 @@ export function productJsonLd(p: {
       priceCurrency: "USD",
       price: p.price.oneTime,
       itemCondition: "https://schema.org/NewCondition",
-      availability: "https://schema.org/InStock",
+      availability: PRE_ORDER,
     },
+  };
+}
+
+/** Journal article: headline, summary and a per-article social image. */
+export function articleJsonLd(a: { headline: string; description: string; path: string; image?: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: a.headline,
+    description: a.description,
+    mainEntityOfPage: `${SITE_URL}${a.path}`,
+    ...(a.image ? { image: `${SITE_URL}${a.image}` } : {}),
+    author: { "@type": "Organization", name: "CHIAREL", url: SITE_URL },
+    publisher: { "@type": "Organization", name: "CHIAREL", url: SITE_URL },
   };
 }

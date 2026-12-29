@@ -1,17 +1,21 @@
 import PageHead from "@/components/layout/PageHead";
 import Image from "next/image";
 import Container from "@/components/layout/Container";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata = {
   title: "The House",
   description:
     "Isola del Liri, in the Liri valley of central Italy, where CHIAREL™ formulations are crafted with our manufacturing partner Natural You Srl.",
   alternates: { canonical: "/house" },
+  openGraph: { images: [{ url: "/assets/editorial/og-isola-cascata.jpg", width: 1200, height: 630 }] },
 };
 
 export default function HousePage() {
   return (
     <>
+<JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "The House", path: "/house" }])} />
       <PageHead lines={["The House"]} />
       <Container className="pb-section">
       <div className="grid-12">
