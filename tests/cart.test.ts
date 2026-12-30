@@ -111,8 +111,8 @@ describe("cart: adding items", () => {
     const cart = await res.json();
     expect(cart.cartId).toBe("cart_mine");
     expect(cart.lines).toHaveLength(1);
-    expect(cart.lines[0]).toMatchObject({ slug: "chiarel-essence", qty: 1, unitPrice: 200 });
-    expect(cart.subtotal).toBe(200);
+    expect(cart.lines[0]).toMatchObject({ slug: "chiarel-essence", qty: 1, unitPrice: 300 });
+    expect(cart.subtotal).toBe(300);
   });
 
   it("ignores any client-supplied price", async () => {
@@ -134,20 +134,20 @@ describe("cart: adding items", () => {
     await post({ slug: "chiarel-essence", mode: "oneTime" });
     const cart = await (await post({ slug: "chiarel-essence", mode: "subscription" })).json();
     expect(cart.lines).toHaveLength(1);
-    expect(cart.lines[0]).toMatchObject({ mode: "subscription", qty: 2, unitPrice: 200 });
+    expect(cart.lines[0]).toMatchObject({ mode: "subscription", qty: 2, unitPrice: 300 });
   });
 });
 
 describe("cart: pricing rules", () => {
-  it("90-day plan is twice the subscription price for a normal product", async () => {
+  it("90-day plan is three repeat-customer units for a normal product", async () => {
     const cart = await (await post({ slug: "chiarel-essence", mode: "ninetyDay" })).json();
-    expect(cart.lines[0].unitPrice).toBe(200);
-    expect(cart.savings).toBe(160); // 3 x 120 - 200
+    expect(cart.lines[0].unitPrice).toBe(300);
+    expect(cart.savings).toBe(60); // 3 x 120 - 300
   });
 
-  it("N1 is charged the flat 2x for 90 days, with no founders discount", async () => {
+  it("N1 is charged the flat three units for 90 days, with no founders discount", async () => {
     const cart = await (await post({ slug: "n1-neck-decollete", mode: "ninetyDay" })).json();
-    expect(cart.lines[0].unitPrice).toBe(400);
+    expect(cart.lines[0].unitPrice).toBe(600);
   });
 });
 

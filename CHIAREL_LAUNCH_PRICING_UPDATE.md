@@ -50,3 +50,17 @@ claims are all in place — none of those are done yet (see `CHIAREL_FOUR_PRODUC
   is emitted for N1, `/shop` and `/build-your-ritual` both still show N1 as unpriced/"Coming Soon," and
   the other three launch products' prices ($151/$189, $126/$158, $118/$148) and the Founding Pair/Ritual
   Set prices ($243/$347, $372/$533) render unchanged.
+
+## Quarterly reorder pricing (2026-12-30)
+
+Owner decisions: the recurring plan is a quarterly reorder (every 90 days), and one bottle lasts 30 days, so
+one 90-day delivery is three units.
+
+- `priceSub` is the repeat-customer price of ONE unit, about 20% below the one-time unit price (Website Build
+  Record, Trust Stack: "20% on single SKUs"; N1 is the owner-approved $118 against $138). Values are unchanged.
+- One 90-day delivery, whether the 90-day Ritual Plan (paid once) or a quarterly reorder, is `3 x priceSub`
+  (`reorderPrice()` and `UNITS_PER_DELIVERY` in `lib/pricing.ts`). Savings are `3 x (priceOneTime - priceSub)`.
+- Per delivery: Essence and Eye Contour $453 (save $114), Terra Radiance Crème $378 (save $96), Recovery
+  Masque $354 (save $90), N1 $354 (save $60, hidden until approved). Per day over 90 days: $5.03, $4.20, $3.93, $3.93.
+- The earlier 45-day figures (`Replenishment (45-day subscription)` above) are superseded. The code still
+  charges once (`mode: "payment"`); nothing renews yet.

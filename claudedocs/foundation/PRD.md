@@ -23,7 +23,7 @@ Source of truth: `data/products.json`.
 | # | Feature | Pages / routes | Status |
 | --- | --- | --- | --- |
 | F1 | Product catalog and detail pages with gallery, benefits, actives, science links | `/shop`, `/shop/[slug]` | Live |
-| F2 | Three purchase modes: 90-day Ritual Plan (one delivery), subscription every 45 days, one-time | PDP purchase box, cart | Live |
+| F2 | Three purchase modes: 90-day Ritual Plan (one delivery), quarterly reorder every 90 days, one-time | PDP purchase box, cart | Live |
 | F3 | Cart (drawer and server-backed) with savings line, free-shipping and bonus-sample thresholds | `CartDrawer`, `/api/cart` | Live |
 | F4 | Guest checkout via Stripe Checkout with automatic tax, in US, CA, IT, AE | `/checkout`, `/api/checkout` | Live in test mode |
 | F5 | Order confirmation page | `/order/[id]` | Live |
@@ -40,7 +40,7 @@ Source of truth: `data/products.json`.
 
 ## 4a. Business rules (enforced in code)
 
-- Subscription price is `priceSub`, one-time is `priceOneTime`, and the 90-day price is 2x the subscription price (`lib/pricing.ts`). Founding 100 products get 20% off that 90-day total, with 25% of the discounted total credited back later (`lib/founding100.ts`).
+- One-time is `priceOneTime`, the price of one unit (a bottle lasts 30 days). The repeat-customer unit price is `priceSub`, about 20% below the one-time unit price. One 90-day delivery, whether the 90-day Ritual Plan paid once or a quarterly reorder, is three units at `priceSub` (`lib/pricing.ts`, `UNITS_PER_DELIVERY`); savings are measured against three one-time units. Founding 100 products get 20% off that 90-day total, with 25% of the discounted total credited back later (`lib/founding100.ts`).
 - Shipping is a flat $12, free at a $150 subtotal. A bonus sample is flagged on orders at $250 (`app/api/checkout/route.ts`).
 - Prices and totals are computed on the server; the client never sets them.
 - Enabled countries: United States, Canada, Italy, United Arab Emirates (`lib/countries.ts`). Non-USD amounts are display-only approximations; Stripe charges in USD.
