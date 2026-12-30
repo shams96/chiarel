@@ -25,8 +25,8 @@ export default function RefundPolicyContent() {
             {ORDERS_EMAIL}
           </a>{" "}
           with your order number within 90 days of delivery, and we will
-          refund the product price in full. Shipping is non-refundable, and
-          there is no need to return the product. This guarantee applies once
+          refund the product price in full. There is no need to
+          return the product. This guarantee applies once
           per customer, to a first order only; it does not extend to
           subsequent orders or subscription renewals, which are handled under
           Returns &amp; exchanges below.
@@ -36,14 +36,23 @@ export default function RefundPolicyContent() {
       <section className="mt-8">
         <h2 className="font-serif text-h4 text-ink">Returns &amp; exchanges</h2>
         <p className="mt-3">
-          If something arrives damaged, incorrect, or you are otherwise
-          unsatisfied with an order the 90-Day Guarantee above does not cover,
-          contact{" "}
+          For any order the 90-Day Guarantee above does not cover, you may
+          return it within 28 days of delivery. Items must be unused and
+          unopened, with their security seals intact. Contact{" "}
           <a href={`mailto:${ORDERS_EMAIL}`} className="border-b border-ochre pb-0.5 text-ochre">
             {ORDERS_EMAIL}
           </a>{" "}
-          with your order number and we will work with you directly on a
-          resolution.
+          with your order number and we will send return instructions. Return
+          postage is paid by the customer, and the product price is refunded
+          to your original payment method once the parcel reaches us and has
+          been checked. Shipping is complimentary on every order, so there is
+          no shipping charge to refund.
+        </p>
+        <p className="mt-3">
+          If something arrives damaged or incorrect, contact us at the same
+          address within 28 days of delivery with your order number and a
+          photo, and we will replace it or refund it, with return postage paid
+          by us.
         </p>
       </section>
     </>

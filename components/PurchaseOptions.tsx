@@ -211,7 +211,7 @@ export default function PurchaseOptions({
             90-Day Guarantee
           </Link>{" "}
           on your first order: if you are not satisfied, we refund the product price in full. No
-          need to return the product; shipping is non-refundable.
+          need to return the product.
         </li>
         {tier === "single" && (
           <li>

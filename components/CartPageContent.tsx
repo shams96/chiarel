@@ -302,7 +302,7 @@ function BagGuidance() {
       </InfoItem>
       <InfoItem title="Returns">
         90-Day Guarantee on your first order: if you are not satisfied, we refund the product price
-        in full. No need to return the product; shipping is non-refundable.{" "}
+        in full. No need to return the product.{" "}
         <Link href="/terms#guarantee" className="tap-area underline decoration-ink/30 hover:text-ochre">
           Read the terms
         </Link>
