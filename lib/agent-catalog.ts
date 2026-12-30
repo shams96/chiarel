@@ -1,5 +1,6 @@
 import { products, isPurchasable, productHref } from "@/lib/products";
 import { SITE_URL } from "@/lib/seo";
+import { reorderPrice } from "@/lib/pricing";
 import { runAgentTool as run, type AgentProduct } from "@/lib/agent-tools";
 
 export { AGENT_TOOLS, type AgentProduct } from "@/lib/agent-tools";
@@ -15,7 +16,7 @@ export function listAgentProducts(): AgentProduct[] {
       name: p.name,
       descriptor: p.descriptor,
       url: `${SITE_URL}${productHref(p.slug)}`,
-      priceUsd: buyable ? { oneTime: p.price.oneTime, subscription: p.price.subscription } : null,
+      priceUsd: buyable ? { oneTime: p.price.oneTime, subscription: reorderPrice(p.price.subscription) } : null,
       available: buyable,
       summary: p.blurb,
     };

@@ -2,6 +2,7 @@ import ResponsiveImage from "@/components/ResponsiveImage";
 import Link from "next/link";
 import { getProduct, productImageAlt, isPurchasable, studioImage, type Product, productHref } from "@/lib/products";
 import { NEUTRAL_FRAME_BG } from "@/lib/color";
+import { reorderPrice } from "@/lib/pricing";
 import { productHoverClass } from "@/lib/motion";
 
 // Shared by /ritual (full variant) and the home page (compact variant) so the
@@ -131,7 +132,7 @@ function RoutineRow({ entries, steps }: { entries: Entry[]; steps: Step[] }) {
                     href={productHref(p.slug)}
                     className={`inline-flex min-h-[44px] items-center px-6 text-[12px] uppercase tracking-[0.2em] transition ${cta}`}
                   >
-                    ${p.price.subscription} · Subscribe
+                    ${reorderPrice(p.price.subscription)} · Reorder quarterly
                   </Link>
                   <span className={`text-[12px] ${sub}`}>
                     ${p.price.oneTime} one-time
@@ -210,7 +211,7 @@ function CompactRow({ entries, time }: { entries: Entry[]; time: "Morning" | "Ev
               </p>
               <p className={`mt-1 text-caption ${sub}`}>{p.descriptor}</p>
               {isPurchasable(p) && (
-                <p className={`mt-1 text-caption ${sub}`}>${p.price.subscription} with subscription</p>
+                <p className={`mt-1 text-caption ${sub}`}>${reorderPrice(p.price.subscription)} with quarterly reorder</p>
               )}
             </Link>
           </li>

@@ -9,15 +9,31 @@ import { PLAN_NAME } from "@/lib/plan-labels";
 
 export type CartMode = "ninetyDay" | "subscription" | "oneTime";
 
+/**
+ * The stored subscription price (`priceSub`, `price.subscription`) is half the
+ * price of one 90-day delivery. Catalog and database rows keep that figure, so
+ * no production price row changes; every price a customer sees or is charged
+ * for a 90-day delivery goes through reorderPrice().
+ */
+export const REORDER_PRICE_FACTOR = 2;
+
+/** Days between quarterly reorder deliveries, and the supply one delivery covers. */
+export const REORDER_DAYS = 90;
+
+/** Price of one 90-day delivery, from the stored subscription price. */
+export function reorderPrice(priceSubscription: number): number {
+  return priceSubscription * REORDER_PRICE_FACTOR;
+}
+
 export function computeUnitPrice(
   priceSubscription: number,
   priceOneTime: number,
   mode: CartMode,
   slug?: string
 ): number {
-  // The Ritual Plan: a 90-day supply, paid once, at twice the 45-day subscription price.
-  if (mode === "ninetyDay") return priceSubscription * 2;
-  return mode === "subscription" ? priceSubscription : priceOneTime;
+  // The 90-day plan (paid once) and the quarterly reorder are the same price
+  // per 90-day delivery; only the reorder renews.
+  return mode === "oneTime" ? priceOneTime : reorderPrice(priceSubscription);
 }
 
 /** Per-line savings vs. paying one-time for the same quantity and mode. */
@@ -27,14 +43,14 @@ export function computeLineSavings(
   mode: CartMode,
   qty: number
 ): number {
-  const oneTimeEquivalent = mode === "ninetyDay" ? priceOneTime * 2 : priceOneTime;
+  const oneTimeEquivalent = mode === "oneTime" ? priceOneTime : priceOneTime * REORDER_PRICE_FACTOR;
   return (oneTimeEquivalent - unitPrice) * qty;
 }
 
 export type PurchaseOptionSummary = {
-  /** The Ritual Plan: one payment for a 90-day supply, one delivery. */
+  /** The 90-day plan: one payment for a 90-day supply, one delivery. */
   ritual: { total: number; saving: number };
-  /** Subscription: price per delivery, renewing every 45 days. */
+  /** Quarterly reorder: price per delivery, renewing every 90 days. */
   subscription: { perDelivery: number; saving: number };
   /** One-time purchase at full price. */
   oneTime: { price: number };
@@ -44,9 +60,9 @@ export type PurchaseOptionSummary = {
  * Everything the PDP purchase box displays, derived from the same
  * computeUnitPrice / computeLineSavings the cart and server use, so what the
  * page advertises cannot drift from what the cart charges. Savings are
- * measured against the one-time price for the same amount of product: one
- * delivery for a subscription, two deliveries (the 90-day supply) for the
- * Ritual Plan. A saving is never negative.
+ * measured against the one-time price for the same amount of product (a
+ * 90-day delivery against the matching one-time units). A saving is never
+ * negative.
  */
 export function purchaseOptionSummary(
   slug: string,
@@ -60,22 +76,23 @@ export function purchaseOptionSummary(
       saving: Math.max(0, computeLineSavings(priceOneTime, ritualTotal, "ninetyDay", 1)),
     },
     subscription: {
-      perDelivery: priceSubscription,
-      saving: Math.max(0, computeLineSavings(priceOneTime, priceSubscription, "subscription", 1)),
+      perDelivery: reorderPrice(priceSubscription),
+      saving: Math.max(
+        0,
+        computeLineSavings(priceOneTime, reorderPrice(priceSubscription), "subscription", 1)
+      ),
     },
     oneTime: { price: priceOneTime },
   };
 }
 
-/** Days of product one delivery covers; the subscription renews on this cadence. */
-export const DELIVERY_DAYS = 45;
-
 /**
  * Price per day of use, in dollars to the cent, for a price covering `days`
- * days. Display-only: derived from the same prices the cart charges, so the
- * headline per-day figure cannot drift from checkout.
+ * days (a 90-day delivery by default). Display-only: derived from the same
+ * prices the cart charges, so the headline per-day figure cannot drift from
+ * checkout.
  */
-export function perDayPrice(price: number, days: number = DELIVERY_DAYS): string {
+export function perDayPrice(price: number, days: number = REORDER_DAYS): string {
   return (Math.round((price / days) * 100) / 100).toFixed(2);
 }
 
@@ -96,7 +113,7 @@ export function planOptions(slug: string, priceSubscription: number, priceOneTim
     {
       mode: "subscription",
       label: PLAN_NAME.subscription,
-      detail: `renews every ${DELIVERY_DAYS} days`,
+      detail: `renews every ${REORDER_DAYS} days`,
       price: computeUnitPrice(priceSubscription, priceOneTime, "subscription", slug),
     },
     {

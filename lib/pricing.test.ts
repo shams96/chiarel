@@ -9,12 +9,12 @@ import { computeUnitPrice, computeLineSavings } from "./pricing";
 // into lib/pricing.ts.
 
 describe("computeUnitPrice", () => {
-  it("prices the 90-day Ritual Plan at 2x the 45-day subscription rate", () => {
+  it("prices the 90-day plan at 2x the stored subscription price", () => {
     expect(computeUnitPrice(151, 189, "ninetyDay")).toBe(302);
   });
 
-  it("prices a single 45-day subscription at the subscription rate", () => {
-    expect(computeUnitPrice(151, 189, "subscription")).toBe(151);
+  it("prices a quarterly reorder delivery the same as the 90-day plan", () => {
+    expect(computeUnitPrice(151, 189, "subscription")).toBe(302);
   });
 
   it("prices a one-time purchase at the one-time rate, ignoring subscription pricing", () => {
@@ -32,8 +32,8 @@ describe("computeUnitPrice", () => {
     expect(computeUnitPrice(151, 189, "ninetyDay", "chiarel-essence")).toBe(302);
   });
 
-  it("ignores the slug entirely for non-ninetyDay modes", () => {
-    expect(computeUnitPrice(118, 138, "subscription", "n1-neck-decollete")).toBe(118);
+  it("ignores the slug entirely for every mode", () => {
+    expect(computeUnitPrice(118, 138, "subscription", "n1-neck-decollete")).toBe(236);
     expect(computeUnitPrice(118, 138, "oneTime", "n1-neck-decollete")).toBe(138);
   });
 });
@@ -44,9 +44,9 @@ describe("computeLineSavings", () => {
     expect(computeLineSavings(189, unit, "oneTime", 1)).toBe(0);
   });
 
-  it("is the per-unit subscription discount for a single subscription line", () => {
-    const unit = computeUnitPrice(151, 189, "subscription");
-    expect(computeLineSavings(189, unit, "subscription", 1)).toBe(38); // 189 - 151
+  it("compares a quarterly reorder delivery against 2x one-time", () => {
+    const unit = computeUnitPrice(151, 189, "subscription"); // 302
+    expect(computeLineSavings(189, unit, "subscription", 1)).toBe(76); // 378 - 302
   });
 
   it("compares the ninetyDay price against 2x one-time, not 1x", () => {
@@ -58,6 +58,6 @@ describe("computeLineSavings", () => {
 
   it("scales linearly with quantity", () => {
     const unit = computeUnitPrice(151, 189, "subscription");
-    expect(computeLineSavings(189, unit, "subscription", 3)).toBe(38 * 3);
+    expect(computeLineSavings(189, unit, "subscription", 3)).toBe(76 * 3);
   });
 });

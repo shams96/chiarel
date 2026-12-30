@@ -49,7 +49,7 @@ describe("Hero", () => {
     expect(html).toContain('href="/ritual"');
     expect(text(html)).toContain("See the two-step morning ritual");
     expect(text(html)).toMatch(/From \$[\d.]+ a day/);
-    expect(text(html)).toContain("every 45 days with subscription");
+    expect(text(html)).toContain("every 90 days with quarterly reorder");
   });
   it("sets the h1 as a three-word poster (big / small / big) on the column grid, with no ladder", () => {
     expect(html).toMatch(/<h1 class="poster font-serif"><span class="poster-a">By three,<\/span> <span class="poster-b">the day<\/span> <span class="poster-c">shows\.<\/span><\/h1>/);

@@ -46,19 +46,19 @@ export default function TermsPage() {
 
         <section>
           <span aria-hidden="true" className="mb-3 block h-px w-8 bg-ochre" />
-          <h2 className="font-serif text-h4 text-ink">Subscriptions</h2>
+          <h2 className="font-serif text-h4 text-ink">Quarterly reorder</h2>
           <p className="mt-3">
-            Choosing subscription pricing sets a recurring delivery on a
-            45-day cadence at the discounted rate. Self-service subscription
-            management (pause, skip, cancel) is being built into the account
-            experience; until it launches, contact{" "}
+            Choosing the quarterly reorder sets a recurring delivery every 90
+            days at the discounted rate. To stop a renewal, cancel before it is
+            charged. Self-service management (pause, skip, cancel) is being
+            built into the account experience; until it launches, contact{" "}
             <a
               href={`mailto:${ORDERS_EMAIL}`}
               className="border-b border-ochre pb-0.5 text-ochre"
             >
               {ORDERS_EMAIL}
             </a>{" "}
-            to modify or cancel a subscription, and we will process the
+            to pause, skip or cancel a reorder, and we will process the
             request promptly.
           </p>
         </section>

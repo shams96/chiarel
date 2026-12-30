@@ -94,7 +94,7 @@ export default function CheckoutPage() {
   const country = getCountry(countryCode) ?? ENABLED_COUNTRIES[0];
   const regions = regionsFor(countryCode);
 
-  const hasSubscription = lines.some((l) => l.mode !== "oneTime");
+  const hasSubscription = lines.some((l) => l.mode === "subscription");
   const shipping = shippingFor(subtotal, lines);
   const total = subtotal + shipping;
 
@@ -357,9 +357,9 @@ export default function CheckoutPage() {
 
             {hasSubscription && (
               <div className="border border-champagne/60 bg-champagne/10 p-4 text-[12px] leading-relaxed text-ink">
-                Subscription items renew and ship every 45 days at the price
-                shown, until paused or cancelled. No commitment, write to
-                orders@chiarel.com to adjust anytime.
+                Quarterly reorder items renew and ship every 90 days at the
+                price shown, until paused or cancelled. No commitment: write to
+                orders@chiarel.com before a renewal to adjust or cancel.
               </div>
             )}
 

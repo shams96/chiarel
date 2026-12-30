@@ -2,7 +2,7 @@ import Link from "next/link";
 import ResponsiveImage from "@/components/ResponsiveImage";
 import Container from "@/components/layout/Container";
 import Grid from "@/components/layout/Grid";
-import { perDayPrice, DELIVERY_DAYS } from "@/lib/pricing";
+import { perDayPrice, reorderPrice, REORDER_DAYS } from "@/lib/pricing";
 import { getProductOrThrow, isPurchasable } from "@/lib/products";
 
 // Section 01, Hero: a situation line is the h1, set as a poster (big / small /
@@ -55,12 +55,12 @@ export default function HomeHero() {
               <p className="mt-8 text-caption leading-relaxed">
                 From{" "}
                 <span className="tabular-nums font-serif text-h4">
-                  ${perDayPrice(essence.price.subscription)}
+                  ${perDayPrice(reorderPrice(essence.price.subscription))}
                 </span>{" "}
                 a day
                 <span className="mt-1 block text-ink">
-                  ${essence.price.subscription} every {DELIVERY_DAYS} days with
-                  subscription · ${essence.price.oneTime} one-time
+                  ${reorderPrice(essence.price.subscription)} every {REORDER_DAYS} days with
+                  quarterly reorder · ${essence.price.oneTime} one-time
                 </span>
               </p>
             )}

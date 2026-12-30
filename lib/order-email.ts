@@ -21,7 +21,7 @@ type EmailOrder = {
 
 const MODE: Record<string, string> = {
   ninetyDay: "90-day plan",
-  subscription: "Subscription",
+  subscription: "Quarterly reorder",
   oneTime: "One-time",
 };
 

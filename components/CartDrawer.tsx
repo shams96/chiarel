@@ -175,7 +175,7 @@ export default function CartDrawer() {
                       onClick={() => add(nextStep.slug, upsellMode)}
                       className="btn-press min-h-[44px] w-full shrink-0 border border-ink/20 px-3 py-2 text-[12px] uppercase tracking-[0.14em] text-ink transition hover:border-ochre hover:text-ochre sm:w-auto"
                     >
-                      {upsellMode === "subscription" ? "Subscribe" : "Add"} · ${upsellPrice}
+                      {upsellMode === "subscription" ? "Reorder quarterly" : "Add"} · ${upsellPrice}
                     </button>
                   </div>
                 </div>

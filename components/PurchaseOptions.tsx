@@ -14,9 +14,8 @@ export const PURCHASE_CTA_ID = "purchase-cta";
 
 // How the three options work, as implemented by the cart and checkout
 // (lib/pricing.ts, app/api/checkout/route.ts) and stated in /terms:
-//  - The 90-Day Plan: ONE payment of 2x the subscription price, a 90-day
-//    supply, ONE delivery.
-//  - Subscription: the subscription price per delivery, renewing every 45
+//  - The 90-Day Plan: ONE payment for a 90-day supply, ONE delivery.
+//  - Quarterly reorder: the same price per 90-day delivery, renewing every 90
 //    days until paused or cancelled.
 //  - One-time: full price, one delivery.
 // Savings shown are always against the one-time price for the same amount of
@@ -56,7 +55,7 @@ export default function PurchaseOptions({
     tier === "ninetyDay"
       ? {
           price: summary.ritual.total,
-          perDay: perDayPrice(summary.ritual.total, 90),
+          perDay: perDayPrice(summary.ritual.total),
           label: "",
           saving: 0,
           savingNote: "",
@@ -65,13 +64,13 @@ export default function PurchaseOptions({
         ? {
             price: summary.subscription.perDelivery,
             perDay: perDayPrice(summary.subscription.perDelivery),
-            label: "per delivery · every 45 days",
+            label: "per delivery · every 90 days",
             saving: summary.subscription.saving,
             savingNote: "per delivery vs. one-time",
           }
         : {
             price: summary.oneTime.price,
-            perDay: perDayPrice(summary.oneTime.price),
+            perDay: "",
             label: "one-time · single delivery",
             saving: 0,
             savingNote: "",
@@ -88,8 +87,14 @@ export default function PurchaseOptions({
           reader hears the price change when the plan changes. */}
       <div aria-live="polite">
         <p className="flex flex-wrap items-baseline gap-x-2">
-          <span className="font-serif text-4xl leading-none">${primary.perDay}</span>
-          <span className="text-[13px] text-ink">a day</span>
+          {primary.perDay ? (
+            <>
+              <span className="font-serif text-4xl leading-none">${primary.perDay}</span>
+              <span className="text-[13px] text-ink">a day</span>
+            </>
+          ) : (
+            <span className="font-serif text-4xl leading-none">${primary.price}</span>
+          )}
         </p>
         {tier !== "ninetyDay" && (
           <>
@@ -100,7 +105,7 @@ export default function PurchaseOptions({
               {primary.saving > 0
                 ? `You save $${primary.saving} ${primary.savingNote}`
                 : summary.subscription.saving > 0
-                  ? `Subscribe and save $${summary.subscription.saving} per delivery`
+                  ? `Reorder quarterly and save $${summary.subscription.saving} per delivery`
                   : ""}
             </p>
           </>
@@ -121,10 +126,10 @@ export default function PurchaseOptions({
         >
           <span className="min-w-0">
             <span className="block text-[12px] uppercase tracking-[0.16em] text-ink">
-              Subscribe &amp; save
+              Reorder quarterly &amp; save
             </span>
             <span className="mt-0.5 block text-[13px] leading-snug text-ink">
-              Renews every 45 days
+              Renews every 90 days
             </span>
           </span>
           <span className="shrink-0 text-right">
@@ -154,7 +159,7 @@ export default function PurchaseOptions({
               The 90-Day Plan
             </span>
             <span className="mt-0.5 block text-[13px] leading-snug text-ink">
-              90 days, paid once: ${summary.ritual.total} (2 × ${summary.subscription.perDelivery})
+              90 days, paid once: ${summary.ritual.total}
             </span>
           </span>
           <span className="shrink-0 text-right">
@@ -201,7 +206,7 @@ export default function PurchaseOptions({
       </button>
 
       {/* Delivery and returns at the point of purchase. Every statement here
-          is taken from /terms (Subscriptions, Shipping, The 90-Day Guarantee). */}
+          is taken from /terms (Quarterly reorder, Shipping, The 90-Day Guarantee). */}
       <ul className="mt-4 space-y-2 text-[12px] leading-relaxed text-ink">
         <li>
           <span className="text-ink">{PREORDER.badge}.</span> {PREORDER.detail}
@@ -215,8 +220,8 @@ export default function PurchaseOptions({
         </li>
         {tier === "single" && (
           <li>
-            Subscriptions renew every 45 days at the subscription price until paused or
-            cancelled. To change or cancel, contact us as described in the{" "}
+            Quarterly reorders renew every 90 days at the price shown until paused or
+            cancelled. To change or cancel before a renewal, contact us as described in the{" "}
             <Link href="/terms" className="tap-area underline decoration-ink/30 hover:text-ochre">
               terms
             </Link>

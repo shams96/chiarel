@@ -38,7 +38,7 @@ export default function ContactPage() {
             Order Support
           </dt>
           <dd className="mt-2 max-w-md">
-            For questions about an existing order, subscription, or return,
+            For questions about an existing order, quarterly reorder, or return,
             include your order number.{" "}
             <a
               href={`mailto:${ORDERS_EMAIL}`}

@@ -26,14 +26,14 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "lo
 function SubscriptionCare() {
   return (
     <div className="mt-10 border border-ink/15 p-6">
-      <p className="text-[12px] uppercase tracking-[0.16em] text-ink">Subscription Care</p>
+      <p className="text-[12px] uppercase tracking-[0.16em] text-ink">Reorder Care</p>
       <p className="mt-3 text-sm leading-relaxed text-ink">
         <a href={`mailto:${ORDERS_EMAIL}`} className="border-b border-ochre pb-0.5 text-ochre">
           {ORDERS_EMAIL}
         </a>
       </p>
       <p className="mt-4 text-[13px] leading-relaxed text-ink">
-        There is no commitment. Subscriptions renew every 45 days and can be adjusted whenever you ask.
+        There is no commitment. Quarterly reorders renew every 90 days and can be adjusted whenever you ask.
       </p>
       <Link
         href="/contact"

@@ -1,5 +1,6 @@
 import { products, isPurchasable, productHref } from "@/lib/products";
 import { SITE_URL } from "@/lib/seo";
+import { reorderPrice } from "@/lib/pricing";
 
 // Markdown overview of the site. Served at /llms.txt and, by content
 // negotiation (Accept: text/markdown), at the homepage.
@@ -7,7 +8,7 @@ export function buildLlmsTxt(): string {
   const productLines = products
     .map((p) => {
       const pricing = isPurchasable(p)
-        ? `$${p.price.oneTime} one-time / $${p.price.subscription} on 45-day subscription`
+        ? `$${p.price.oneTime} one-time / $${reorderPrice(p.price.subscription)} per 90-day quarterly reorder`
         : "price to be announced, not yet available for purchase";
       return `- [${p.name}](${SITE_URL}${productHref(p.slug)}): ${p.descriptor} — ${pricing}.`;
     })
@@ -15,7 +16,7 @@ export function buildLlmsTxt(): string {
 
   return `# CHIAREL™
 
-> CHIAREL™ is a direct-to-consumer luxury skincare house — The House of Clarity™ — formulating serums, moisturisers, and treatments in Isola del Liri, Italy. Every formulation is developed by the House of CHIAREL as a team effort, with pharmacist Grazia Savoriti. Each product page names its key ingredients. Products are sold exclusively at chiarel.com, either one-time or on a 45-day subscription cadence.
+> CHIAREL™ is a direct-to-consumer luxury skincare house — The House of Clarity™ — formulating serums, moisturisers, and treatments in Isola del Liri, Italy. Every formulation is developed by the House of CHIAREL as a team effort, with pharmacist Grazia Savoriti. Each product page names its key ingredients. Products are sold exclusively at chiarel.com, either one-time or as a quarterly reorder, delivered every 90 days.
 
 ## Key pages
 

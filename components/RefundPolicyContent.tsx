@@ -23,8 +23,12 @@ export default function RefundPolicyContent() {
           money-back guarantee, counted from delivery. If you are not
           satisfied, we refund the product price in full, and there is no need
           to return the product. The guarantee applies once per customer, to a
-          first order only; it does not extend to later orders or subscription
-          renewals.
+          first order only; it does not extend to later orders or quarterly
+          reorder renewals. To stop a renewal, email{" "}
+          <a href={`mailto:${ORDERS_EMAIL}`} className="border-b border-ochre pb-0.5 text-ochre">
+            {ORDERS_EMAIL}
+          </a>{" "}
+          before it is charged.
         </p>
         <p className="mt-3">To claim it:</p>
         <ol className="mt-2 list-decimal space-y-1 pl-6">
