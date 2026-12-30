@@ -11,7 +11,7 @@ import { ORDERS_EMAIL } from "@/lib/seo";
 // Bump this whenever the refund/returns terms below change — it's written to
 // each order as termsVersion, so a dispute response can point to exactly what
 // the customer agreed to at the time of their specific order.
-export const REFUND_POLICY_VERSION = "September 5, 2026";
+export const REFUND_POLICY_VERSION = "December 29, 2026";
 
 export default function RefundPolicyContent() {
   return (
