@@ -44,20 +44,20 @@ describe("computeLineSavings", () => {
     expect(computeLineSavings(189, unit, "oneTime", 1)).toBe(0);
   });
 
-  it("compares a quarterly reorder delivery against 2x one-time", () => {
+  it("compares a quarterly reorder delivery against 3x one-time (a 30-day bottle)", () => {
     const unit = computeUnitPrice(151, 189, "subscription"); // 302
-    expect(computeLineSavings(189, unit, "subscription", 1)).toBe(76); // 378 - 302
+    expect(computeLineSavings(189, unit, "subscription", 1)).toBe(265); // 567 - 302
   });
 
-  it("compares the ninetyDay price against 2x one-time, not 1x", () => {
+  it("compares the ninetyDay price against 3x one-time, not 1x", () => {
     const unit = computeUnitPrice(151, 189, "ninetyDay"); // 302
     // Naively comparing against a single one-time price (189) would produce
     // a negative "savings" of -113 — the bug this test exists to catch.
-    expect(computeLineSavings(189, unit, "ninetyDay", 1)).toBe(378 - 302); // 76
+    expect(computeLineSavings(189, unit, "ninetyDay", 1)).toBe(567 - 302); // 265
   });
 
   it("scales linearly with quantity", () => {
     const unit = computeUnitPrice(151, 189, "subscription");
-    expect(computeLineSavings(189, unit, "subscription", 3)).toBe(76 * 3);
+    expect(computeLineSavings(189, unit, "subscription", 3)).toBe(265 * 3);
   });
 });

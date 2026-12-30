@@ -3,22 +3,22 @@ import { purchaseOptionSummary, computeUnitPrice, perDayPrice } from "@/lib/pric
 import { products, isPurchasable } from "@/lib/products";
 
 describe("purchaseOptionSummary (PDP purchase box)", () => {
-  it("Essence: Ritual Plan is 2x subscription, saving measured against two one-time purchases", () => {
+  it("Essence: Ritual Plan is 2x subscription, saving measured against three one-time bottles", () => {
     const s = purchaseOptionSummary("chiarel-essence", 151, 189);
-    expect(s.ritual).toEqual({ total: 302, saving: 76 }); // 378 - 302
-    expect(s.subscription).toEqual({ perDelivery: 302, saving: 76 });
+    expect(s.ritual).toEqual({ total: 302, saving: 265 }); // 567 - 302
+    expect(s.subscription).toEqual({ perDelivery: 302, saving: 265 });
     expect(s.oneTime).toEqual({ price: 189 });
   });
 
   it("N1 gets the same flat Ritual Plan as every product, with no founders discount", () => {
     const s = purchaseOptionSummary("n1-neck-decollete", 118, 138);
     expect(s.ritual.total).toBe(236); // 2 x 118
-    expect(s.ritual.saving).toBe(40); // 276 - 236
-    expect(s.subscription.saving).toBe(40);
+    expect(s.ritual.saving).toBe(178); // 414 - 236
+    expect(s.subscription.saving).toBe(178);
   });
 
   it("never reports a negative saving", () => {
-    const s = purchaseOptionSummary("some-slug", 200, 150);
+    const s = purchaseOptionSummary("some-slug", 200, 100);
     expect(s.ritual.saving).toBe(0);
     expect(s.subscription.saving).toBe(0);
   });
