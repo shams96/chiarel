@@ -28,7 +28,7 @@ describe("planOptions (the cart page plan selector)", () => {
   it("lists Ritual Plan, Subscription, One-time in that order", () => {
     const o = planOptions("chiarel-essence", 151, 189);
     expect(o.map((x) => x.mode)).toEqual(["ninetyDay", "subscription", "oneTime"]);
-    expect(o.map((x) => x.price)).toEqual([302, 151, 189]);
+    expect(o.map((x) => x.price)).toEqual([302, 302, 189]);
   });
 
   it("charges the same price the cart does for every purchasable product", () => {

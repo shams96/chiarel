@@ -11,7 +11,7 @@ import { ORDERS_EMAIL } from "@/lib/seo";
 // Bump this whenever the refund/returns terms below change — it's written to
 // each order as termsVersion, so a dispute response can point to exactly what
 // the customer agreed to at the time of their specific order.
-export const REFUND_POLICY_VERSION = "September 5, 2026";
+export const REFUND_POLICY_VERSION = "December 29, 2026";
 
 export default function RefundPolicyContent() {
   return (
@@ -19,31 +19,51 @@ export default function RefundPolicyContent() {
       <section id="guarantee">
         <h2 className="font-serif text-h4 text-ink">The 90-Day Guarantee</h2>
         <p className="mt-3">
-          A customer&rsquo;s first CHIAREL™ order is covered by a 90-day
-          guarantee. If you are not satisfied, contact{" "}
+          Every customer&rsquo;s first CHIAREL™ order is backed by a 90-day
+          money-back guarantee, counted from delivery. If you are not
+          satisfied, we refund the product price in full, and there is no need
+          to return the product. The guarantee applies once per customer, to a
+          first order only; it does not extend to later orders or quarterly
+          reorder renewals. To stop a renewal, email{" "}
           <a href={`mailto:${ORDERS_EMAIL}`} className="border-b border-ochre pb-0.5 text-ochre">
             {ORDERS_EMAIL}
           </a>{" "}
-          with your order number within 90 days of delivery, and we will
-          refund the product price in full. Shipping is non-refundable, and
-          there is no need to return the product. This guarantee applies once
-          per customer, to a first order only; it does not extend to
-          subsequent orders or subscription renewals, which are handled under
-          Returns &amp; exchanges below.
+          before it is charged.
+        </p>
+        <p className="mt-3">To claim it:</p>
+        <ol className="mt-2 list-decimal space-y-1 pl-6">
+          <li>
+            Email{" "}
+            <a href={`mailto:${ORDERS_EMAIL}`} className="border-b border-ochre pb-0.5 text-ochre">
+            {ORDERS_EMAIL}
+          </a>{" "}
+            within 90 days of delivery, with your order number.
+          </li>
+          <li>Customer care replies with the next step.</li>
+          <li>We refund the product price to your original payment method.</li>
+        </ol>
+      </section>
+
+      <section className="mt-8">
+        <h2 className="font-serif text-h4 text-ink">Refunds</h2>
+        <p className="mt-3">
+          Refunds are issued to the original payment method. How quickly the
+          money appears depends on your bank or card issuer. Shipping is
+          complimentary on every order, so there is no shipping charge to
+          refund.
         </p>
       </section>
 
       <section className="mt-8">
-        <h2 className="font-serif text-h4 text-ink">Returns &amp; exchanges</h2>
+        <h2 className="font-serif text-h4 text-ink">Damaged or incorrect orders</h2>
         <p className="mt-3">
-          If something arrives damaged, incorrect, or you are otherwise
-          unsatisfied with an order the 90-Day Guarantee above does not cover,
-          contact{" "}
+          If your order arrives damaged, defective or incorrect, email{" "}
           <a href={`mailto:${ORDERS_EMAIL}`} className="border-b border-ochre pb-0.5 text-ochre">
             {ORDERS_EMAIL}
           </a>{" "}
-          with your order number and we will work with you directly on a
-          resolution.
+          within 7 days of delivery with your order number and photos. We will
+          replace it or refund it, and we pay the return postage if one is
+          needed.
         </p>
       </section>
     </>

@@ -18,6 +18,7 @@ import EditorialFeature from "@/components/EditorialFeature";
 import AmbientVideo from "@/components/AmbientVideo";
 import { productJsonLd, productPageTitle, breadcrumbJsonLd } from "@/lib/seo";
 import { productHoverClass } from "@/lib/motion";
+import { reorderPrice } from "@/lib/pricing";
 import { quietNote } from "@/lib/quiet-notes";
 
 // A compact, purely factual summary near the top of the page — GEO guidance
@@ -697,7 +698,7 @@ function LaunchRoutinePosition({ currentSlug }: { currentSlug: string }) {
                     </p>
                     {isPurchasable(item) && (
                       <p className="mt-1 text-[12px] text-ink">
-                        ${item.price.subscription} per delivery, subscribe &amp; save
+                        ${reorderPrice(item.price.subscription)} per delivery, reorder quarterly &amp; save
                       </p>
                     )}
                   </div>

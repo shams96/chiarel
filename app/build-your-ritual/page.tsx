@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { getProduct, productImageAlt, isPurchasable, type Product } from "@/lib/products";
 import { useCart, unitPrice } from "@/lib/cart-context";
+import { reorderPrice } from "@/lib/pricing";
 import PageHead from "@/components/layout/PageHead";
 import Container from "@/components/layout/Container";
 
@@ -115,7 +116,7 @@ export default function BuildYourRitualPage() {
                   {p.name}
                 </p>
                 <p className="mt-1 text-sm text-ink">
-                  ${p.price.subscription} with subscription
+                  ${reorderPrice(p.price.subscription)} with quarterly reorder
                 </p>
               </div>
             </button>
@@ -161,7 +162,7 @@ export default function BuildYourRitualPage() {
             {chosen.length} {chosen.length === 1 ? "step" : "steps"} selected
           </span>
           <span className="ml-2 text-ink">
-            · ${subtotal} every 45 days
+            · ${subtotal} every 90 days
           </span>
         </p>
         <button

@@ -30,7 +30,7 @@ export default function StickyPurchaseBar({
   const summary = purchaseOptionSummary(slug, subscriptionPrice, oneTimePrice);
   const priceLine =
     tier === "single"
-      ? `$${summary.subscription.perDelivery} / delivery · subscribe`
+      ? `$${summary.subscription.perDelivery} / delivery · every 90 days`
       : tier === "oneTime"
         ? `$${summary.oneTime.price} · one-time`
         : `$${summary.ritual.total} · 90 days, paid once`;

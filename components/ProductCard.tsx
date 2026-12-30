@@ -1,7 +1,7 @@
 import ResponsiveImage from "@/components/ResponsiveImage";
 import Link from "next/link";
 import { productImageAlt, isPurchasable, studioImage, type Product, productHref } from "@/lib/products";
-import { perDayPrice } from "@/lib/pricing";
+import { perDayPrice, reorderPrice } from "@/lib/pricing";
 import { NEUTRAL_FRAME_BG } from "@/lib/color";
 import { productHoverClass } from "@/lib/motion";
 
@@ -43,10 +43,10 @@ export default function ProductCard({
             {isPurchasable(product) ? (
               <>
                 <span className="tabular-nums font-medium">
-                  From ${perDayPrice(product.price.subscription)} a day
+                  From ${perDayPrice(reorderPrice(product.price.subscription))} a day
                 </span>
                 <span className="mt-0.5 block text-[12px] text-ink">
-                  ${product.price.subscription} with subscription · $
+                  ${reorderPrice(product.price.subscription)} with quarterly reorder · $
                   {product.price.oneTime} one-time
                 </span>
               </>

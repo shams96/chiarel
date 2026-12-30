@@ -7,6 +7,7 @@ import { QUESTIONS, scoreAxes, recommend } from "@/lib/skin-assessment";
 import { getProduct, productHref } from "@/lib/products";
 import { useCart } from "@/lib/cart-context";
 import { NEUTRAL_FRAME_BG } from "@/lib/color";
+import { reorderPrice } from "@/lib/pricing";
 import { track } from "@/lib/analytics";
 
 export default function AssessmentPage() {
@@ -76,7 +77,7 @@ export default function AssessmentPage() {
                       href={productHref(p.slug)}
                       className="tabular-nums border-b border-ochre pb-0.5 text-eyebrow uppercase text-ochre"
                     >
-                      View · ${p.price!.subscription} with subscription
+                      View · ${reorderPrice(p.price!.subscription)} with quarterly reorder
                     </Link>
                     <button
                       onClick={() => add(p.slug, "subscription")}

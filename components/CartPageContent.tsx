@@ -103,7 +103,7 @@ export default function CartPageContent() {
         // Nothing in context yet (first paint of a fresh load): show the page's
         // own layout as a skeleton instead of a bare message with an empty summary.
         // If the provider already holds lines (opened from the drawer), the bag renders below.
-        <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_360px] lg:gap-12" aria-busy="true">
+        <div className="mt-10 grid gap-10 xl:grid-cols-[minmax(0,1fr)_360px] xl:gap-12" aria-busy="true">
           <p className="sr-only" role="status">
             Loading your bag…
           </p>
@@ -143,7 +143,7 @@ export default function CartPageContent() {
           </Link>
         </div>
       ) : (
-        <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_360px] lg:gap-12">
+        <div className="mt-10 grid gap-10 xl:grid-cols-[minmax(0,1fr)_360px] xl:gap-12">
           {/* Below lg the summary and the Checkout button come first (order-1), so
               they are on the first screen instead of after every item; the
               guidance blocks follow the items (order-3). DOM order is items,
@@ -302,7 +302,7 @@ function BagGuidance() {
       </InfoItem>
       <InfoItem title="Returns">
         90-Day Guarantee on your first order: if you are not satisfied, we refund the product price
-        in full. No need to return the product; shipping is non-refundable.{" "}
+        in full. No need to return the product.{" "}
         <Link href="/terms#guarantee" className="tap-area underline decoration-ink/30 hover:text-ochre">
           Read the terms
         </Link>

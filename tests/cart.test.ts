@@ -111,8 +111,8 @@ describe("cart: adding items", () => {
     const cart = await res.json();
     expect(cart.cartId).toBe("cart_mine");
     expect(cart.lines).toHaveLength(1);
-    expect(cart.lines[0]).toMatchObject({ slug: "chiarel-essence", qty: 1, unitPrice: 100 });
-    expect(cart.subtotal).toBe(100);
+    expect(cart.lines[0]).toMatchObject({ slug: "chiarel-essence", qty: 1, unitPrice: 200 });
+    expect(cart.subtotal).toBe(200);
   });
 
   it("ignores any client-supplied price", async () => {
@@ -134,7 +134,7 @@ describe("cart: adding items", () => {
     await post({ slug: "chiarel-essence", mode: "oneTime" });
     const cart = await (await post({ slug: "chiarel-essence", mode: "subscription" })).json();
     expect(cart.lines).toHaveLength(1);
-    expect(cart.lines[0]).toMatchObject({ mode: "subscription", qty: 2, unitPrice: 100 });
+    expect(cart.lines[0]).toMatchObject({ mode: "subscription", qty: 2, unitPrice: 200 });
   });
 });
 

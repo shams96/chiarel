@@ -8,10 +8,10 @@ const read = (p: string) => readFileSync(p, "utf8");
 
 describe("plan labels: one source", () => {
   it("keeps the wording the site already used", () => {
-    expect(PLAN_NAME).toEqual({ ninetyDay: "90-day plan", subscription: "Subscription", oneTime: "One-time" });
+    expect(PLAN_NAME).toEqual({ ninetyDay: "90-day plan", subscription: "Quarterly reorder", oneTime: "One-time" });
     expect(PLAN_DETAIL).toEqual({
       ninetyDay: "90-day plan · one delivery",
-      subscription: "Subscription · every 45 days",
+      subscription: "Quarterly reorder · every 90 days",
       oneTime: "One-time purchase",
     });
   });

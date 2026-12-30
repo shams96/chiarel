@@ -15,7 +15,7 @@ export const AGENT_TOOLS = [
   {
     name: "list_products",
     description:
-      "List every CHIAREL skincare product with its name, what it is for, page URL and current USD price (one-time and 45-day subscription). Products without a published price are marked unavailable.",
+      "List every CHIAREL skincare product with its name, what it is for, page URL and current USD price (one-time and per 90-day quarterly reorder). Products without a published price are marked unavailable.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
   },
   {

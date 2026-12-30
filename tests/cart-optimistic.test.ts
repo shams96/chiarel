@@ -20,15 +20,15 @@ describe("optimistic cart arithmetic (matches the server's pricing)", () => {
   });
 
   it("quantity: subtotal, savings and count scale", () => {
-    const s = setLineQty(snap([line({ mode: "subscription", unitPrice: 151 })]), "l1", 3)!;
-    expect(s).toMatchObject({ subtotal: 453, savings: 114, count: 3 }); // 38 x 3
+    const s = setLineQty(snap([line({ mode: "subscription", unitPrice: 302 })]), "l1", 3)!;
+    expect(s).toMatchObject({ subtotal: 906, savings: 228, count: 3 }); // 76 x 3
   });
 
   it("plan change keeps the quantity and reprices with the server's unit price", () => {
     const two = setLineQty(snap(), "l1", 2)!;
     const toSub = setLinePlan(two, "chiarel-essence", "subscription")!;
-    expect(toSub.lines[0]).toMatchObject({ mode: "subscription", unitPrice: 151, qty: 2 });
-    expect(toSub).toMatchObject({ subtotal: 302, savings: 76, count: 2 });
+    expect(toSub.lines[0]).toMatchObject({ mode: "subscription", unitPrice: 302, qty: 2 });
+    expect(toSub).toMatchObject({ subtotal: 604, savings: 152, count: 2 });
     const toOne = setLinePlan(toSub, "chiarel-essence", "oneTime")!;
     expect(toOne).toMatchObject({ subtotal: 378, savings: 0 });
   });

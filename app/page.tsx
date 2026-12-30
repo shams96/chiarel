@@ -62,7 +62,7 @@ const faqs = [
   {
     question: "How much does CHIAREL cost?",
     answer:
-      "Pricing varies by product and by whether you choose subscription (recurring, every 45 days, at a discounted rate) or one-time purchase. See each product's page for its current price.",
+      "Pricing varies by product and by whether you choose a quarterly reorder (recurring, every 90 days, at a discounted rate) or a one-time purchase. See each product's page for its current price.",
   },
   {
     question: "What is CHIAREL made of?",
@@ -80,9 +80,9 @@ const faqs = [
       "CHIAREL is sold only at chiarel.com. It is not available in retail stores, department stores, or through third-party marketplaces or resellers. Buying direct means each order is made fresh in Isola del Liri, Italy and shipped straight to you, with no retail markup layers. It also keeps pricing and formulation fully in-house.",
   },
   {
-    question: "How does the CHIAREL subscription work?",
+    question: "How does the CHIAREL quarterly reorder work?",
     answer:
-      "Choosing subscription pricing sets a recurring delivery every 45 days, timed to how fast most people use a bottle of serum or crème, at a discounted rate. Every product is also available as a one-time purchase at full price, with no subscription required. To pause, skip or cancel a subscription, email orders@chiarel.com.",
+      "Choosing the quarterly reorder sets a recurring delivery every 90 days at a discounted rate. Every product is also available as a one-time purchase at full price, with no reorder required. To pause, skip or cancel a reorder, email orders@chiarel.com before it renews.",
   },
   {
     question: "Where is CHIAREL made?",

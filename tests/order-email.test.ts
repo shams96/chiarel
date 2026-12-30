@@ -42,7 +42,7 @@ describe("composeOrderConfirmation", () => {
 
   it("lists each line, savings and complimentary shipping, with no tax line when there is none", () => {
     const { text } = composeOrderConfirmation(order() as any);
-    expect(text).toContain("Clarity Essence (Subscription) x 2   $236.00");
+    expect(text).toContain("Clarity Essence (Quarterly reorder) x 2   $236.00");
     expect(text).toContain("Ritual savings (already applied)   -$24.00");
     expect(text).toContain("Shipping   Complimentary");
     expect(text).not.toContain("Tax");

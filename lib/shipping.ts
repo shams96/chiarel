@@ -14,7 +14,7 @@
 
 type PlanLine = { mode: string };
 
-/** True when the bag has a Ritual Plan or a subscription line. */
+/** True when the bag has a 90-day plan or a quarterly reorder line. */
 export function hasPlanLine(lines: PlanLine[]): boolean {
   return lines.some((l) => l.mode === "ninetyDay" || l.mode === "subscription");
 }

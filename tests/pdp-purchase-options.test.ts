@@ -6,7 +6,7 @@ describe("purchaseOptionSummary (PDP purchase box)", () => {
   it("Essence: Ritual Plan is 2x subscription, saving measured against two one-time purchases", () => {
     const s = purchaseOptionSummary("chiarel-essence", 151, 189);
     expect(s.ritual).toEqual({ total: 302, saving: 76 }); // 378 - 302
-    expect(s.subscription).toEqual({ perDelivery: 151, saving: 38 });
+    expect(s.subscription).toEqual({ perDelivery: 302, saving: 76 });
     expect(s.oneTime).toEqual({ price: 189 });
   });
 
@@ -14,7 +14,7 @@ describe("purchaseOptionSummary (PDP purchase box)", () => {
     const s = purchaseOptionSummary("n1-neck-decollete", 118, 138);
     expect(s.ritual.total).toBe(236); // 2 x 118
     expect(s.ritual.saving).toBe(40); // 276 - 236
-    expect(s.subscription.saving).toBe(20);
+    expect(s.subscription.saving).toBe(40);
   });
 
   it("never reports a negative saving", () => {
@@ -34,12 +34,11 @@ describe("purchaseOptionSummary (PDP purchase box)", () => {
 });
 
 describe("perDayPrice", () => {
-  it("Essence: $151 per 45 days is $3.36 a day, $189 one-time is $4.20", () => {
-    expect(perDayPrice(151)).toBe("3.36");
-    expect(perDayPrice(189)).toBe("4.20");
+  it("Essence: $302 per 90-day delivery is $3.36 a day", () => {
+    expect(perDayPrice(302)).toBe("3.36");
   });
 
-  it("the Ritual Plan over 90 days matches the subscription per-day figure", () => {
-    expect(perDayPrice(302, 90)).toBe(perDayPrice(151));
+  it("defaults to a 90-day supply", () => {
+    expect(perDayPrice(302, 90)).toBe(perDayPrice(302));
   });
 });
