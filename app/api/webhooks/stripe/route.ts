@@ -3,6 +3,7 @@ import Stripe from "stripe";
 import { stripe } from "@/lib/stripe";
 import { db } from "@/lib/db";
 import { settleCheckoutSession } from "@/lib/order-payment";
+import { handleBillingEvent, isBillingEvent } from "@/lib/billing/webhook";
 
 // Source of truth for order payment status. The order confirmation page
 // (app/order/[id]/page.tsx) already re-verifies the session server-side on
@@ -31,6 +32,17 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     console.error("Stripe webhook signature verification failed:", err);
     return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
+  }
+
+  // Quarterly reorder plans: renewal invoices, failed payments, reminders, plan changes.
+  // A database or Stripe error returns 500 so Stripe redelivers; every handler is replay-safe.
+  if (isBillingEvent(event.type)) {
+    try {
+      await handleBillingEvent(event);
+    } catch (err) {
+      console.error(`Failed to handle ${event.type} from Stripe webhook:`, err);
+      return NextResponse.json({ error: "Reconciliation failed" }, { status: 500 });
+    }
   }
 
   if (event.type === "checkout.session.completed") {

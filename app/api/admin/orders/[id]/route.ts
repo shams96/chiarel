@@ -5,6 +5,7 @@ import { withApiErrorHandling } from "@/lib/api-error";
 import { auditEntry } from "@/lib/audit";
 import { allowedNext, planOrderUpdate, isFulfilmentStatus } from "@/lib/order-fulfilment";
 import { presentOrder, shortId } from "@/lib/admin-orders";
+import { releasePlansForOrder } from "@/lib/billing/plan";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
@@ -89,6 +90,14 @@ export const PATCH = withApiErrorHandling(
         );
       }
       throw err;
+    }
+
+    // Shipping the first delivery starts the 90-day clock of a quarterly reorder plan: the
+    // first renewal falls 90 days after this dispatch. It never throws; a Stripe failure
+    // leaves the plan held, logged, and retryable from /admin/plans, so the shipment stands.
+    if (plan.to === "shipped" && plan.from !== "shipped") {
+      const shippedAt = plan.data.shippedAt instanceof Date ? plan.data.shippedAt : new Date();
+      await releasePlansForOrder(id, shippedAt);
     }
 
     const fresh = await db.order.findUnique({ where: { id }, include: detail });
