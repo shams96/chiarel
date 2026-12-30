@@ -34,7 +34,7 @@ export default function HomeFormulator() {
           </p>
           <Link
             href="/science"
-            className="mt-8 inline-block border-b border-ochre pb-0.5 text-eyebrow uppercase text-ochre transition-colors hover:text-ink"
+            className="tap-pad mt-8 inline-block border-b border-ochre pb-0.5 text-eyebrow uppercase text-ochre transition-colors hover:text-ink"
           >
             Explore the Science
           </Link>

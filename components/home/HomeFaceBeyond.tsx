@@ -84,7 +84,7 @@ export default function HomeFaceBeyond() {
 
               <Link
                 href="/shop"
-                className="mt-12 inline-block text-eyebrow uppercase tracking-[0.3em] text-ochre underline underline-offset-[6px]"
+                className="tap-pad mt-12 inline-block text-eyebrow uppercase tracking-[0.3em] text-ochre underline underline-offset-[6px]"
               >
                 Shop the face
               </Link>

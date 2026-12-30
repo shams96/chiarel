@@ -45,13 +45,13 @@ export function HomePhilosophy() {
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-7">
             <Link
               href="/journal/three-skins-one-house"
-              className="btn-press inline-block border-b border-ochre pb-0.5 text-eyebrow uppercase text-ochre"
+              className="tap-pad btn-press inline-block border-b border-ochre pb-0.5 text-eyebrow uppercase text-ochre"
             >
               Read the Origin Story
             </Link>
             <Link
               href="/house"
-              className="btn-press inline-block border-b border-ochre pb-0.5 text-eyebrow uppercase text-ochre"
+              className="tap-pad btn-press inline-block border-b border-ochre pb-0.5 text-eyebrow uppercase text-ochre"
             >
               See who makes CHIAREL
             </Link>

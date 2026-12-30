@@ -58,7 +58,7 @@ export default function HomeProof() {
                 {item.link && (
                   <Link
                     href={item.link.href}
-                    className="mt-4 inline-block self-start border-b border-ochre text-[12px] text-ochre"
+                    className="tap-pad mt-4 inline-block self-start border-b border-ochre text-[12px] text-ochre"
                   >
                     {item.link.label}
                   </Link>
