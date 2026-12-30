@@ -220,8 +220,8 @@ export default function PurchaseOptions({
         </li>
         {tier === "single" && (
           <li>
-            Quarterly reorders renew every 90 days at the price shown until paused or
-            cancelled. To change or cancel before a renewal, contact us as described in the{" "}
+            Quarterly reorders renew every 90 days at the price shown until you cancel.
+            Cancel any time from your account, as described in the{" "}
             <Link href="/terms" className="tap-area underline decoration-ink/30 hover:text-ochre">
               terms
             </Link>

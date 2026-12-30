@@ -11,7 +11,7 @@ import { ORDERS_EMAIL } from "@/lib/seo";
 // Bump this whenever the refund/returns terms below change — it's written to
 // each order as termsVersion, so a dispute response can point to exactly what
 // the customer agreed to at the time of their specific order.
-export const REFUND_POLICY_VERSION = "December 29, 2026";
+export const REFUND_POLICY_VERSION = "December 30, 2026";
 
 export default function RefundPolicyContent() {
   return (
@@ -24,7 +24,7 @@ export default function RefundPolicyContent() {
           satisfied, we refund the product price in full, and there is no need
           to return the product. The guarantee applies once per customer, to a
           first order only; it does not extend to later orders or quarterly
-          reorder renewals. To stop a renewal, email{" "}
+          reorder renewals. To stop a renewal, cancel from your account or email{" "}
           <a href={`mailto:${ORDERS_EMAIL}`} className="border-b border-ochre pb-0.5 text-ochre">
             {ORDERS_EMAIL}
           </a>{" "}

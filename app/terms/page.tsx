@@ -49,17 +49,20 @@ export default function TermsPage() {
           <h2 className="font-serif text-h4 text-ink">Quarterly reorder</h2>
           <p className="mt-3">
             Choosing the quarterly reorder sets a recurring delivery every 90
-            days at the discounted rate. To stop a renewal, cancel before it is
-            charged. Self-service management (pause, skip, cancel) is being
-            built into the account experience; until it launches, contact{" "}
+            days at the discounted rate. Your first delivery is paid at
+            checkout. The first renewal is charged 90 days after that delivery
+            ships, and every 90 days after, to the card you paid with, until
+            you cancel. We email you before each renewal with its date and
+            amount. You can cancel or update your card at any time from your
+            account, and a cancellation made before a renewal is charged stops
+            that renewal. To pause or skip a renewal, contact{" "}
             <a
               href={`mailto:${ORDERS_EMAIL}`}
               className="border-b border-ochre pb-0.5 text-ochre"
             >
               {ORDERS_EMAIL}
             </a>{" "}
-            to pause, skip or cancel a reorder, and we will process the
-            request promptly.
+            and we will process the request promptly.
           </p>
         </section>
 

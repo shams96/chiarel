@@ -20,6 +20,7 @@ const NAV: { href: string; label: string; roles: Role[] }[] = [
   { href: "/admin/orders", label: "Orders", roles: ["ADMIN", "MEMBER", "VIEWER"] },
   { href: "/admin/customers", label: "Customers", roles: ["ADMIN", "MEMBER", "VIEWER"] },
   { href: "/admin/subscribers", label: "Subscribers", roles: ["ADMIN", "MEMBER", "VIEWER"] },
+  { href: "/admin/plans", label: "Reorder plans", roles: ["ADMIN", "MEMBER"] },
   { href: "/admin/disputes", label: "Disputes", roles: ["ADMIN", "MEMBER"] },
   { href: "/admin/founding100-credits", label: "Founding 100", roles: ["ADMIN", "MEMBER"] },
   { href: "/admin/users", label: "Users", roles: ["ADMIN"] },
