@@ -9,26 +9,24 @@ import { PLAN_NAME } from "@/lib/plan-labels";
 
 export type CartMode = "ninetyDay" | "subscription" | "oneTime";
 
-/**
- * The stored subscription price (`priceSub`, `price.subscription`) is half the
- * price of one 90-day delivery. Catalog and database rows keep that figure, so
- * no production price row changes; every price a customer sees or is charged
- * for a 90-day delivery goes through reorderPrice().
- */
-export const REORDER_PRICE_FACTOR = 2;
-
 /** Days between quarterly reorder deliveries, and the supply one delivery covers. */
 export const REORDER_DAYS = 90;
 
 /**
  * One bottle lasts 30 days (owner, Dec 2026), so a 90-day delivery holds three.
- * Savings are measured against buying that many one-time units.
  */
 export const UNITS_PER_DELIVERY = 3;
 
-/** Price of one 90-day delivery, from the stored subscription price. */
+/**
+ * Price of one 90-day delivery: three units at the repeat-customer unit price.
+ * The stored subscription price (`priceSub`, `price.subscription`) is the price
+ * of ONE unit for a repeat customer, about 20% below the one-time unit price
+ * (Website Build Record, Trust Stack: "20% on single SKUs"; N1 is the
+ * owner-approved $118 against $138). Savings are measured against buying the
+ * same three units one-time.
+ */
 export function reorderPrice(priceSubscription: number): number {
-  return priceSubscription * REORDER_PRICE_FACTOR;
+  return priceSubscription * UNITS_PER_DELIVERY;
 }
 
 export function computeUnitPrice(
