@@ -15,20 +15,20 @@ const line = (over: Partial<{ id: string; slug: string; mode: "ninetyDay" | "sub
 const snap = (lines = [line()]) => withTotals({ lines, count: 0, subtotal: 0, savings: 0 })!;
 
 describe("optimistic cart arithmetic (matches the server's pricing)", () => {
-  it("totals for an Essence Ritual Plan: $302, saves $76", () => {
-    expect(snap()).toMatchObject({ subtotal: 302, savings: 76, count: 1 });
+  it("totals for an Essence Ritual Plan: $302, saves $265", () => {
+    expect(snap()).toMatchObject({ subtotal: 302, savings: 265, count: 1 });
   });
 
   it("quantity: subtotal, savings and count scale", () => {
     const s = setLineQty(snap([line({ mode: "subscription", unitPrice: 302 })]), "l1", 3)!;
-    expect(s).toMatchObject({ subtotal: 906, savings: 228, count: 3 }); // 76 x 3
+    expect(s).toMatchObject({ subtotal: 906, savings: 795, count: 3 }); // 265 x 3
   });
 
   it("plan change keeps the quantity and reprices with the server's unit price", () => {
     const two = setLineQty(snap(), "l1", 2)!;
     const toSub = setLinePlan(two, "chiarel-essence", "subscription")!;
     expect(toSub.lines[0]).toMatchObject({ mode: "subscription", unitPrice: 302, qty: 2 });
-    expect(toSub).toMatchObject({ subtotal: 604, savings: 152, count: 2 });
+    expect(toSub).toMatchObject({ subtotal: 604, savings: 530, count: 2 });
     const toOne = setLinePlan(toSub, "chiarel-essence", "oneTime")!;
     expect(toOne).toMatchObject({ subtotal: 378, savings: 0 });
   });

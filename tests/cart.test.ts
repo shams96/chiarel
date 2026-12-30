@@ -142,7 +142,7 @@ describe("cart: pricing rules", () => {
   it("90-day plan is twice the subscription price for a normal product", async () => {
     const cart = await (await post({ slug: "chiarel-essence", mode: "ninetyDay" })).json();
     expect(cart.lines[0].unitPrice).toBe(200);
-    expect(cart.savings).toBe(40);
+    expect(cart.savings).toBe(160); // 3 x 120 - 200
   });
 
   it("N1 is charged the flat 2x for 90 days, with no founders discount", async () => {

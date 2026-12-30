@@ -20,6 +20,12 @@ export const REORDER_PRICE_FACTOR = 2;
 /** Days between quarterly reorder deliveries, and the supply one delivery covers. */
 export const REORDER_DAYS = 90;
 
+/**
+ * One bottle lasts 30 days (owner, Dec 2026), so a 90-day delivery holds three.
+ * Savings are measured against buying that many one-time units.
+ */
+export const UNITS_PER_DELIVERY = 3;
+
 /** Price of one 90-day delivery, from the stored subscription price. */
 export function reorderPrice(priceSubscription: number): number {
   return priceSubscription * REORDER_PRICE_FACTOR;
@@ -43,7 +49,7 @@ export function computeLineSavings(
   mode: CartMode,
   qty: number
 ): number {
-  const oneTimeEquivalent = mode === "oneTime" ? priceOneTime : priceOneTime * REORDER_PRICE_FACTOR;
+  const oneTimeEquivalent = mode === "oneTime" ? priceOneTime : priceOneTime * UNITS_PER_DELIVERY;
   return (oneTimeEquivalent - unitPrice) * qty;
 }
 
