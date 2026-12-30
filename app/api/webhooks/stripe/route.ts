@@ -43,7 +43,12 @@ export async function POST(req: NextRequest) {
         // pending->paid move (guarded in the update, so redelivery is a no-op),
         // records the PaymentIntent id disputes and refunds match on, and sends
         // the confirmation email once.
-        await settleCheckoutSession(orderId, session);
+        const settled = await settleCheckoutSession(orderId, session);
+        // Paid, but the reorder plan could not be recorded: ask Stripe to redeliver, the
+        // next settle creates it (the order itself is already paid and stays so).
+        if (settled.planFailed) {
+          return NextResponse.json({ error: "Plan reconciliation failed" }, { status: 500 });
+        }
       } catch (err) {
         // Let this surface as a 500 (not caught/downgraded) so Stripe's
         // automatic retry has a chance to succeed once the DB recovers —

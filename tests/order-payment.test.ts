@@ -40,6 +40,19 @@ vi.mock("@/lib/db", () => ({
 const sendConfirmation = vi.fn();
 vi.mock("@/lib/order-email", () => ({ sendOrderConfirmation: (...a: unknown[]) => sendConfirmation(...a) }));
 
+// The billing module talks to Stripe; here it is replaced. paymentIntentForSession keeps
+// its real contract for plain sessions, and a subscription session resolves through the
+// invoice (covered against the real function in billing-plan.test.ts).
+const ensurePlan = vi.fn();
+const intentFromSession = vi.fn(async (s: { payment_intent?: unknown }) => {
+  const pi = s.payment_intent as string | { id: string } | null | undefined;
+  return typeof pi === "string" ? pi : (pi?.id ?? null);
+});
+vi.mock("@/lib/billing/plan", () => ({
+  ensurePlanForSession: (...a: unknown[]) => ensurePlan(...a),
+  paymentIntentForSession: (s: { payment_intent?: unknown }) => intentFromSession(s),
+}));
+
 const { markOrderPaid, settleCheckoutSession, reconcileAmount } = await import("@/lib/order-payment");
 
 const session = (over: Partial<Stripe.Checkout.Session> = {}) =>
@@ -67,6 +80,8 @@ const freshOrder = (over: Partial<Row> = {}): Row => ({
 beforeEach(() => {
   store.order = freshOrder();
   sendConfirmation.mockReset();
+  ensurePlan.mockReset();
+  ensurePlan.mockResolvedValue(null);
   sendConfirmation.mockResolvedValue(undefined);
   vi.spyOn(console, "error").mockImplementation(() => {});
 });
@@ -170,5 +185,42 @@ describe("settleCheckoutSession: webhook and order page race", () => {
     const r = await settleCheckoutSession("order_1", session());
     expect(r.transitioned).toBe(true);
     expect(store.order?.status).toBe("paid");
+  });
+});
+
+describe("settleCheckoutSession: quarterly reorder plan", () => {
+  const subSession = (over: Partial<Stripe.Checkout.Session> = {}) =>
+    session({ mode: "subscription", payment_intent: null, subscription: "sub_1", customer: "cus_1", ...over });
+
+  it("records the plan for a paid subscription-mode session, on the first settle", async () => {
+    intentFromSession.mockResolvedValueOnce("pi_from_invoice");
+    const r = await settleCheckoutSession("order_1", subSession());
+    expect(r.transitioned).toBe(true);
+    expect(r.planFailed).toBeUndefined();
+    expect(ensurePlan).toHaveBeenCalledTimes(1);
+    expect(store.order?.stripePaymentIntentId).toBe("pi_from_invoice");
+  });
+
+  it("tries the plan again on a redelivered event so a failed first attempt is repaired", async () => {
+    await settleCheckoutSession("order_1", subSession());
+    const second = await settleCheckoutSession("order_1", subSession());
+    expect(second.transitioned).toBe(false);
+    expect(ensurePlan).toHaveBeenCalledTimes(2);
+    expect(sendConfirmation).toHaveBeenCalledTimes(1);
+  });
+
+  it("flags planFailed (so the webhook asks for a redelivery) but keeps the order paid", async () => {
+    ensurePlan.mockRejectedValueOnce(new Error("stripe down"));
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const r = await settleCheckoutSession("order_1", subSession());
+    expect(r.planFailed).toBe(true);
+    expect(store.order?.status).toBe("paid");
+    expect(spy.mock.calls.flat().join(" ")).toContain("[alert] plan.ensure_failed");
+    spy.mockRestore();
+  });
+
+  it("does not touch plans for an ordinary one-time payment", async () => {
+    await settleCheckoutSession("order_1", session());
+    expect(ensurePlan).not.toHaveBeenCalled();
   });
 });
