@@ -15,7 +15,7 @@ export default function ProductCard({
   return (
     <Link href={productHref(product.slug)} className="btn-press group block">
       <div
-        className="product-frame aspect-[4/5]"
+        className="photo-fade product-frame aspect-[4/5]"
         style={{ backgroundColor: NEUTRAL_FRAME_BG }}
       >
         <ResponsiveImage
@@ -25,7 +25,7 @@ export default function ProductCard({
           className={productHoverClass(product.step)}
         />
         {product.badge && (
-          <span className="absolute left-3 top-3 bg-ivory px-2.5 py-1 text-[12px] uppercase tracking-[0.18em] text-ochre">
+          <span className="absolute left-3 top-3 photo-label text-[12px]">
             {product.badge}
           </span>
         )}

@@ -70,13 +70,13 @@ describe("black text is exactly the logo ink", () => {
     );
     expect(bad).toEqual([]);
   });
-  it("the hero poster text and ladder/outline type use #1d1d1f, not the old 50 49 45 grey-black", () => {
+  it("the hero poster text and ladder/outline type use the ink token, not the old 50 49 45 grey-black", () => {
     const css = read("app/globals.css");
     expect(css).not.toMatch(/rgb\(50 49 45\)/);
     expect(css).not.toMatch(/(?<![-\w])color:\s*rgb\(50 49 45/);
     expect(css).toMatch(/\.poster > span \{[^}]*color:\s*rgb\(var\(--c-ink\)\);/);
-    // and Day ink resolves to the logo ink #1d1d1f (29 29 31)
-    expect(css).toMatch(/:root,\s*\[data-theme="light"\][\s\S]*?--c-ink: 29 29 31;/);
+    // and Day ink resolves to Midnight Navy #040B15 (4 11 21), the approved Quiet European Luxury ink
+    expect(css).toMatch(/:root,\s*\[data-theme="light"\][\s\S]*?--c-ink: 4 11 21;/);
   });
   it("the global error page text is the logo ink", () => {
     expect(read("app/global-error.tsx")).not.toContain("rgba(29,29,31,0.7)");

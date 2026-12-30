@@ -79,7 +79,7 @@ export default function StickyPurchaseBar({
             </div>
             <button
               onClick={() => add(slug, tierToMode(tier))}
-              className="btn-press min-h-[44px] shrink-0 whitespace-nowrap bg-ink px-4 sm:px-6 text-[12px] uppercase tracking-[0.2em] text-ivory transition hover:bg-ochre"
+              className="btn-press min-h-[44px] shrink-0 whitespace-nowrap bg-ochre px-4 sm:px-6 text-[12px] uppercase tracking-[0.2em] text-ivory transition hover:bg-garden"
             >
               {addCtaLabel(tier)}
             </button>

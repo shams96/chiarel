@@ -30,8 +30,8 @@ export default function GlobalError({
           justifyContent: "center",
           textAlign: "center",
           padding: "24px",
-          background: "#F5F5F7",
-          color: "#1D1D1F",
+          background: "#F7F3EE",
+          color: "#040B15",
           fontFamily: "Georgia, serif",
         }}
       >
@@ -40,7 +40,7 @@ export default function GlobalError({
             fontSize: 11,
             textTransform: "uppercase",
             letterSpacing: "0.3em",
-            color: "#9B4722",
+            color: "#640000",
             margin: 0,
           }}
         >
@@ -49,15 +49,15 @@ export default function GlobalError({
         <h1 style={{ marginTop: 24, fontSize: 28 }}>
           Something went wrong
         </h1>
-        <p style={{ marginTop: 16, maxWidth: 360, fontSize: 14, lineHeight: 1.6, color: "#1D1D1F" }}>
+        <p style={{ marginTop: 16, maxWidth: 360, fontSize: 14, lineHeight: 1.6, color: "#040B15" }}>
           The site hit an unexpected error. Trying again usually resolves it.
         </p>
         <button
           onClick={reset}
           style={{
             marginTop: 32,
-            background: "#1D1D1F",
-            color: "#F5F5F7",
+            background: "#040B15",
+            color: "#F7F3EE",
             padding: "12px 32px",
             fontSize: 12,
             textTransform: "uppercase",

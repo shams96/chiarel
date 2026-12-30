@@ -13,7 +13,7 @@ export default function NotFound() {
       <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
         <Link
           href="/shop"
-          className="btn-press bg-ink whitespace-nowrap px-6 py-3 text-[12px] uppercase tracking-[0.2em] sm:px-8 sm:tracking-[0.25em] text-ivory transition hover:bg-ochre"
+          className="btn-press bg-ochre whitespace-nowrap px-6 py-3 text-[12px] uppercase tracking-[0.2em] sm:px-8 sm:tracking-[0.25em] text-ivory transition hover:bg-garden"
         >
           Shop the House
         </Link>

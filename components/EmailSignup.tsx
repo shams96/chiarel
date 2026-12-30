@@ -38,7 +38,7 @@ function EmailSignupForm({
     : "border-ink/20 bg-white text-ink placeholder:text-ink/70 focus:border-ochre";
   const button = dark
     ? "bg-champagne text-ink hover:bg-cloud"
-    : "bg-ink text-ivory hover:bg-ochre";
+    : "bg-ochre text-ivory hover:bg-garden";
   const link = dark ? "border-champagne text-champagne" : "border-ochre text-ochre";
 
   async function onSubmit(e: React.FormEvent) {

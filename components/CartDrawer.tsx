@@ -223,7 +223,7 @@ export default function CartDrawer() {
               <Link
                 href="/checkout"
                 onClick={close}
-                className="btn-press block w-full bg-ink py-4 text-center text-[12px] uppercase tracking-[0.25em] text-ivory transition hover:bg-ochre"
+                className="btn-press block w-full bg-ochre py-4 text-center text-[12px] uppercase tracking-[0.25em] text-ivory transition hover:bg-garden"
               >
                 {CTA.bag} · ${estimatedTotal}
               </Link>

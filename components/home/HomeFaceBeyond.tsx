@@ -132,7 +132,7 @@ export default function HomeFaceBeyond() {
               </ul>
               <Link
                 href="/shop/clarity-neck-decollete-creme"
-                className="btn-press mt-10 inline-block bg-garden px-[clamp(2rem,3vw,3.25rem)] py-[clamp(0.9rem,1.1vw,1.3rem)] text-eyebrow uppercase tracking-[0.3em] text-ivory"
+                className="btn-press mt-10 inline-block bg-ochre transition hover:bg-garden px-[clamp(2rem,3vw,3.25rem)] py-[clamp(0.9rem,1.1vw,1.3rem)] text-eyebrow uppercase tracking-[0.3em] text-ivory"
               >
                 Shop Clarity Neck &amp; Décolleté Crème™
               </Link>
