@@ -24,7 +24,7 @@ export default function RefundPolicyContent() {
           satisfied, we refund the product price in full, and there is no need
           to return the product. The guarantee applies once per customer, to a
           first order only; it does not extend to later orders or subscription
-          renewals, which are covered under Other orders below.
+          renewals.
         </p>
         <p className="mt-3">To claim it:</p>
         <ol className="mt-2 list-decimal space-y-1 pl-6">
@@ -60,18 +60,6 @@ export default function RefundPolicyContent() {
           within 7 days of delivery with your order number and photos. We will
           replace it or refund it, and we pay the return postage if one is
           needed.
-        </p>
-      </section>
-
-      <section className="mt-8">
-        <h2 className="font-serif text-h4 text-ink">Other orders</h2>
-        <p className="mt-3">
-          For orders the 90-Day Guarantee does not cover, you may return
-          products within 28 days of delivery, provided they are unused and
-          unopened with their security seals intact. Email us your order number
-          and we will send return instructions. Return postage is paid by the
-          customer, and the product price is refunded once the parcel reaches
-          us and has been checked.
         </p>
       </section>
     </>
