@@ -12,6 +12,7 @@ import { getProductOrThrow } from "@/lib/products";
 import { isRateLimited, clientIp } from "@/lib/rate-limit";
 import { shippingFor } from "@/lib/shipping";
 import { PLAN_DETAIL } from "@/lib/plan-labels";
+import { REORDER_DAYS } from "@/lib/pricing";
 import { trustedOrigin } from "@/lib/site-origin";
 
 // Throttle by IP: checkout creates a pending Order row and a Stripe Checkout
@@ -180,6 +181,8 @@ export const POST = withApiErrorHandling(async (req: NextRequest) => {
       unit_amount: number;
       tax_behavior: "exclusive";
       product_data: { name: string; description?: string };
+      // Quarterly reorder lines renew every 90 days; every other line is charged once.
+      recurring?: { interval: "day"; interval_count: number };
     };
     quantity: number;
   }> = cart.lines.map((line) => ({
@@ -191,9 +194,16 @@ export const POST = withApiErrorHandling(async (req: NextRequest) => {
         name: line.product.name,
         description: modeLabel[line.mode] ?? line.mode,
       },
+      ...(line.mode === "subscription"
+        ? { recurring: { interval: "day" as const, interval_count: REORDER_DAYS } }
+        : {}),
     },
     quantity: line.qty,
   }));
+  // A bag with a quarterly reorder line becomes a Stripe subscription: the reorder lines
+  // recur, every other line is a one-time item on the same first invoice, so the first
+  // delivery is paid now exactly as before. claudedocs/specs/quarterly-billing/PLAN.md.
+  const hasReorder = cart.lines.some((l) => l.mode === "subscription");
 
   // A Stripe Customer with the collected shipping address, so Stripe Tax
   // (enabled below) has a jurisdiction to calculate against — automatic_tax
@@ -245,17 +255,34 @@ export const POST = withApiErrorHandling(async (req: NextRequest) => {
   // still be paid; the PaymentIntent metadata is what lets a payment_failed
   // event find its order; the idempotency key makes a retried request return
   // the same session instead of opening another.
-  const sessionBase = {
-    mode: "payment" as const,
+  const sessionCommon = {
     payment_method_types: ["card" as const],
     customer: customer.id,
     line_items: lineItems,
     success_url: `${origin}/order/${order.id}?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/checkout`,
     metadata: { orderId: order.id },
-    payment_intent_data: { metadata: { orderId: order.id } },
     expires_at: Math.floor(sessionExpiresAt.getTime() / 1000),
   };
+  const sessionBase: Stripe.Checkout.SessionCreateParams = hasReorder
+    ? {
+        ...sessionCommon,
+        mode: "subscription",
+        // The renewal terms sit beside the pay button on Stripe's own page, next to the
+        // consent already recorded as termsAcceptedAt/termsVersion. No PaymentIntent
+        // metadata in this mode: the subscription carries the order id instead.
+        subscription_data: { metadata: { orderId: order.id } },
+        custom_text: {
+          submit: {
+            message: `Quarterly reorder renews every ${REORDER_DAYS} days after your first delivery ships, at the price shown, until you cancel. You can cancel any time from your account.`,
+          },
+        },
+      }
+    : {
+        ...sessionCommon,
+        mode: "payment",
+        payment_intent_data: { metadata: { orderId: order.id } },
+      };
   let session;
   try {
     session = await stripe.checkout.sessions.create(

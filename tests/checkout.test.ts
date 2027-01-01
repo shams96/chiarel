@@ -426,3 +426,77 @@ describe("checkout: automatic tax fallback", () => {
     expect((await res.json()).error).toBeTruthy();
   });
 });
+
+describe("checkout: quarterly reorder becomes a Stripe subscription", () => {
+  const reorder = (over: Partial<Line> = {}) => line({ mode: "subscription", unitPrice: 453, ...over });
+
+  it("a bag with only a reorder line is a subscription session renewing every 90 days", async () => {
+    setCart([reorder()]);
+    await checkout(validBody);
+    const args = sessionsCreate.mock.calls[0][0];
+    expect(args.mode).toBe("subscription");
+    expect(args.line_items).toHaveLength(1);
+    expect(args.line_items[0].price_data).toMatchObject({
+      unit_amount: 45300,
+      tax_behavior: "exclusive",
+      recurring: { interval: "day", interval_count: 90 },
+    });
+  });
+
+  it("carries the order id on the subscription (not on a PaymentIntent, which this mode forbids)", async () => {
+    setCart([reorder()]);
+    await checkout(validBody);
+    const args = sessionsCreate.mock.calls[0][0];
+    expect(args.subscription_data).toEqual({ metadata: { orderId: "order_1" } });
+    expect(args.metadata).toEqual({ orderId: "order_1" });
+    expect(args.payment_intent_data).toBeUndefined();
+  });
+
+  it("states the renewal terms beside the pay button", async () => {
+    setCart([reorder()]);
+    await checkout(validBody);
+    const message = sessionsCreate.mock.calls[0][0].custom_text.submit.message as string;
+    expect(message).toContain("90 days");
+    expect(message).toContain("cancel");
+  });
+
+  it("a mixed bag renews only the reorder line; the rest is charged once on the same invoice", async () => {
+    setCart([reorder(), line({ id: "i2", slug: "other", mode: "oneTime", unitPrice: 189 }), line({ id: "i3", slug: "third", mode: "ninetyDay", unitPrice: 453 })]);
+    await checkout(validBody);
+    const items = sessionsCreate.mock.calls[0][0].line_items;
+    expect(items).toHaveLength(3);
+    expect(items[0].price_data.recurring).toEqual({ interval: "day", interval_count: 90 });
+    expect(items[1].price_data.recurring).toBeUndefined();
+    expect(items[2].price_data.recurring).toBeUndefined();
+    expect(sessionsCreate.mock.calls[0][0].mode).toBe("subscription");
+  });
+
+  it("a bag with no reorder line stays a plain one-time payment with no renewal anywhere", async () => {
+    setCart([line({ mode: "ninetyDay", unitPrice: 453 }), line({ id: "i2", slug: "other", mode: "oneTime" })]);
+    await checkout(validBody);
+    const args = sessionsCreate.mock.calls[0][0];
+    expect(args.mode).toBe("payment");
+    expect(args.subscription_data).toBeUndefined();
+    expect(args.custom_text).toBeUndefined();
+    expect(args.line_items.every((i: any) => i.price_data.recurring === undefined)).toBe(true);
+  });
+
+  it("the no-tax fallback is also a subscription session, with the same protections", async () => {
+    setCart([reorder()]);
+    sessionsCreate
+      .mockRejectedValueOnce(
+        new Stripe.errors.StripeInvalidRequestError({
+          type: "invalid_request_error",
+          message: "You must have a valid head office address to enable automatic tax",
+        }),
+      )
+      .mockResolvedValueOnce({ id: "cs_2", url: "https://checkout.stripe.com/c/cs_2" });
+    await checkout(validBody);
+    const fallback = sessionsCreate.mock.calls[1][0];
+    expect(fallback.mode).toBe("subscription");
+    expect(fallback.automatic_tax).toBeUndefined();
+    expect(fallback.subscription_data).toEqual({ metadata: { orderId: "order_1" } });
+    expect(fallback.line_items[0].price_data.recurring.interval_count).toBe(90);
+  });
+});
+

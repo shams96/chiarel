@@ -17,6 +17,9 @@ const store = {
 };
 
 vi.mock("@/lib/rate-limit", () => ({ isRateLimited: () => false, clientIp: () => "9.9.9.9" }));
+// Shipping starts a quarterly reorder plan's 90-day clock; the Stripe call itself is tested in billing-plan.test.ts.
+const releasePlans = vi.fn(async (..._a: unknown[]) => []);
+vi.mock("@/lib/billing/plan", () => ({ releasePlansForOrder: (...a: unknown[]) => releasePlans(...a) }));
 vi.mock("@/lib/admin-dashboard", async (orig) => ({
   ...(await orig<typeof import("@/lib/admin-dashboard")>()),
   getDashboard: async () => ({ ok: true }),
@@ -341,6 +344,30 @@ describe("GET and PATCH /api/admin/orders/[id]", () => {
     expect(store.audit).toHaveLength(0);
     expect((await patch("a", ID, { fulfilmentStatus: "cancelled" })).status).toBe(200);
     expect(store.orders[0].fulfilmentStatus).toBe("cancelled");
+  });
+
+  it("shipping releases the order's quarterly reorder plan with the shipment time, once", async () => {
+    addUser("m", "MEMBER");
+    store.orders.push(baseOrder());
+    releasePlans.mockClear();
+    await patch("m", ID, { fulfilmentStatus: "packed" });
+    expect(releasePlans).not.toHaveBeenCalled();
+    await patch("m", ID, { fulfilmentStatus: "shipped", trackingCarrier: "UPS", trackingNumber: "1Z999" });
+    expect(releasePlans).toHaveBeenCalledTimes(1);
+    expect(releasePlans.mock.calls[0][0]).toBe(ID);
+    expect(releasePlans.mock.calls[0][1]).toBeInstanceOf(Date);
+    // Editing tracking afterwards is not a second shipment.
+    await patch("m", ID, { trackingNumber: "1Z000" });
+    expect(releasePlans).toHaveBeenCalledTimes(1);
+  });
+
+  it("a stale write that did not ship the order releases nothing", async () => {
+    addUser("m", "MEMBER");
+    store.orders.push(baseOrder({ fulfilmentStatus: "packed" }));
+    store.staleOnce = true;
+    releasePlans.mockClear();
+    await patch("m", ID, { fulfilmentStatus: "shipped", trackingCarrier: "UPS", trackingNumber: "1" });
+    expect(releasePlans).not.toHaveBeenCalled();
   });
 
   it("returns 409 and writes no audit entry when someone else moved the order first", async () => {

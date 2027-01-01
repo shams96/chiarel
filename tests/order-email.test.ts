@@ -56,8 +56,27 @@ describe("composeOrderConfirmation", () => {
   });
 
   it("promises nothing about delivery dates or the guarantee", () => {
-    const { text } = composeOrderConfirmation(order() as any);
+    const oneTime = [{ qty: 1, unitPrice: 189, mode: "oneTime", product: { name: "Clarity Essence" } }];
+    const { text } = composeOrderConfirmation(order({ items: oneTime }) as any);
     expect(text.toLowerCase()).not.toMatch(/deliver|arrive|days|guarantee|refund/);
+  });
+
+  it("a reorder bag states the renewal terms but still promises no delivery date or guarantee", () => {
+    const { text } = composeOrderConfirmation(order() as any);
+    expect(text).toContain("renews every 90 days");
+    expect(text).toContain("after your first delivery ships");
+    expect(text).toContain("/account");
+    expect(text.toLowerCase()).not.toMatch(/arrive|guarantee|refund|20\d\d/);
+  });
+
+  it("a renewal says so, names the next renewal date, and is a different subject", () => {
+    const { subject, text } = composeOrderConfirmation(
+      order({ isRenewal: true, plan: { nextRenewalAt: new Date("2027-07-09T00:00:00Z") } }) as any,
+    );
+    expect(subject).toContain("quarterly reorder");
+    expect(text).toContain("Your quarterly reorder has renewed, Ada.");
+    expect(text).toContain("Next renewal 9 July 2027");
+    expect(text).not.toContain("first renewal is charged");
   });
 });
 

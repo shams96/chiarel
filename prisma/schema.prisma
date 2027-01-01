@@ -9,30 +9,30 @@ datasource db {
 }
 
 model Product {
-  slug        String   @id
-  sku         String   @unique
-  name        String
-  descriptor  String
-  step        String
-  ritualOrder Int?
-  family      String
-  colorName   String
-  colorHex    String
-  complex     String
-  line        String
-  size        String
-  priceSub    Int
+  slug         String  @id
+  sku          String  @unique
+  name         String
+  descriptor   String
+  step         String
+  ritualOrder  Int?
+  family       String
+  colorName    String
+  colorHex     String
+  complex      String
+  line         String
+  size         String
+  priceSub     Int
   priceOneTime Int
-  image       String
-  blurb       String
-  role        String?
-  badge       String?
-  isSet       Boolean  @default(false)
-  isIcon      Boolean  @default(false)
-  actives     Json?
+  image        String
+  blurb        String
+  role         String?
+  badge        String?
+  isSet        Boolean @default(false)
+  isIcon       Boolean @default(false)
+  actives      Json?
 
-  cartItems   CartItem[]
-  orderItems  OrderItem[]
+  cartItems  CartItem[]
+  orderItems OrderItem[]
 }
 
 model Cart {
@@ -64,33 +64,33 @@ model Order {
   status          String      @default("pending")
   stripeSessionId String?     @unique
   email           String
-  firstName     String
-  lastName      String
-  address       String
-  city          String
+  firstName       String
+  lastName        String
+  address         String
+  city            String
   // International launch (claudedocs/specs/international-launch/): state/zip
   // are optional since not every launch country has both (e.g. Italy, UAE
   // have no "state"). country is required once this field exists — the
   // checkout form always collects it going forward.
-  country       String  @default("US")
-  state         String?
-  zip           String?
-  subtotal      Int
-  savings       Int
-  shipping      Int
-  total         Int
+  country         String      @default("US")
+  state           String?
+  zip             String?
+  subtotal        Int
+  savings         Int
+  shipping        Int
+  total           Int
   // Set at checkout when subtotal crossed the bonus-sample threshold (see
   // EXTRA_SAMPLE_THRESHOLD in app/api/checkout/route.ts). Fulfillment-facing
   // only — deliberately not shown to the customer on the order page, so the
   // extra sample stays a surprise when they open the box.
-  bonusSample   Boolean     @default(false)
-  items         OrderItem[]
+  bonusSample     Boolean     @default(false)
+  items           OrderItem[]
 
   // Dispute/chargeback risk mitigation — see claudedocs/specs/dispute-risk-mitigation/.
   // termsAcceptedAt/termsVersion is the checkout consent record: real evidence for
   // Stripe's "Refund policy details" dispute-response field, not just a UI checkbox.
-  termsAcceptedAt DateTime?
-  termsVersion    String?
+  termsAcceptedAt           DateTime?
+  termsVersion              String?
   // Founding 100 credit-back ledger (claudedocs/specs/international-launch/,
   // N1/Founding 100 fold): the promised 25%-of-checkout store credit for
   // Founding 100 orders (Night Crème, Neck & Décolleté Crème) wasn't tracked anywhere before
@@ -103,7 +103,7 @@ model Order {
   // transitions here (Stripe's own dashboard is the audit trail for that).
   // PaymentIntent id, not charge id — Stripe's Dispute object exposes
   // `payment_intent` directly, so matching on that avoids an extra charge lookup.
-  stripePaymentIntentId String?
+  stripePaymentIntentId     String?
 
   // Payment record, written by markOrderPaid (lib/order-payment.ts) from the
   // verified Stripe session. Amounts are in minor units (cents) because tax and
@@ -124,6 +124,15 @@ model Order {
   // Set only when the confirmation email was actually sent.
   confirmationEmailAt DateTime?
 
+  // Quarterly reorder (claudedocs/specs/quarterly-billing/). A renewal order is
+  // created once per paid Stripe invoice: renewalInvoiceId is the idempotency key.
+  planId           String?
+  plan             ReorderPlan? @relation("PlanRenewals", fields: [planId], references: [id], onDelete: SetNull)
+  renewalInvoiceId String?      @unique
+  isRenewal        Boolean      @default(false)
+  // The plan this order started (the first, checkout-time order of a plan).
+  originOfPlan     ReorderPlan? @relation("PlanOrigin")
+
   disputeId       String?   @unique
   disputeStatus   String?
   disputeReason   String?
@@ -141,11 +150,11 @@ model Order {
   shippedAt        DateTime?
   deliveredAt      DateTime?
   internalNote     String?
+  // Order_lower_email_idx (expression index on lower(email)) lives in SQL only.
 
   @@index([createdAt])
   @@index([customerId])
   @@index([checkoutFingerprint])
-  // Order_lower_email_idx (expression index on lower(email)) lives in SQL only.
 }
 
 model OrderItem {
@@ -212,9 +221,9 @@ enum Role {
 }
 
 model User {
-  id           String    @id @default(cuid())
-  createdAt    DateTime  @default(now())
-  email        String    @unique
+  id           String     @id @default(cuid())
+  createdAt    DateTime   @default(now())
+  email        String     @unique
   passwordHash String
   role         Role
   sessions     Session[]
@@ -226,11 +235,11 @@ model User {
 // address seen at link time. Role and access never come from the provider: they
 // are read from User. Additive: User.passwordHash stays required.
 model Identity {
-  id        String   @id @default(cuid())
-  createdAt DateTime @default(now())
-  provider  String
-  subject   String
-  email     String
+  id         String    @id @default(cuid())
+  createdAt  DateTime  @default(now())
+  provider   String
+  subject    String
+  email      String
   // Exactly one of userId / customerId is set (CHECK in the 20261102100000 migration).
   userId     String?
   user       User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -255,6 +264,32 @@ model Customer {
   sessions     CustomerSession[]
   identities   Identity[]
   orders       Order[]
+  plans        ReorderPlan[]
+}
+
+// A quarterly reorder subscription (Stripe holds the schedule). Created held when the
+// first order is paid; released when that order ships (first renewal 90 days later).
+// status: held | active | paused | past_due | cancelled.
+model ReorderPlan {
+  id                   String    @id @default(cuid())
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+  customerId           String?
+  customer             Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  email                String
+  stripeCustomerId     String
+  stripeSubscriptionId String    @unique
+  originOrderId        String    @unique
+  originOrder          Order     @relation("PlanOrigin", fields: [originOrderId], references: [id])
+  status               String    @default("held")
+  nextRenewalAt        DateTime?
+  releasedAt           DateTime?
+  cancelledAt          DateTime?
+  lastReminderAt       DateTime?
+  renewals             Order[]   @relation("PlanRenewals")
+
+  @@index([customerId])
+  @@index([status])
 }
 
 model CustomerSession {

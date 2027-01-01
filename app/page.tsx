@@ -82,7 +82,7 @@ const faqs = [
   {
     question: "How does the CHIAREL quarterly reorder work?",
     answer:
-      "Choosing the quarterly reorder sets a recurring delivery every 90 days at a discounted rate. Every product is also available as a one-time purchase at full price, with no reorder required. To pause, skip or cancel a reorder, email orders@chiarel.com before it renews.",
+      "Choosing the quarterly reorder sets a recurring delivery every 90 days at a discounted rate. Every product is also available as a one-time purchase at full price, with no reorder required. The first renewal is charged 90 days after your first delivery ships, and we email you before each one. You can cancel any time from your account, and a cancellation before a renewal is charged stops it. To pause or skip a reorder, email orders@chiarel.com.",
   },
   {
     question: "Where is CHIAREL made?",

@@ -357,9 +357,11 @@ export default function CheckoutPage() {
 
             {hasSubscription && (
               <div className="border border-champagne/60 bg-champagne/10 p-4 text-[12px] leading-relaxed text-ink">
-                Quarterly reorder items renew and ship every 90 days at the
-                price shown, until paused or cancelled. No commitment: write to
-                orders@chiarel.com before a renewal to adjust or cancel.
+                Quarterly reorder items renew every 90 days at the price shown,
+                until you cancel. Your first renewal is charged 90 days after
+                your first delivery ships, and we email you before each one. No
+                commitment: cancel any time from your account, or write to
+                orders@chiarel.com.
               </div>
             )}
 

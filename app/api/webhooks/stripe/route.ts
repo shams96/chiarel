@@ -3,6 +3,7 @@ import Stripe from "stripe";
 import { stripe } from "@/lib/stripe";
 import { db } from "@/lib/db";
 import { settleCheckoutSession } from "@/lib/order-payment";
+import { handleBillingEvent, isBillingEvent } from "@/lib/billing/webhook";
 
 // Source of truth for order payment status. The order confirmation page
 // (app/order/[id]/page.tsx) already re-verifies the session server-side on
@@ -33,6 +34,17 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
   }
 
+  // Quarterly reorder plans: renewal invoices, failed payments, reminders, plan changes.
+  // A database or Stripe error returns 500 so Stripe redelivers; every handler is replay-safe.
+  if (isBillingEvent(event.type)) {
+    try {
+      await handleBillingEvent(event);
+    } catch (err) {
+      console.error(`Failed to handle ${event.type} from Stripe webhook:`, err);
+      return NextResponse.json({ error: "Reconciliation failed" }, { status: 500 });
+    }
+  }
+
   if (event.type === "checkout.session.completed") {
     const session = event.data.object as Stripe.Checkout.Session;
     const orderId = session.metadata?.orderId;
@@ -43,7 +55,12 @@ export async function POST(req: NextRequest) {
         // pending->paid move (guarded in the update, so redelivery is a no-op),
         // records the PaymentIntent id disputes and refunds match on, and sends
         // the confirmation email once.
-        await settleCheckoutSession(orderId, session);
+        const settled = await settleCheckoutSession(orderId, session);
+        // Paid, but the reorder plan could not be recorded: ask Stripe to redeliver, the
+        // next settle creates it (the order itself is already paid and stays so).
+        if (settled.planFailed) {
+          return NextResponse.json({ error: "Plan reconciliation failed" }, { status: 500 });
+        }
       } catch (err) {
         // Let this surface as a 500 (not caught/downgraded) so Stripe's
         // automatic retry has a chance to succeed once the DB recovers —

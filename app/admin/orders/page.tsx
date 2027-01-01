@@ -32,6 +32,7 @@ type Row = {
   status: string;
   fulfilmentStatus: string;
   disputeStatus: string | null;
+  isRenewal: boolean;
   itemCount: number;
 };
 
@@ -155,6 +156,11 @@ export default function AdminOrdersPage() {
                 <Link href={`/admin/orders/${o.id}`} className="font-medium text-garden underline underline-offset-4 hover:text-ochre">
                   {o.id.slice(-8)}
                 </Link>
+                {o.isRenewal && (
+                  <span className="ml-2 align-middle">
+                    <Badge tone="muted">renewal</Badge>
+                  </span>
+                )}
                 {o.disputeStatus && (
                   <span className="ml-2 align-middle">
                     <Badge tone="danger">dispute</Badge>

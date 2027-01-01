@@ -71,6 +71,7 @@ export const GET = withApiErrorHandling(
         status: true,
         fulfilmentStatus: true,
         disputeStatus: true,
+        isRenewal: true,
         _count: { select: { items: true } },
       },
     });
@@ -89,6 +90,7 @@ export const GET = withApiErrorHandling(
       status: o.status,
       fulfilmentStatus: o.fulfilmentStatus,
       disputeStatus: o.disputeStatus,
+      isRenewal: o.isRenewal,
       itemCount: o._count.items,
     }));
     return NextResponse.json({ orders, nextCursor: hasMore ? page[page.length - 1].id : null });

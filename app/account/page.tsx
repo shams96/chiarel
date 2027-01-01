@@ -8,6 +8,8 @@ import { orderTotalLabel, orderTotalText } from "@/lib/order-total";
 import { CUSTOMER_COOKIE, resolveCustomerSession } from "@/lib/customer-session";
 import SignOutButton from "@/components/account/SignOutButton";
 import SessionKeepAlive from "@/components/account/SessionKeepAlive";
+import ManagePlanButton from "@/components/account/ManagePlanButton";
+import { REORDER_DAYS } from "@/lib/pricing";
 
 export const metadata = { title: "Account", robots: { index: false, follow: false } };
 // Reads the session cookie, so it can never be prerendered or cached.
@@ -22,6 +24,44 @@ const FULFILMENT: Record<string, string> = {
 };
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
+type PlanView = {
+  status: string;
+  nextRenewalAt: Date | null;
+  perDelivery: number;
+};
+
+// What the plan is doing, in plain words. Renewal dates only appear once the first
+// delivery has shipped (until then the plan is held and nothing can be charged).
+function planSummary(plan: PlanView): string {
+  switch (plan.status) {
+    case "held":
+      return `Your first renewal is charged ${REORDER_DAYS} days after your first delivery ships.`;
+    case "past_due":
+      return "Your last renewal payment did not go through. Open Manage plan to update your card; we will retry.";
+    case "paused":
+      return "Renewals are paused. No charge will be made until it resumes.";
+    default:
+      return plan.nextRenewalAt
+        ? `Next renewal ${dateFormat.format(plan.nextRenewalAt)}.`
+        : `Renews every ${REORDER_DAYS} days.`;
+  }
+}
+
+function PlanCard({ plan }: { plan: PlanView }) {
+  return (
+    <div className="mt-10 border border-ink/15 p-6">
+      <p className="text-[12px] uppercase tracking-[0.16em] text-ink">Quarterly reorder</p>
+      <p className="mt-3 text-sm leading-relaxed text-ink">{planSummary(plan)}</p>
+      {plan.perDelivery > 0 && (
+        <p className="mt-2 text-[13px] leading-relaxed text-ink">
+          ${plan.perDelivery} every {REORDER_DAYS} days, before tax. Complimentary shipping.
+        </p>
+      )}
+      <ManagePlanButton />
+    </div>
+  );
+}
 
 function SubscriptionCare() {
   return (
@@ -71,6 +111,28 @@ export default async function AccountPage() {
     orderBy: { createdAt: "desc" },
     include: { items: { include: { product: true } } },
   });
+
+  // The customer's live quarterly reorder plan, if any. The same email-link rule as the portal
+  // route: the email was verified at sign-in, so it also claims a plan bought as a guest.
+  const livePlan = await db.reorderPlan
+    .findFirst({
+      where: {
+        status: { not: "cancelled" },
+        OR: [{ customerId: auth.customer.id }, { email: { equals: auth.customer.email, mode: "insensitive" } }],
+      },
+      orderBy: { createdAt: "desc" },
+      include: { originOrder: { include: { items: true } } },
+    })
+    .catch(() => null);
+  const plan: PlanView | null = livePlan
+    ? {
+        status: livePlan.status,
+        nextRenewalAt: livePlan.nextRenewalAt,
+        perDelivery: livePlan.originOrder.items
+          .filter((i) => i.mode === "subscription")
+          .reduce((sum, i) => sum + i.unitPrice * i.qty, 0),
+      }
+    : null;
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-16 md:py-24">
@@ -132,6 +194,7 @@ export default async function AccountPage() {
         </ul>
       )}
 
+      {plan && <PlanCard plan={plan} />}
       <SubscriptionCare />
     </div>
   );
