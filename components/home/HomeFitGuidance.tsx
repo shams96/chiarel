@@ -28,7 +28,7 @@ const fitGuidance = [
     fit: "Clarity Neck & Décolleté Crème",
     why: "Ceramides with cholesterol and squalane, formulated specifically for the skin below the jawline.",
     slug: "n1-neck-decollete",
-    image: "/assets/products/clarity-neck-decollete-creme-scene-v2.jpg",
+    image: "/assets/products/clarity-neck-decollete-creme-scene-v3.jpg",
     imageAlt: "Clarity Neck & Décolleté Crème under a frosted flower with a Red Ochre CHIAREL ribbon",
   },
   {
