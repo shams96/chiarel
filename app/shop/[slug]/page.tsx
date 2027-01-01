@@ -244,7 +244,7 @@ export default async function ProductPage({
 
       {p.slug === "terra-radiance-creme" && (
         <EditorialFeature
-          src="/assets/products/clarity-day-creme-editorial.jpg"
+          src="/assets/products/clarity-day-creme-editorial-v2.jpg"
           alt="A woman holding Clarity Day Crème against the Capri coastline"
           kicker="The Day Crème"
           headline="The daily crème of the morning ritual."
