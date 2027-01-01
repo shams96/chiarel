@@ -41,7 +41,7 @@ const PRODUCTS = {
       'Printed on the front of the glass in gold serif capitals, centred, exactly these lines and nothing else: "CHIAREL" (largest), "ITALIA" (small, directly beneath), then a gap, then "CLARITY" / "EYE CONTOUR" / "CONCENTRATE" (three lines, widely tracked capitals), then a gap, then "For puffiness," / "dark circles" / "and fine lines" (three lines, lowercase serif), and "40ml" small near the base.',
   },
   neck: {
-    pack: "/assets/products/clarity-neck-decollete-creme-bottle.png",
+    pack: "/assets/products/clarity-neck-decollete-creme-bottle-v2.png",
     look:
       "a tall square-shouldered bottle of deep emerald-green glass with a clear faceted acrylic over-cap and a polished gold inner cap",
     label:
@@ -90,7 +90,7 @@ const VIEWS = {
   },
   "neck.studio": {
     aspect: "4:5",
-    refs: ["/assets/products/clarity-essence-studio.jpg", "/assets/products/clarity-neck-decollete-creme-bottle.png"],
+    refs: ["/assets/products/clarity-essence-studio.jpg", "/assets/products/clarity-neck-decollete-creme-bottle-v2.png"],
     prompt: (p) =>
       "Edit image 1 into a new campaign photograph. Keep the composition, camera angle, framing, the woman (same face, hair, pose and expression), her crossed forearms, the soft diffused studio light and the pale seamless background exactly as in image 1. Replace only the small bottle in front of her with the product from image 2, standing upright on the same pale surface at the same scale. " +
       PRESERVE(p) +

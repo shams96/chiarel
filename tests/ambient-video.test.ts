@@ -27,7 +27,7 @@ describe("ambient product video", () => {
 
   it("is placed on the N1 page with files present and within 3 MB", () => {
     expect(page).toContain("<AmbientVideo");
-    const mp4 = "public/assets/products/n1-neck-decollete-ambient.mp4";
+    const mp4 = "public/assets/products/n1-neck-decollete-ambient-v2.mp4";
     expect(existsSync(mp4)).toBe(true);
     expect(statSync(mp4).size).toBeLessThanOrEqual(3 * 1024 * 1024);
     expect(existsSync("public/assets/products/serum-drop-macro.jpg")).toBe(true);

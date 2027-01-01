@@ -220,8 +220,8 @@ export default async function ProductPage({
         <section className="section-y border-y border-ink/15 bg-ivory">
           <div className="section-x">
             <AmbientVideo
-              src="/assets/products/n1-neck-decollete-ambient.mp4"
-              poster="/assets/products/clarity-neck-decollete-creme-honeycomb.jpg"
+              src="/assets/products/n1-neck-decollete-ambient-v2.mp4"
+              poster="/assets/products/clarity-neck-decollete-creme-honeycomb-v2.jpg"
               label="Clarity Neck & Décolleté Crème on a reflective surface with a gold honeycomb pattern and water droplets"
               className="mx-auto aspect-[9/16] max-h-[80vh] w-auto max-w-full bg-cloud object-cover"
             />
