@@ -351,7 +351,7 @@
       "oneTime": 138
     },
     "hidePriceUntilApproved": false,
-    "image": "/assets/products/clarity-neck-decollete-creme-bottle.png",
+    "image": "/assets/products/clarity-neck-decollete-creme-bottle-v2.png",
     "imageIsPlaceholder": false,
     "gallery": [
       {
@@ -360,7 +360,7 @@
         "role": "studio"
       },
       {
-        "src": "/assets/products/clarity-neck-decollete-creme-bottle.png",
+        "src": "/assets/products/clarity-neck-decollete-creme-bottle-v2.png",
         "alt": "Clarity Neck & Décolleté Crème",
         "role": "hero"
       },
@@ -370,12 +370,7 @@
         "role": "application"
       },
       {
-        "src": "/assets/products/clarity-neck-decollete-creme-marble-roses.jpg",
-        "alt": "Clarity Neck & Décolleté Crème on a dark marble plinth with dried roses and twigs, the Isola del Liri waterfall and castle behind",
-        "role": "lifestyle"
-      },
-      {
-        "src": "/assets/products/clarity-neck-decollete-creme-honeycomb.jpg",
+        "src": "/assets/products/clarity-neck-decollete-creme-honeycomb-v2.jpg",
         "alt": "Clarity Neck & Décolleté Crème on a reflective surface with water droplets and a honeycomb pattern",
         "role": "detail"
       },
