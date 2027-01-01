@@ -6,8 +6,8 @@ last line on the lighter base band. This sets the same words, same line breaks, 
 clear of the band, in the site font (Libre Bodoni). Nothing else on the label changes.
 
   python scripts/relabel-n1-tagline.py                 packshot + honeycomb still + ambient video
-  python scripts/relabel-n1-tagline.py --only bottle   or: honeycomb | video
-  python scripts/relabel-n1-tagline.py --ref origin/main   read the old artwork from this git ref (default)
+  python scripts/relabel-n1-tagline.py --only bottle   or: honeycomb | video | scene | festive | studio | og | waterfall
+  python scripts/relabel-n1-tagline.py --ref <ref>     read the old artwork from this git ref (default: the commit before the first fix)
 
 Outputs are NEW filenames (-v2): /assets is served with a one-year Cache-Control, so a same-name
 overwrite would not reach returning visitors. Repoint the site to them and delete the old files.
@@ -48,6 +48,16 @@ NEW = dict(
     honeycomb=P + "clarity-neck-decollete-creme-honeycomb-v2.jpg",
     video=P + "n1-neck-decollete-ambient-v2.mp4",
 )
+# Other N1 stills: same artwork, later fix. old -> new (new names: /assets is cached for a year).
+STILLS = {
+    "scene": (P + "clarity-neck-decollete-creme-scene-v2.jpg", P + "clarity-neck-decollete-creme-scene-v3.jpg"),
+    "festive": (P + "clarity-neck-decollete-creme-festive-scene-v2.jpg", P + "clarity-neck-decollete-creme-festive-scene-v3.jpg"),
+    "studio": (P + "clarity-neck-decollete-creme-studio.jpg", P + "clarity-neck-decollete-creme-studio-v2.jpg"),
+    "og": (P + "clarity-neck-decollete-creme-og.jpg", P + "clarity-neck-decollete-creme-og-v2.jpg"),
+    "waterfall": (P + "clarity-neck-decollete-creme-waterfall.jpg", P + "clarity-neck-decollete-creme-waterfall-v2.jpg"),
+}
+# The commit just before the first tagline fix (PR #198): the old packshot, honeycomb and video live there.
+DEFAULT_REF = "d97f316^"
 
 LINES = ["For crepey-looking", "skin on the neck", "and chest"]
 
@@ -61,6 +71,17 @@ HONEYCOMB = dict(geom=(0.88769364, -62.0398502, 347.34317795), sigma=0.6, rows=(
                  mirror=(2716, 3.0, (0.468, 0.448, 0.403)))
 VIDEO = dict(geom=(0.58806119, -38.94017856, 229.28307761), sigma=0.8, rows=(786, 893), erode=2, low=5,
              mirror=(1798, 2.0, (0.407, 0.442, 0.390)))
+# The other stills are copies of the same packshot. Rows of the bottle face to replace = packshot rows 947..1124
+# mapped through the geometry. No reflection carry-over: their reflection is faint and blurred (correlation with the
+# tagline rows <= 0.65, gain about 0.1), so the old text leaves no visible trace there.
+PACK_ROWS = (947, 1124)
+SCENE = dict(geom=(0.79968997, 111.51213211, 579.48965165), sigma=0.15, erode=2, low=5, mirror=None)
+FESTIVE = dict(geom=(0.62251186, 410.58230353, 770.78632844), sigma=0.37, erode=2, low=5, mirror=None)
+STUDIO = dict(geom=(0.63601975, 261.56300800, 797.43472352), sigma=0.42, erode=2, low=5, mirror=None)
+OG = dict(geom=(0.40944779, 316.88395054, 5.70857532), sigma=0.12, erode=1, low=4, mirror=None)
+PATCH_CFG = dict(scene=SCENE, festive=FESTIVE, studio=STUDIO, og=OG)
+# The waterfall image is a different render (own lettering, a lighter inner panel), so it is re-lettered in place.
+WATERFALL = dict(face=(355, 728), erase_box=(385, 1385, 700, 1575), name_bottom=1355, cx=543, k=0.85, gap_fac=0.6, pitch_fac=0.75)
 
 
 def git_bytes(ref, path):
@@ -183,7 +204,7 @@ class FacePatch:
         wo = ndi.gaussian_filter(warp(po, s, tx, ty, (H, W)), (sg, sg, 0))
         wn = ndi.gaussian_filter(warp(pn, s, tx, ty, (H, W)), (sg, sg, 0))
         wa = warp(pa, s, tx, ty, (H, W))
-        ya, yb = cfg["rows"]
+        ya, yb = cfg.get("rows") or (int(round(ty + PACK_ROWS[0] * s)), int(round(ty + PACK_ROWS[1] * s)))
         band = np.zeros((H, W), bool); band[ya:yb, :] = True
         face = ndi.binary_erosion((wa > 0.98) & band, iterations=cfg["erode"])
         chg = np.abs(wo - wn).max(-1) > thr
@@ -220,7 +241,7 @@ class FacePatch:
         new = sc.copy()
         new[y0:y1, x0:x1] = crop * (1 - self.calpha) + patch * self.calpha
         new = np.clip(new, 0, 255)
-        return self._reflect(sc, new)
+        return self._reflect(sc, new) if self.cfg.get("mirror") else np.clip(new, 0, 255).astype(np.uint8)
 
     def _reflect(self, old, new):
         msum, sig, alpha = self.cfg["mirror"]
@@ -242,6 +263,59 @@ def make_honeycomb(ref, old_pack, new_pack):
     out = os.path.join(ROOT, NEW["honeycomb"])
     Image.fromarray(res).save(out, quality=93, optimize=True, progressive=True, subsampling=0)
     print("wrote", NEW["honeycomb"], os.path.getsize(out) // 1024, "KB")
+
+
+def make_still(key, ref, old_pack, new_pack):
+    src_path, out_path = STILLS[key]
+    src = Image.open(io.BytesIO(load_old(src_path, ref))).convert("RGB")
+    scene = np.array(src).astype(float)
+    if key == "waterfall":
+        res = relabel_waterfall(scene)
+    else:
+        res = FacePatch(PATCH_CFG[key], old_pack, new_pack, scene).apply(scene)
+    out = os.path.join(ROOT, out_path)
+    Image.fromarray(res).save(out, quality=93, optimize=True, progressive=True, subsampling=0)
+    print("wrote", out_path, os.path.getsize(out) // 1024, "KB")
+
+
+def relabel_waterfall(scene):
+    """Erase the old tagline (strokes and their dark halo, filled by inpainting) and set the new one."""
+    c = WATERFALL
+    x0, y0, x1, y1 = c["erase_box"]
+    pad = 12
+    reg = scene[y0 - pad:y1 + pad, x0 - pad:x1 + pad]
+    txt = (reg[..., 0] > 75) & (reg[..., 1] > 75) & (reg[..., 0] > reg[..., 2] + 10)
+    bg = np.stack([ndi.median_filter(reg[..., k], size=21) for k in range(3)], -1)
+    near = ndi.binary_dilation(txt, iterations=7)
+    m = ndi.binary_dilation(((np.abs(reg - bg).max(-1) > 9) & near) | txt, iterations=2)
+    inb = np.zeros_like(m); inb[pad:-pad, pad:-pad] = True
+    m &= inb
+    out = scene.copy()
+    out[y0 - pad:y1 + pad, x0 - pad:x1 + pad] = np.clip(inpaint_biharmonic(reg / 255.0, m, channel_axis=-1) * 255.0, 0, 255)
+    # old line geometry and text colour, measured on the untouched pixels
+    tb = scene[y0:y1, x0:x1]
+    hard = (tb[..., 0] > 120) & (tb[..., 1] > 110)
+    rows = np.where(hard.sum(1) > 0)[0]
+    groups, st, pv = [], rows[0], rows[0]
+    for r in rows[1:]:
+        if r - pv > 3:
+            groups.append((st + y0, pv + y0)); st = r
+        pv = r
+    groups.append((st + y0, pv + y0))
+    cols1 = np.where(hard[groups[0][0] - y0: groups[0][1] - y0 + 1].sum(0) > 0)[0]
+    old_w = int(np.ptp(cols1)) + 1
+    pitch_old = (groups[-1][0] - groups[0][0]) / max(1, len(groups) - 1)
+    text_rgb = tuple(int(round(v)) for v in np.median(tb[(tb[..., 0] > 150) & (tb[..., 1] > 140)], axis=0))
+    img = Image.fromarray(out.astype(np.uint8), "RGB").convert("RGBA")
+    px = fit_px(old_w * c["k"], LINES[0], STYLE["track_em"], STYLE["wght"])
+    top1 = c["name_bottom"] + pitch_old * c["gap_fac"]
+    solid = Image.new("RGBA", (1, 1), text_rgb + (255,))
+    for i, line in enumerate(LINES):
+        layer, asc = text_layer(line, px, STYLE["track_em"], STYLE["wght"])
+        layer = layer.filter(ImageFilter.GaussianBlur(STYLE["blur"]))
+        lx = int(round(c["cx"] - layer.width / 2)); ly = int(round(top1 + i * pitch_old * c["pitch_fac"] - asc))
+        img.paste(solid.resize(layer.size), (lx, ly), layer)
+    return np.array(img.convert("RGB"))
 
 
 def make_video(ref, old_pack, new_pack):
@@ -278,8 +352,8 @@ def make_video(ref, old_pack, new_pack):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", choices=["bottle", "honeycomb", "video"])
-    ap.add_argument("--ref", default="origin/main")
+    ap.add_argument("--only", choices=["bottle", "honeycomb", "video"] + list(STILLS))
+    ap.add_argument("--ref", default=DEFAULT_REF)
     a = ap.parse_args()
     old_pack = Image.open(io.BytesIO(load_old(OLD["bottle"], a.ref))).convert("RGBA")
     new_pack = relabel_packshot(old_pack)
@@ -290,6 +364,9 @@ def main():
         make_honeycomb(a.ref, old_pack, new_pack)
     if a.only in (None, "video"):
         make_video(a.ref, old_pack, new_pack)
+    for key in STILLS:
+        if a.only in (None, key):
+            make_still(key, a.ref, old_pack, new_pack)
 
 
 if __name__ == "__main__":

@@ -96,7 +96,7 @@ export default function HomeFaceBeyond() {
               <Link href="/shop/clarity-neck-decollete-creme" className="group block">
                 <div className="relative aspect-[4/5] w-full overflow-hidden bg-ivory">
                   <ResponsiveImage
-                    src="/assets/products/clarity-neck-decollete-creme-festive-scene-v2.jpg"
+                    src="/assets/products/clarity-neck-decollete-creme-festive-scene-v3.jpg"
                     alt="Clarity Neck & Décolleté Crème™ in its green glass bottle, framed by a frosted flower and Red Ochre CHIAREL velvet ribbon"
                     sizes="(max-width: 1024px) 100vw, 45vw"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"

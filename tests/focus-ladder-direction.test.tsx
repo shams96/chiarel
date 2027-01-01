@@ -198,7 +198,7 @@ describe("Gallery rail (image treatment D)", () => {
     const list = Array.isArray(products) ? products : (products as unknown as { products: typeof products }).products;
     const want: Record<string, string[]> = {
       "clarity-eye-contour-concentrate": ["clarity-eye-contour-concentrate-studio.jpg", "clarity-eye-contour-concentrate-detail.jpg"],
-      "clarity-neck-decollete-creme": ["clarity-neck-decollete-creme-studio.jpg"],
+      "clarity-neck-decollete-creme": ["clarity-neck-decollete-creme-studio-v2.jpg"],
       "clarity-essence": ["clarity-essence-detail.jpg"],
     };
     for (const [path, files] of Object.entries(want)) {
