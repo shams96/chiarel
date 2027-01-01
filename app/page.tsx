@@ -178,7 +178,7 @@ export default function Home() {
       <HomeRitual />
       <HomeFaceBeyond />
       <HomeIconProduct
-        src="/assets/products/clarity-day-creme-editorial.jpg"
+        src="/assets/products/clarity-day-creme-editorial-v2.jpg"
         alt="A woman holding Clarity Day Crème against the Capri coastline"
         kicker="The Icon Product"
         headline="The daily crème of the morning ritual."
